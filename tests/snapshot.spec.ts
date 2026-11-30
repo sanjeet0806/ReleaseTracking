@@ -70,9 +70,9 @@ for (const s of loadSites().filter((x) => x.snapshot)) {
               const exists = fs.existsSync(file);
 
               // Screenshot (Playwright stores/compares it under the same folder; see snapshotPathTemplate).
-              // Pages with a product grid grow as more products load (infinite scroll), so they are
+              // Search-result grids grow as more products load (infinite scroll), so those pages are
               // compared above the fold only; the page record still covers the rest of the page.
-              const fullPage = record.structure.components['Product grid'] !== 'visible';
+              const fullPage = record.structure.components['Search results grid'] !== 'visible';
               const errorsBefore = ti.errors.length;
               await expect.soft(page).toHaveScreenshot(`${slug}-${vp.id}.png`, {
                 fullPage, mask: [page.locator(cfg.masks.join(','))], animations: 'disabled', timeout: 30_000,

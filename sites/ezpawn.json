@@ -214,6 +214,7 @@
       "Cart link": "a[href='/cart'], a[href$='/cart']",
       "Account link": "a[href*='/account']",
       "Product grid": ".wizzy-result-product, .product-item, .ProductItem",
+      "Search results grid": ".wizzy-result-product",
       "Search filters": ".wizzy-filters-facet-block",
       "Sort control": ".wizzy-common-select-option, [class*=sort]",
       "Add to cart button": "form[action*='/cart/add'] [type=submit], .ProductForm__AddToCart, .ez-pdp-catalog__btn-primary",
