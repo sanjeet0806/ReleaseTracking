@@ -61,6 +61,7 @@
       "Cart link": "visible",
       "Account link": "visible",
       "Product grid": "missing",
+      "Search results grid": "missing",
       "Search filters": "missing",
       "Sort control": "missing",
       "Add to cart button": "missing",
@@ -75,7 +76,7 @@
     ],
     "failedRequests": [],
     "brokenImages": 0,
-    "loadMs": 1024,
+    "loadMs": 1223,
     "environmentBlockedHosts": [
       "api.us1.exponea.com",
       "bat.bing.com",
@@ -93,6 +94,6 @@
   },
   "info": {
     "url": "https://shop.ezpawn.com/pages/contact-us",
-    "capturedAt": "2026-11-30T14:19:14.502Z"
+    "capturedAt": "2026-11-30T15:18:45.925Z"
   }
 }

@@ -69,6 +69,7 @@
       "Cart link": "visible",
       "Account link": "visible",
       "Product grid": "missing",
+      "Search results grid": "missing",
       "Search filters": "missing",
       "Sort control": "missing",
       "Add to cart button": "visible",
@@ -83,7 +84,7 @@
     ],
     "failedRequests": [],
     "brokenImages": 0,
-    "loadMs": 2433,
+    "loadMs": 2637,
     "environmentBlockedHosts": [
       "api.speedien.com",
       "api.us1.exponea.com",
@@ -101,7 +102,7 @@
   },
   "info": {
     "url": "https://shop.ezpawn.com/products/master-103734-gray-corded-standard-drill",
-    "capturedAt": "2026-11-30T14:21:38.869Z",
+    "capturedAt": "2026-11-30T15:21:10.641Z",
     "sampleProduct": "master-103734-gray-corded-standard-drill"
   }
 }

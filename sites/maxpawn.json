@@ -200,7 +200,10 @@
       ".Product__Slideshow",
       ".ProductMeta",
       ".Product__SlideshowNav",
-      "iframe"
+      "iframe",
+      "input[type=search]",
+      "input[name=q]",
+      ".wizzy-search-input"
     ],
     "components": {
       "Header": "#shopify-section-header, .shopify-section-group-header-group",

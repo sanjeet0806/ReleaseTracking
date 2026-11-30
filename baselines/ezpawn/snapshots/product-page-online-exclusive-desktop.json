@@ -69,6 +69,7 @@
       "Cart link": "visible",
       "Account link": "visible",
       "Product grid": "missing",
+      "Search results grid": "missing",
       "Search filters": "missing",
       "Sort control": "missing",
       "Add to cart button": "visible",
@@ -78,7 +79,6 @@
   },
   "technical": {
     "consoleErrors": [
-      "Failed to load resource: the server responded with a status of N ()",
       "Uncaught: $ is not defined",
       "Uncaught: Failed to fetch"
     ],
@@ -86,7 +86,7 @@
       "shop.ezpawn.com/products/files/favicon-16x16.png 404"
     ],
     "brokenImages": 0,
-    "loadMs": 1340,
+    "loadMs": 1242,
     "environmentBlockedHosts": [
       "api.speedien.com",
       "api.us1.exponea.com",
@@ -104,7 +104,7 @@
   },
   "info": {
     "url": "https://shop.ezpawn.com/products/religious-pendant-yellow-gold-10k-417-12-9-grams",
-    "capturedAt": "2026-11-30T14:21:16.017Z",
+    "capturedAt": "2026-11-30T15:20:46.579Z",
     "sampleProduct": "religious-pendant-yellow-gold-10k-417-12-9-grams"
   }
 }

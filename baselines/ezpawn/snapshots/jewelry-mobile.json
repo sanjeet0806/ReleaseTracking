@@ -60,6 +60,7 @@
       "Cart link": "visible",
       "Account link": "visible",
       "Product grid": "visible",
+      "Search results grid": "visible",
       "Search filters": "hidden",
       "Sort control": "visible",
       "Add to cart button": "missing",
@@ -76,7 +77,7 @@
       "cdn.shopify.com net::ERR_BLOCKED_BY_ORB"
     ],
     "brokenImages": 1,
-    "loadMs": 1287,
+    "loadMs": 1337,
     "environmentBlockedHosts": [
       "api.speedien.com",
       "api.us1.exponea.com",
@@ -94,6 +95,6 @@
   },
   "info": {
     "url": "https://shop.ezpawn.com/collections/jewelry",
-    "capturedAt": "2026-11-30T14:16:25.882Z"
+    "capturedAt": "2026-11-30T15:15:57.930Z"
   }
 }

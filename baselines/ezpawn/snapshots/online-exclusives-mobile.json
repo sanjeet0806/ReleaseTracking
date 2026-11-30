@@ -62,6 +62,7 @@
       "Cart link": "visible",
       "Account link": "visible",
       "Product grid": "visible",
+      "Search results grid": "visible",
       "Search filters": "hidden",
       "Sort control": "visible",
       "Add to cart button": "missing",
@@ -76,7 +77,7 @@
     ],
     "failedRequests": [],
     "brokenImages": 0,
-    "loadMs": 1588,
+    "loadMs": 1082,
     "environmentBlockedHosts": [
       "api.speedien.com",
       "api.us1.exponea.com",
@@ -94,6 +95,6 @@
   },
   "info": {
     "url": "https://shop.ezpawn.com/collections/online-exclusives",
-    "capturedAt": "2026-11-30T14:15:58.617Z"
+    "capturedAt": "2026-11-30T15:15:31.481Z"
   }
 }
