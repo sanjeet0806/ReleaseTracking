@@ -177,6 +177,7 @@
       "Cart link": "visible",
       "Account link": "visible",
       "Product grid": "visible",
+      "Search results grid": "visible",
       "Search filters": "visible",
       "Sort control": "visible",
       "Add to cart button": "missing",
@@ -187,7 +188,7 @@
     "consoleErrors": [],
     "failedRequests": [],
     "brokenImages": 0,
-    "loadMs": 1550,
+    "loadMs": 1262,
     "environmentBlockedHosts": [
       "api.maxaccess.io",
       "api.us1.exponea.com",
@@ -206,6 +207,6 @@
   },
   "info": {
     "url": "https://maxpawn.com/collections/handbags",
-    "capturedAt": "2026-11-30T14:23:19.257Z"
+    "capturedAt": "2026-11-30T16:27:28.631Z"
   }
 }

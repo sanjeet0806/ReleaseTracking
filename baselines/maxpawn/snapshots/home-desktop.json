@@ -184,6 +184,7 @@
       "Cart link": "visible",
       "Account link": "visible",
       "Product grid": "visible",
+      "Search results grid": "missing",
       "Search filters": "missing",
       "Sort control": "missing",
       "Add to cart button": "missing",
@@ -194,7 +195,7 @@
     "consoleErrors": [],
     "failedRequests": [],
     "brokenImages": 0,
-    "loadMs": 1414,
+    "loadMs": 1521,
     "environmentBlockedHosts": [
       "api.maxaccess.io",
       "api.us1.exponea.com",
@@ -213,6 +214,6 @@
   },
   "info": {
     "url": "https://maxpawn.com/",
-    "capturedAt": "2026-11-30T14:22:09.027Z"
+    "capturedAt": "2026-11-30T16:26:19.784Z"
   }
 }

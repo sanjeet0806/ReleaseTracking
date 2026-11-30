@@ -177,6 +177,7 @@
       "Cart link": "visible",
       "Account link": "visible",
       "Product grid": "visible",
+      "Search results grid": "visible",
       "Search filters": "visible",
       "Sort control": "visible",
       "Add to cart button": "missing",
@@ -187,7 +188,7 @@
     "consoleErrors": [],
     "failedRequests": [],
     "brokenImages": 0,
-    "loadMs": 1442,
+    "loadMs": 1428,
     "environmentBlockedHosts": [
       "api.maxaccess.io",
       "api.us1.exponea.com",
@@ -206,6 +207,6 @@
   },
   "info": {
     "url": "https://maxpawn.com/collections/jewelry",
-    "capturedAt": "2026-11-30T14:23:53.570Z"
+    "capturedAt": "2026-11-30T16:28:01.697Z"
   }
 }

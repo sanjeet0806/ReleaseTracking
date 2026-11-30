@@ -73,7 +73,7 @@
     ],
     "failedRequests": [],
     "brokenImages": 0,
-    "loadMs": 1192,
+    "loadMs": 1071,
     "environmentBlockedHosts": [
       "api.speedien.com",
       "api.us1.exponea.com",
@@ -91,6 +91,6 @@
   },
   "info": {
     "url": "https://shop.ezpawn.com/pages/why-ezpawn",
-    "capturedAt": "2026-11-30T15:18:04.237Z"
+    "capturedAt": "2026-11-30T16:22:46.684Z"
   }
 }

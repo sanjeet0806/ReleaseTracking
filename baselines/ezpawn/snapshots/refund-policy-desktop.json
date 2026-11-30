@@ -85,7 +85,7 @@
       "shop.ezpawn.com/policies/files/favicon-16x16.png 404"
     ],
     "brokenImages": 0,
-    "loadMs": 1186,
+    "loadMs": 1358,
     "environmentBlockedHosts": [
       "api.speedien.com",
       "api.us1.exponea.com",
@@ -103,6 +103,6 @@
   },
   "info": {
     "url": "https://shop.ezpawn.com/policies/refund-policy",
-    "capturedAt": "2026-11-30T15:19:29.596Z"
+    "capturedAt": "2026-11-30T16:24:10.430Z"
   }
 }

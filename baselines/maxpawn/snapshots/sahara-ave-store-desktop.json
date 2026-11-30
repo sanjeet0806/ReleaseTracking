@@ -180,6 +180,7 @@
       "Cart link": "visible",
       "Account link": "visible",
       "Product grid": "missing",
+      "Search results grid": "missing",
       "Search filters": "missing",
       "Sort control": "missing",
       "Add to cart button": "missing",
@@ -190,7 +191,7 @@
     "consoleErrors": [],
     "failedRequests": [],
     "brokenImages": 0,
-    "loadMs": 1998,
+    "loadMs": 2055,
     "environmentBlockedHosts": [
       "api.maxaccess.io",
       "api.us1.exponea.com",
@@ -210,6 +211,6 @@
   },
   "info": {
     "url": "https://maxpawn.com/pages/locations-sahara-ave-las-vegas",
-    "capturedAt": "2026-11-30T14:28:16.271Z"
+    "capturedAt": "2026-11-30T16:32:15.890Z"
   }
 }

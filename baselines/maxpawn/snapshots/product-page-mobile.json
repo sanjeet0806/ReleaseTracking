@@ -2,7 +2,7 @@
   "structure": {
     "status": 200,
     "finalPath": "/products/{handle}",
-    "title": "Diamond & 10k White Gold Interlocking Hearts Ring 2.1 Grams Size 7 Fw1 – Max Pawn",
+    "title": "{product title} – Max Pawn",
     "metaDescription": "Overview 144030043495 Diamond &amp; 10k White Gold Interlocking Hearts Ring. 2.1 grams. Size 7. Setting measures 8mm high and 9mm wide. Stamped 10K. Excellent Pre-Owned Condition. Material Type Gold Weight (in grams) 2.1 Color White Karat 10K (.417) Ring Size 7 Stone Details # of Stones Color Size Shape Quality 16 Diam",
     "canonicalPath": "/products/{handle}",
     "robots": "",
@@ -183,6 +183,7 @@
       "Cart link": "visible",
       "Account link": "visible",
       "Product grid": "visible",
+      "Search results grid": "missing",
       "Search filters": "missing",
       "Sort control": "missing",
       "Add to cart button": "visible",
@@ -195,7 +196,7 @@
     ],
     "failedRequests": [],
     "brokenImages": 0,
-    "loadMs": 1370,
+    "loadMs": 1307,
     "environmentBlockedHosts": [
       "api.maxaccess.io",
       "api.us1.exponea.com",
@@ -214,7 +215,7 @@
   },
   "info": {
     "url": "https://maxpawn.com/products/diamond-10k-white-gold-interlocking-hearts-ring-2-1-grams-size-7-fw1026lxzdu",
-    "capturedAt": "2026-11-30T14:32:04.194Z",
+    "capturedAt": "2026-11-30T16:35:59.066Z",
     "sampleProduct": "diamond-10k-white-gold-interlocking-hearts-ring-2-1-grams-size-7-fw1026lxzdu"
   }
 }
