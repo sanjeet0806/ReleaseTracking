@@ -186,5 +186,39 @@
     "userAgent": "Mozilla/5.0 (compatible; EZQA-Automation/0.1)",
     "maxResponseMs": 5000
   },
-  "leftoverPageAllow": []
+  "leftoverPageAllow": [],
+  "snapshot": {
+    "masks": [
+      ".announcement-bar",
+      ".AnnouncementBar",
+      ".ProductItem",
+      ".wizzy-result-product",
+      ".wizzy-facet-list-item-count",
+      ".Slideshow__Carousel",
+      ".swym-storefront-layout-collection-carousel-container",
+      ".Product__Gallery",
+      ".Product__Slideshow",
+      ".ProductMeta",
+      ".Product__SlideshowNav",
+      "iframe"
+    ],
+    "components": {
+      "Header": "#shopify-section-header, .shopify-section-group-header-group",
+      "Footer": "#shopify-section-footer, .shopify-section-group-footer-group",
+      "Search box": ".wizzy-search-input, input[type=search], input[name=q]",
+      "Cart link": "a[href='/cart'], a[href$='/cart']",
+      "Account link": "a[href*='/account']",
+      "Product grid": ".wizzy-result-product, .product-item, .ProductItem",
+      "Search filters": ".wizzy-filters-facet-block",
+      "Sort control": ".wizzy-common-select-option, [class*=sort]",
+      "Add to cart button": "form[action*='/cart/add'] [type=submit], .ProductForm__AddToCart, .ez-pdp-catalog__btn-primary",
+      "Wishlist button": ".swym-add-to-wishlist-view-product, [class*=wishlist-button], .wizzy-wishlist-badge"
+    },
+    "productSamples": [
+      {
+        "name": "Product page",
+        "collection": "jewelry"
+      }
+    ]
+  }
 }

@@ -71,6 +71,51 @@ commit it. `.github/CODEOWNERS` requires the QA owner's review for changes to
 baseline yet (listed as `Known open (BASELINE-PENDING)` instead of failing);
 a page whose approved text changed still fails.
 
+## Release comparison (browser snapshots)
+
+Today's production is the **baseline**. Each key page (plus sample product
+pages) is opened in a real browser at desktop (1440 px) and mobile (iPhone 13)
+size and recorded in `baselines/<site>/snapshots/`:
+
+- `<page>-<viewport>.png`: full-page screenshot. Parts that change without a
+  release (product cards, prices, rotating banners, sliders) are masked; see
+  `snapshot.masks` in the site file.
+- `<page>-<viewport>.json`: page record: status, title, meta, canonical,
+  headings, button labels, header/footer links, forms, structured-data types,
+  key components (visible / hidden / missing), console errors, failed requests,
+  broken images and load time. Sample product pages use `{handle}` and
+  `{product title}` placeholders so the template is compared, not the product.
+
+Read-only: pages are opened and scrolled; nothing is clicked, typed or submitted.
+
+```sh
+# Capture (or recapture) the production baseline. Review the git diff, then commit to approve.
+npm run baseline:capture                      # both sites
+SITES=ezpawn npm run baseline:capture         # one site
+
+# Compare a DEV / QA / STG build with the baseline (all checks, one site).
+TARGET_URL=https://stg.example.com SITES=ezpawn npm run compare
+```
+
+Set `PW_CHROMIUM_PATH` to use a pre-installed Chromium.
+
+Each difference becomes a findings row:
+
+| Severity | Meaning |
+|---|---|
+| `High` | Likely defect: page no longer 200, link/button/form/component removed, new console errors or failed requests, broken images, canonical changed, new `noindex`. **Blocks acceptance.** |
+| `Needs review` | Change to confirm as intended: visual difference, new or renamed headings and links, title/meta changes, slower load. |
+
+**Accepting a build as the new baseline:** only when the comparison has no
+`High` rows and every `Needs review` row is confirmed as intended. Then run
+`npm run baseline:capture` (against production after release, or with
+`TARGET_URL` for the accepted build) and commit; CODEOWNERS requires the QA
+owner's review for `baselines/`.
+
+Failures caused by the runner's network (for example a proxy blocking a
+third-party host) are listed under `environmentBlockedHosts` and are never
+compared.
+
 ## Onboard a new Shopify site
 
 1. Copy `sites/maxpawn.json` to `sites/<id>.json` and set `id`, `name`,

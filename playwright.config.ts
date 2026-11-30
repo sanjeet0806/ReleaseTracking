@@ -9,6 +9,14 @@ import { localDate, localStamp } from './src/util/date';
 let sites: SiteConfig[];
 try {
   sites = loadSites();
+  // Compare mode: run the checks against another environment (DEV/QA/STG) of one
+  // site, using that site's production baselines.
+  const target = process.env.TARGET_URL?.trim().replace(/\/$/, '');
+  if (target) {
+    if (sites.length !== 1) throw new Error('TARGET_URL needs exactly one site: set SITES=<id>');
+    if (!/^https?:\/\/[^/]+$/.test(target)) throw new Error('TARGET_URL must be https://host with no path');
+    sites = [{ ...sites[0], baseUrl: target, environment: 'staging' }];
+  }
 } catch (e) {
   // A broken site file stops the run before any test; still leave a CSV row for the QA owner.
   const message = (e as Error).message;
@@ -44,6 +52,11 @@ export default defineConfig<SiteOptions>({
   workers: 1,
   retries: 1,
   timeout: 180_000,
+  // Screenshots live next to the page records: baselines/<site>/snapshots/.
+  snapshotPathTemplate: '{testDir}/../baselines/{projectName}/snapshots/{arg}{ext}',
+  // Never write baselines unless asked (npm run baseline:capture).
+  updateSnapshots: 'none',
+  expect: { toHaveScreenshot: { maxDiffPixelRatio: 0.01, threshold: 0.2 } },
   reporter: [
     ['list'],
     ['html', { outputFolder: 'reports/html', open: 'never' }],
@@ -51,6 +64,10 @@ export default defineConfig<SiteOptions>({
   ],
   projects: sites.map((site) => ({
     name: site.id,
-    use: { site, baseURL: site.baseUrl, userAgent: site.run.userAgent, proxy },
+    use: {
+      site, baseURL: site.baseUrl, userAgent: site.run.userAgent, proxy,
+      // Set PW_CHROMIUM_PATH to use a pre-installed Chromium instead of Playwright's download.
+      launchOptions: process.env.PW_CHROMIUM_PATH ? { executablePath: process.env.PW_CHROMIUM_PATH } : {},
+    },
   })),
 });

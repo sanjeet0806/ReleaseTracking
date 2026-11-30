@@ -13,6 +13,11 @@ const REQUIRED: Array<keyof SiteConfig> = [
 /** Production sites may not be hit faster than this. */
 export const MIN_PRODUCTION_INTERVAL_MS = 1000;
 
+/** File-name stem for a page's snapshots: "Search results" → "search-results". */
+export function snapshotSlug(name: string): string {
+  return name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
 function fail(source: string, message: string): never {
   throw new Error(`sites/${source}: ${message}`);
 }
@@ -94,6 +99,18 @@ export function validateSite(raw: unknown, source: string): SiteConfig {
     site.contentMasks.forEach((re, i) => checkRegex(source, `contentMasks[${i}]`, re));
   }
   site.leftoverPagePatterns.forEach((re, i) => checkRegex(source, `leftoverPagePatterns[${i}]`, re));
+  if (site.snapshot !== undefined) {
+    const sn = site.snapshot;
+    if (!Array.isArray(sn.masks) || !sn.masks.every(nonEmptyString)) fail(source, 'snapshot.masks must be a list of CSS selectors');
+    if (!sn.components || typeof sn.components !== 'object' || !Object.values(sn.components).every(nonEmptyString)) fail(source, 'snapshot.components must map names to CSS selectors');
+    if (!Array.isArray(sn.productSamples) || !sn.productSamples.every((p) => nonEmptyString(p?.name) && nonEmptyString(p?.collection))) fail(source, 'snapshot.productSamples must be a list of { name, collection }');
+    const slugs = new Map<string, string>();
+    for (const n of [...site.keyPages.map((p) => p.name), ...sn.productSamples.map((p) => p.name)]) {
+      const s = snapshotSlug(n);
+      if (slugs.has(s)) fail(source, `pages "${n}" and "${slugs.get(s)}" would share snapshot files "${s}"`);
+      slugs.set(s, n);
+    }
+  }
   if (site.leftoverPageAllow !== undefined && (!Array.isArray(site.leftoverPageAllow) || !site.leftoverPageAllow.every(nonEmptyString))) fail(source, 'leftoverPageAllow must be a list of page handles');
   return site;
 }

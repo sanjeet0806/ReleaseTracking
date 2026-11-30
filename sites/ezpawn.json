@@ -192,5 +192,43 @@
     "userAgent": "Mozilla/5.0 (compatible; EZQA-Automation/0.1)",
     "maxResponseMs": 5000
   },
-  "leftoverPageAllow": []
+  "leftoverPageAllow": [],
+  "snapshot": {
+    "masks": [
+      ".announcement-bar",
+      ".product-item",
+      ".wizzy-result-product",
+      ".wizzy-facet-list-item-count",
+      ".swym-storefront-layout-collection-carousel-container",
+      ".ez-pdp-catalog__gallery-col",
+      ".ez-pdp-catalog__title-row",
+      ".ez-pdp-catalog__price-row",
+      ".ez-pdp-catalog__section--description",
+      ".ez-pdp-catalog__sticky-price-wrap",
+      "iframe"
+    ],
+    "components": {
+      "Header": "#shopify-section-header, .shopify-section-group-header-group",
+      "Footer": "#shopify-section-footer, .shopify-section-group-footer-group",
+      "Search box": ".wizzy-search-input, input[type=search], input[name=q]",
+      "Cart link": "a[href='/cart'], a[href$='/cart']",
+      "Account link": "a[href*='/account']",
+      "Product grid": ".wizzy-result-product, .product-item, .ProductItem",
+      "Search filters": ".wizzy-filters-facet-block",
+      "Sort control": ".wizzy-common-select-option, [class*=sort]",
+      "Add to cart button": "form[action*='/cart/add'] [type=submit], .ProductForm__AddToCart, .ez-pdp-catalog__btn-primary",
+      "Wishlist button": ".swym-add-to-wishlist-view-product, [class*=wishlist-button], .wizzy-wishlist-badge",
+      "Set zip / location": ".wizzy-shop-location-button"
+    },
+    "productSamples": [
+      {
+        "name": "Product page (online exclusive)",
+        "collection": "online-exclusives"
+      },
+      {
+        "name": "Product page (store inventory)",
+        "collection": "tools"
+      }
+    ]
+  }
 }

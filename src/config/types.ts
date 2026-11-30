@@ -53,6 +53,8 @@ export interface SiteConfig {
    * the baseline, for parts that change on purpose (dates, counters).
    */
   contentMasks?: string[];
+  /** Browser snapshots compared with the production baseline (tests/snapshot.spec.ts). */
+  snapshot?: SnapshotConfig;
   /** Regexes (case-insensitive) for page handles that look like leftovers. */
   leftoverPagePatterns: string[];
   /** Page handles that match a leftover pattern but are legitimate. */
@@ -84,3 +86,24 @@ export interface KeyPage {
 }
 
 export type ProductField = 'title' | 'handle' | 'vendor' | 'product_type' | 'body_html' | 'images' | 'price' | 'sku';
+
+/**
+ * Rendered-page snapshots. Every keyPage that answers 200 is captured at each
+ * viewport, plus one sample product page per entry in `productSamples`.
+ */
+export interface SnapshotConfig {
+  /**
+   * CSS selectors for parts that change without a release (product cards,
+   * prices, rotating banners). Masked in screenshots and left out of the
+   * page-structure record.
+   */
+  masks: string[];
+  /** Named page components; the record notes whether each is present and visible. */
+  components: Record<string, string>;
+  /**
+   * Product pages to capture. `collection` picks the first product of that
+   * collection on the site under test, so the template is compared even when
+   * the catalog differs between environments.
+   */
+  productSamples: Array<{ name: string; collection: string }>;
+}
