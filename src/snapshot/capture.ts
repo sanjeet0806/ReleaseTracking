@@ -186,6 +186,10 @@ export async function capturePage(page: Page, url: string, cfg: SnapshotConfig):
     };
   }, { masks: cfg.masks, components: cfg.components });
 
+  // Result and item counts change with the catalog, not with a release.
+  const counts = (t: string) => t.replace(/\b\d[\d,]*(?=\s+(results?|items?|products?)\b)/gi, 'N');
+  dom.title = counts(dom.title);
+  dom.headings = dom.headings.map(counts);
   const link = ([text, href]: [string, string]) => `${text || '(no text)'} → ${comparablePath(href, origin)}`;
   const uniq = (a: string[]) => [...new Set(a)];
   return {
@@ -222,7 +226,12 @@ export async function capturePage(page: Page, url: string, cfg: SnapshotConfig):
 export function templatize(record: PageRecord, handle: string, title: string): PageRecord {
   let json = JSON.stringify(record.structure);
   const esc = (v: string) => JSON.stringify(v).slice(1, -1);
-  if (title) json = json.split(esc(title)).join('{product title}');
+  // Themes sometimes shorten the title (SEO title, truncation), so replace the
+  // longest leading part of it that appears, down to 15 characters.
+  for (let k = title.length; title && k >= 15; k--) {
+    const part = esc(title.slice(0, k));
+    if (json.includes(part)) { json = json.split(part).join('{product title}'); break; }
+  }
   json = json.split(esc(handle)).join('{handle}');
   return { ...record, structure: JSON.parse(json) };
 }
