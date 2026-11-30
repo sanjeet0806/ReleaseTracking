@@ -3,7 +3,7 @@ import path from 'path';
 import { test, expect } from '../src/fixtures';
 import { loadSites, snapshotSlug } from '../src/config/load';
 import { recordFinding, verify } from '../src/findings/finding';
-import { capturePage, compareRecords, PageRecord, templatize, VIEWPORTS } from '../src/snapshot/capture';
+import { capturePage, compareRecords, PageRecord, siteWideTechnical, SiteWideTechnical, templatize, VIEWPORTS } from '../src/snapshot/capture';
 
 /**
  * Captures each key page in a real browser (desktop and mobile) and compares it
@@ -25,6 +25,12 @@ for (const s of loadSites().filter((x) => x.snapshot)) {
     ...s.keyPages.filter((p) => (p.expectStatus ?? 200) === 200).map((p) => ({ name: p.name, path: p.path as string | undefined, collection: undefined as string | undefined })),
     ...cfg.productSamples.map((p) => ({ name: p.name, path: undefined, collection: p.collection })),
   ];
+
+  let siteWide: SiteWideTechnical | undefined;
+  const snapDir = path.join(BASELINE_DIR, s.id, 'snapshots');
+  const baselineSiteWide = () => siteWide ??= siteWideTechnical(
+    fs.existsSync(snapDir) ? fs.readdirSync(snapDir).filter((f) => f.endsWith('.json')).map((f) => JSON.parse(fs.readFileSync(path.join(snapDir, f), 'utf8')) as PageRecord) : [],
+  );
 
   test.describe(`snapshot ${s.id}`, () => {
     test.skip(({ site }) => site.id !== s.id, 'Belongs to another site');
@@ -64,9 +70,12 @@ for (const s of loadSites().filter((x) => x.snapshot)) {
               const exists = fs.existsSync(file);
 
               // Screenshot (Playwright stores/compares it under the same folder; see snapshotPathTemplate).
+              // Pages with a product grid grow as more products load (infinite scroll), so they are
+              // compared above the fold only; the page record still covers the rest of the page.
+              const fullPage = record.structure.components['Product grid'] !== 'visible';
               const errorsBefore = ti.errors.length;
               await expect.soft(page).toHaveScreenshot(`${slug}-${vp.id}.png`, {
-                fullPage: true, mask: [page.locator(cfg.masks.join(','))], animations: 'disabled', timeout: 30_000,
+                fullPage, mask: [page.locator(cfg.masks.join(','))], animations: 'disabled', timeout: 30_000,
               });
               if (ti.errors.length > errorsBefore && exists) {
                 recordFinding(ti, {
@@ -88,7 +97,7 @@ for (const s of loadSites().filter((x) => x.snapshot)) {
 
               const base = JSON.parse(fs.readFileSync(file, 'utf8')) as PageRecord;
               ti.attachments.push({ name: `${slug}-${vp.id}-record.json`, contentType: 'application/json', body: Buffer.from(JSON.stringify(record, null, 2)) });
-              for (const d of compareRecords(base, record)) {
+              for (const d of compareRecords(base, record, baselineSiteWide())) {
                 verify(ti, false, {
                   area: d.kind === 'technical' ? 'Technical' : 'Page structure',
                   title: `${p.name} (${vp.id}): ${d.field} changed`,

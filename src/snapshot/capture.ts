@@ -90,7 +90,10 @@ export async function capturePage(page: Page, url: string, cfg: SnapshotConfig):
   const failed = new Set<string>();
   const blocked = new Set<string>();
   page.on('console', (m) => {
-    if (m.type() === 'error' && !ENVIRONMENT_ERRORS.test(m.text())) consoleErrors.add(normalizeMessage(m.text(), origin));
+    // "Failed to load resource" repeats what failedRequests records with the URL, so it is skipped here.
+    if (m.type() === 'error' && !ENVIRONMENT_ERRORS.test(m.text()) && !m.text().startsWith('Failed to load resource')) {
+      consoleErrors.add(normalizeMessage(m.text(), origin));
+    }
   });
   page.on('pageerror', (e) => consoleErrors.add(normalizeMessage(`Uncaught: ${e.message}`, origin)));
   page.on('requestfailed', (r) => {
@@ -236,6 +239,16 @@ export function templatize(record: PageRecord, handle: string, title: string): P
   return { ...record, structure: JSON.parse(json) };
 }
 
+/** Console errors and failed requests seen on any baseline page of a site. */
+export interface SiteWideTechnical { consoleErrors: Set<string>; failedRequests: Set<string> }
+
+export function siteWideTechnical(records: PageRecord[]): SiteWideTechnical {
+  return {
+    consoleErrors: new Set(records.flatMap((r) => r.technical.consoleErrors)),
+    failedRequests: new Set(records.flatMap((r) => r.technical.failedRequests)),
+  };
+}
+
 export interface Difference {
   field: string;
   kind: 'structure' | 'technical';
@@ -247,7 +260,7 @@ export interface Difference {
 const LOAD_TOLERANCE = { ratio: 1.2, minMs: 1_500 };
 
 /** Compares a page record with its baseline and lists what changed, in plain language. */
-export function compareRecords(base: PageRecord, cur: PageRecord): Difference[] {
+export function compareRecords(base: PageRecord, cur: PageRecord, siteWide?: SiteWideTechnical): Difference[] {
   const out: Difference[] = [];
   const b = base.structure;
   const c = cur.structure;
@@ -288,9 +301,11 @@ export function compareRecords(base: PageRecord, cur: PageRecord): Difference[] 
 
   const bt = base.technical;
   const ct = cur.technical;
-  const newErrors = ct.consoleErrors.filter((e) => !bt.consoleErrors.includes(e));
+  // Some errors are intermittent (timing races, favicon fetches) and appear on a different page each run,
+  // so anything seen on any baseline page of the site is not "new".
+  const newErrors = ct.consoleErrors.filter((e) => !bt.consoleErrors.includes(e) && !siteWide?.consoleErrors.has(e));
   if (newErrors.length) out.push({ field: 'consoleErrors', kind: 'technical', blocking: true, summary: `New browser console errors: ${newErrors.slice(0, 3).map((e) => `"${e}"`).join('; ')}${newErrors.length > 3 ? ` (+${newErrors.length - 3} more)` : ''}` });
-  const newFails = ct.failedRequests.filter((e) => !bt.failedRequests.includes(e));
+  const newFails = ct.failedRequests.filter((e) => !bt.failedRequests.includes(e) && !siteWide?.failedRequests.has(e));
   if (newFails.length) out.push({ field: 'failedRequests', kind: 'technical', blocking: true, summary: `New failed requests: ${newFails.slice(0, 5).join('; ')}` });
   if (ct.brokenImages > bt.brokenImages) out.push({ field: 'brokenImages', kind: 'technical', blocking: true, summary: `Broken images: ${bt.brokenImages} → ${ct.brokenImages}` });
   if (ct.loadMs > bt.loadMs * LOAD_TOLERANCE.ratio && ct.loadMs - bt.loadMs > LOAD_TOLERANCE.minMs) {
