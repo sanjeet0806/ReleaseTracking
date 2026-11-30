@@ -129,6 +129,18 @@ export async function capturePage(page: Page, url: string, cfg: SnapshotConfig):
     window.scrollTo(0, 0);
   });
   await page.waitForLoadState('networkidle', { timeout: 5_000 }).catch(() => undefined);
+  // Load every lazy image (lazysizes themes and native loading="lazy"), then wait for them. Otherwise
+  // which images loaded during the scroll varies, and with it the page height.
+  await page.evaluate(() => {
+    const ls = (window as unknown as { lazySizes?: { cfg: { lazyClass: string }; loader: { unveil(e: Element): void } } }).lazySizes;
+    if (ls?.loader) document.querySelectorAll(`.${ls.cfg.lazyClass}`).forEach((e) => ls.loader.unveil(e));
+    document.querySelectorAll('img[loading="lazy"]').forEach((i) => { (i as HTMLImageElement).loading = 'eager'; });
+  }).catch(() => undefined);
+  await page.waitForFunction(() => {
+    const ls = (window as unknown as { lazySizes?: { cfg: { lazyClass: string; loadingClass: string } } }).lazySizes;
+    const pending = ls ? document.querySelector(`.${ls.cfg.lazyClass}, .${ls.cfg.loadingClass}`) : null;
+    return !pending && [...document.images].every((i) => i.complete);
+  }, undefined, { timeout: 15_000 }).catch(() => undefined);
   await page.waitForTimeout(1_000);
 
   const dom = await page.evaluate(({ masks, components }) => {
