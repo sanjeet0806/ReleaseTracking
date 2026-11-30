@@ -1,0 +1,120 @@
+{
+  "structure": {
+    "status": 200,
+    "finalPath": "/policies/terms-of-service",
+    "title": "Terms and Conditions – EZPAWN",
+    "metaDescription": "",
+    "canonicalPath": "/policies/terms-of-service",
+    "robots": "",
+    "headings": [
+      "h1: Terms and Conditions",
+      "h2: Agreement to Website Terms and Conditions & Use in Compliance with Laws",
+      "h2: Eligibility",
+      "h2: Our Inventory",
+      "h2: Valuations & Instant Quote",
+      "h2: Use of Representative Photos",
+      "h2: Disclaimer",
+      "h2: Limitation of Liability",
+      "h2: Indemnity",
+      "h2: Third Party Brands",
+      "h2: Intellectual Property",
+      "h2: Access and Security",
+      "h2: Termination of Access",
+      "h2: Artificial Intelligence (AI) Usage Disclosure",
+      "h2: Privacy",
+      "h2: Electronic Communications",
+      "h2: Collection of Information",
+      "h2: Third-Party Websites and Content",
+      "h2: EZ+ Rewards",
+      "h2: In-Store Purchases",
+      "h2: Online Purchases – Shop.EZPAWN.com",
+      "h2: Miscellaneous",
+      "h2: Accessibility",
+      "h2: Arbitration",
+      "h2: Contact Us",
+      "h2: Rev. September 2026"
+    ],
+    "buttons": [],
+    "headerLinks": [
+      "(no text) → /",
+      "Why buy from us → /pages/why-ezpawn",
+      "(no text) → /pages/show-me-how",
+      "Find a Shop → ezpawn.com/find-a-location",
+      "Sign in / Sign up → /account",
+      "0 → /cart",
+      "EZPAWN home → /",
+      "Show Me How → /pages/show-me-how",
+      "Online ExclusiveEXCLUSIVE → /collections/online-exclusives",
+      "Store Inventory → /collections/all",
+      "Shop our products → /collections/online-exclusives",
+      "Create your account → /account/register",
+      "About EZPAWN → /pages/about-us",
+      "Privacy Policy → www.ezcorp.com/privacy-policy",
+      "Terms and Conditions → /policies/terms-of-service",
+      "Online ExclusiveBuy items online, ships free. → /collections/online-exclusives",
+      "(no text) → /search"
+    ],
+    "footerLinks": [
+      "Terms and Conditions → /policies/terms-of-service",
+      "Why Buy From Us → /pages/why-ezpawn",
+      "FAQ → /pages/faq",
+      "Contact Us → /pages/contact-us",
+      "About EZPawn → /pages/about-us",
+      "Privacy Policy → www.ezcorp.com/static-files/1fb9782c-d1a4-46c4-af67-c89578ece91b",
+      "Return & Refund Policy → /policies/refund-policy",
+      "(no text) → www.shopify.com?utm_campaign=poweredby&utm_medium=shopify&utm_source=onlinestore"
+    ],
+    "forms": [
+      "/account/login [customer[email]|customer[password]]",
+      "/account/recover [email]",
+      "/cart []",
+      "/localization []",
+      "/policies/terms-of-service [wizzy-zip]",
+      "/search [q]"
+    ],
+    "jsonLdTypes": [
+      "BreadcrumbList",
+      "ListItem"
+    ],
+    "components": {
+      "Header": "visible",
+      "Footer": "visible",
+      "Search box": "visible",
+      "Cart link": "visible",
+      "Account link": "visible",
+      "Product grid": "missing",
+      "Search filters": "missing",
+      "Sort control": "missing",
+      "Add to cart button": "missing",
+      "Wishlist button": "missing",
+      "Set zip / location": "hidden"
+    }
+  },
+  "technical": {
+    "consoleErrors": [
+      "Uncaught: $ is not defined",
+      "Uncaught: Failed to fetch"
+    ],
+    "failedRequests": [],
+    "brokenImages": 0,
+    "loadMs": 1155,
+    "environmentBlockedHosts": [
+      "api.speedien.com",
+      "api.us1.exponea.com",
+      "bat.bing.com",
+      "cdn1.avada.io",
+      "cdnjs.cloudflare.com",
+      "connect.facebook.net",
+      "polyfill-fastly.net",
+      "seo.apps.avada.io",
+      "shop.app",
+      "tools.luckyorange.com",
+      "www.clarity.ms",
+      "www.googletagmanager.com"
+    ]
+  },
+  "info": {
+    "url": "https://shop.ezpawn.com/policies/terms-of-service",
+    "capturedAt": "2026-11-30T14:20:24.334Z"
+  }
+}
