@@ -18,7 +18,7 @@ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const DIR = path.join(ROOT, 'dashboard');
 const RUNS = path.join(DIR, 'runs');
 const SITE = { ezpawn: 'EZPAWN', maxpawn: 'Max Pawn' };
-const SPEC_FEATURE = { health: 'Site health', catalog: 'Catalog & product data', content: 'Content & policies', search: 'Search', snapshot: 'Visual & page structure' };
+const SPEC_FEATURE = { health: 'Site health', catalog: 'Catalog & product data', content: 'Content & policies', search: 'Search', snapshot: 'Visual & page structure', a11y: 'Accessibility' };
 const E2E_FEATURE = [
   ['search: autocomplete', 'Search'], ['search: sort', 'Sorting'], ['search: apply and clear', 'Filters'],
   ['location:', 'Zip & radius'], ['wishlist:', 'Wishlist'], ['cart:', 'Cart'],
@@ -70,7 +70,7 @@ function importResults(file) {
         const status = { expected: 'Passed', flaky: 'Passed', unexpected: 'Failed', skipped: skipReason ? 'Not applicable' : 'Skipped' }[test.status] ?? test.status;
         rows.push({
           run_id: runId, run_at: runAt.slice(0, 10), site: SITE[siteId] ?? siteId, feature,
-          suite: specName === 'e2e' ? 'Shopper journeys (E2E)' : specName === 'snapshot' ? 'Visual & page structure' : 'Regression checks',
+          suite: specName === 'e2e' ? 'Shopper journeys (E2E)' : specName === 'snapshot' ? 'Visual & page structure' : specName === 'a11y' ? 'Accessibility (axe, WCAG 2.1 AA)' : 'Regression checks',
           test: testName.charAt(0).toUpperCase() + testName.slice(1), status,
           seconds: last?.duration ? (last.duration / 1000).toFixed(1) : '',
           note: test.status === 'flaky' ? 'Passed on retry' : skipReason,
