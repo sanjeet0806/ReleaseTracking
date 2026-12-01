@@ -8,7 +8,7 @@ These are suggestions for the business to weigh, each tied to something QA measu
 3. **Ring size you can trust** (QA-032): show quarter sizes and "EU 62 / US 10" on designer rings; add a ring-size filter. Wrong-size fear is a classic reason not to buy jewelry online.
 
 ## Trust (luxury and pre-owned buyers need it)
-4. **Replace serial numbers with a "Serial verified" or "Entrupy authenticated" badge** (QA-013/033). Protects items from serial cloning and turns an exposure into a selling point. Show the badge on search cards, not only inside the photos.
+4. **Add a visible "Entrupy authenticated" badge** on search cards and product pages (Max Pawn). Showing serials is accepted by the business; a badge turns authentication into a selling point beyond the photos.
 5. **Remove the fake 5-star rating and collect real reviews** (QA-002): avoids a Google rich-result penalty and builds genuine social proof.
 
 ## Reduce friction

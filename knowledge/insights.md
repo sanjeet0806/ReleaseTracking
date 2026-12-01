@@ -2,7 +2,7 @@
 
 Last reviewed: 2026-12-01. Use these to decide where to look next.
 
-1. **Serial numbers appear through three channels** (feed accepted by the QA owner as QA-004; page and link previews still open). Tags in the public feed (QA-004: EZPAWN >= 16,828 products, Max Pawn 1,388), the product page spec table (QA-013: EZPAWN 96% of products; QA-033: Max Pawn 1,388 pages) and `og:`/`twitter:description` meta tags (link previews). One decision from data owners closes all three.
+1. **Serial numbers appear through three channels; all accepted by the QA owner (QA-004, QA-013, QA-033 closed).** Tags in the public feed (QA-004: EZPAWN >= 16,828 products, Max Pawn 1,388), the product page spec table (QA-013: EZPAWN 96% of products; QA-033: Max Pawn 1,388 pages) and `og:`/`twitter:description` meta tags (link previews).
 2. **Max Pawn catalog data comes in batches with different quality.** 328 products published 9 Jun - 15 Sep 2026 have `undefined_` tags and no store tag (one import/mapping problem). Uncategorized products also get the wrong spec template ("Voltage" holding materials). Recently added items (awaiting manual review) are the best tagged.
 3. **Filters depend on tags, not on what the page shows.** A product page can look perfect while the item is invisible to KARAT/STONE/CATEGORY filters (QA-030, QA-031: only 95 of 1,236 jewelry items are in the KARAT filter).
 4. **Two location controls disagree on EZPAWN** (header 1-100 mi, filter 10-60 mi; QA-003/QA-014).
