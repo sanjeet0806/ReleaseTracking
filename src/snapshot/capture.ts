@@ -62,7 +62,9 @@ export function comparablePath(href: string, origin: string): string {
   try {
     const u = new URL(href, origin);
     const external = u.origin !== new URL(origin).origin;
-    for (const k of [...u.searchParams.keys()]) if (/^(_pos|_sid|_ss|_psq|_v|variant|preview_theme_id|_ab|_fd|_bt)$/.test(k)) u.searchParams.delete(k);
+    // On this site, keep only the search term: other parameters are page state that apps such as
+    // Wizzy rewrite on every visit (session tokens, sort and filter lists, store ids).
+    if (!external) for (const k of [...u.searchParams.keys()]) if (k !== 'q') u.searchParams.delete(k);
     const q = u.searchParams.toString();
     return (external ? u.host : '') + u.pathname.replace(/\/$/, '') + (q ? `?${q}` : '') || '/';
   } catch {

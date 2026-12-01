@@ -41,8 +41,12 @@
       "path": "/collections/designers"
     },
     {
-      "name": "Search results",
+      "name": "Search results (Shopify)",
       "path": "/search?q=gucci"
+    },
+    {
+      "name": "Search results",
+      "path": "/pages/search?q=gucci"
     },
     {
       "name": "Cart",

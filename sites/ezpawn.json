@@ -38,8 +38,12 @@
       "path": "/collections/electronics"
     },
     {
-      "name": "Search results",
+      "name": "Search results (Shopify)",
       "path": "/search?q=ring"
+    },
+    {
+      "name": "Search results",
+      "path": "/pages/search?q=ring"
     },
     {
       "name": "Cart",
