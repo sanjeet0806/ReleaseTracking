@@ -1,5 +1,8 @@
 """QA-030: full list of Max Pawn products with incomplete tag setup.
 
+Out of scope (QA owner, 2026-12-01): the "pendingtagsetup" tag is a deliberate marker for
+manual review in the tag portal, so it is not checked or reported.
+
 Reads https://maxpawn.com/products.json (public, read-only, 1 request/second).
 Writes CSV + XLSX to the output folder. Serial-number tags are never written.
 Usage: python3 -I qa030_export.py <outdir>
@@ -27,8 +30,7 @@ for p in products:
     tags = [t for t in p['tags'] if not is_serial(t)]
     cats = [t for t in tags if t.startswith('Category_') and len(t) > len('Category_')]
     undef = [t for t in tags if t.lower().startswith('undefined_')]
-    pending = 'pendingtagsetup' in [t.lower() for t in tags]
-    if not (pending or undef or not cats):
+    if not (undef or not cats):
         continue
     skus = sorted({v.get('sku') or '' for v in p.get('variants', [])} - {''})
     prices = sorted({v.get('price') for v in p.get('variants', [])})
@@ -45,7 +47,6 @@ for p in products:
         'no_category': 'Yes' if not cats else '',
         'category': ', '.join(c.split('_', 1)[1] for c in cats),
         'undefined_tags': ' | '.join(undef),
-        'pendingtagsetup': 'Yes' if pending else '',
         'published': (p.get('published_at') or '')[:10],
         'updated': (p.get('updated_at') or '')[:10],
     })
@@ -53,11 +54,10 @@ for p in products:
 COLS = list(rows[0].keys()) if rows else []
 HEAD = {'sku': 'SKU', 'product_id': 'Shopify product ID', 'title': 'Product title', 'url': 'Product link', 'store': 'Store tag',
         'price': 'Price', 'in_stock': 'In stock', 'no_category': 'No category', 'category': 'Category',
-        'undefined_tags': 'Tags named undefined_', 'pendingtagsetup': 'Tagged pendingtagsetup', 'published': 'Published', 'updated': 'Last updated'}
+        'undefined_tags': 'Tags named undefined_', 'published': 'Published', 'updated': 'Last updated'}
 groups = {
     'No category': [r for r in rows if r['no_category']],
     'undefined_ tags': [r for r in rows if r['undefined_tags']],
-    'pendingtagsetup': [r for r in rows if r['pendingtagsetup']],
 }
 stamp = datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')
 
@@ -82,11 +82,11 @@ ws.append([])
 ws.append(['Meaning'])
 ws.append(['No category', 'No tag starting "Category_" - product may be missing from category pages and the CATEGORIES filter.'])
 ws.append(['undefined_ tags', 'Tags whose name part was never filled in, e.g. "undefined_14K (.585)" instead of "Karat_14K (.585)".'])
-ws.append(['pendingtagsetup', 'Product still carries the "pendingtagsetup" marker, which suggests tag setup was not completed.'])
+ws.append(['Not checked', '"pendingtagsetup" is a deliberate marker for manual review in the tag portal (QA owner decision, 2026-12-01).'])
 ws.column_dimensions['A'].width = 22; ws.column_dimensions['B'].width = 12; ws.column_dimensions['C'].width = 16; ws.column_dimensions['D'].width = 10
 fill = PatternFill('solid', start_color='0B2E59')
 widths = {'sku': 16, 'product_id': 16, 'title': 60, 'url': 50, 'store': 10, 'price': 10, 'in_stock': 9, 'no_category': 11,
-          'category': 18, 'undefined_tags': 40, 'pendingtagsetup': 14, 'published': 11, 'updated': 12}
+          'category': 18, 'undefined_tags': 40, 'published': 11, 'updated': 12}
 for name, g in [('All affected', rows), *groups.items()]:
     s = wb.create_sheet(name[:31])
     s.append([HEAD[c] for c in COLS])

@@ -187,3 +187,11 @@ hide the others. Edit `dashboard/coverage.csv` (feature plan per site) and
 each working session). A ticket is tied to a finding by `[QA-xxx]` at the start
 of its title; the dashboard shows each finding's ticket and status, and the
 epic's progress. Evidence for individual findings is in `findings/evidence/<ID>/`.
+
+### Out-of-scope decisions (QA owner)
+
+| Date | Decision |
+|---|---|
+| 2026-12-01 | QA-019 (unnamed links, EZPAWN) closed as not a bug; axe rule `link-name` ignored for EZPAWN. |
+| 2026-12-01 | Screen-reader (blind shopper) checks out of scope for now; accessibility checks cover zoom, contrast and keyboard only. QA-020, 021, 023-026, 028 deferred. |
+| 2026-12-01 | Max Pawn tag `pendingtagsetup` is a deliberate marker for manual review in the tag portal; never checked or reported. |
