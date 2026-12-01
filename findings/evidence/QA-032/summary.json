@@ -1,11 +1,11 @@
 {
- "read_at": "2026-12-01 18:29 UTC",
+ "read_at": "2026-12-01 18:31 UTC",
  "products": 3425,
  "with_spec_table": 3425,
  "serial_rows_shown": 2170,
  "Wrong attribute for category": {
-  "rows": 166,
-  "products": 114
+  "rows": 438,
+  "products": 256
  },
  "Attribute listed twice": {
   "rows": 225,
@@ -20,6 +20,10 @@
   "products": 246
  },
  "wrong_attribute_top": [
+  [
+   "(no category): Voltage",
+   272
+  ],
   [
    "Handbags: Regular Outerwear",
    20
@@ -114,10 +118,6 @@
   ],
   [
    "(no category): Name of Game",
-   1
-  ],
-  [
-   "(no category): Is This a Chromebook?",
    1
   ]
  ],

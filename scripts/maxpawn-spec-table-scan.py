@@ -4,8 +4,8 @@ Reads the public catalog feed https://maxpawn.com/products.json (read-only, 1 re
 and the "tblSpecs" table inside each product description.
 
 Checks:
-  1. Attribute that does not belong to the product's category (label used on < 3% of that
-     category's products, e.g. "Voltage" on a handbag).
+  1. Attribute that does not belong to the product's category: "Voltage" on anything that is not
+     electronics or instruments, or a label used on < 3% of that category's products.
   2. Same attribute listed twice.
   3. Placeholder value shown to shoppers (UNIDENTIFIED, CAN NOT FIND, N/A, undefined, ...).
   4. Title vs. table mismatch for ring size, karat and weight in grams.
@@ -84,7 +84,10 @@ for it in items:
                 out_rows['placeholder'].append({**base(it), 'attribute': lab, 'value': val, 'detail': 'Serial# row shown with a placeholder value'})
             continue  # never record serial values
         share = freq[cat][lab] / size[cat] if size[cat] else 0
-        if size[cat] >= 20 and share < RARE:
+        if lab.lower() == 'voltage' and 'electronic' not in cat.lower() and 'instrument' not in cat.lower():
+            out_rows['wrong_attribute'].append({**base(it), 'attribute': lab, 'value': val,
+                'detail': f'"Voltage" on a {cat} product; value looks like a material'})
+        elif size[cat] >= 20 and share < RARE:
             out_rows['wrong_attribute'].append({**base(it), 'attribute': lab, 'value': val,
                 'detail': f'"{lab}" appears on {freq[cat][lab]} of {size[cat]} {cat} products ({share:.1%})'})
         if PLACEHOLDER.match(val):
