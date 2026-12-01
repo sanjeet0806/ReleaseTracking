@@ -1,0 +1,7 @@
+run_id,run_at,site,feature,suite,test,status,seconds,note
+2026-12-01 18:05 UTC,2026-12-01,EZPAWN,Catalog & product data,Regression checks,Key collections are served and have products,Passed,6.2,
+2026-12-01 18:05 UTC,2026-12-01,EZPAWN,Catalog & product data,Regression checks,Sampled catalog page has complete product data,Passed,1.2,
+2026-12-01 18:05 UTC,2026-12-01,EZPAWN,Catalog & product data,Regression checks,Sampled product pages match product data and structured data is valid,Passed,21.8,
+2026-12-01 18:05 UTC,2026-12-01,Max Pawn,Catalog & product data,Regression checks,Key collections are served and have products,Passed,7.2,
+2026-12-01 18:05 UTC,2026-12-01,Max Pawn,Catalog & product data,Regression checks,Sampled catalog page has complete product data,Failed,0.7,
+2026-12-01 18:05 UTC,2026-12-01,Max Pawn,Catalog & product data,Regression checks,Sampled product pages match product data and structured data is valid,Passed,21.3,

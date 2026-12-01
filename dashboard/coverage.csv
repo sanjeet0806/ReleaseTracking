@@ -15,10 +15,10 @@ order,feature,site,status,tests_run,what_is_checked,gap
 7,Cart,Max Pawn,Covered,1,"Add, price matches product page, Checkout button present (not clicked), quantity, remove",
 8,Site health,EZPAWN,Covered,0,"Key pages load, redirects, response time",
 8,Site health,Max Pawn,Covered,0,"Key pages load, redirects, response time",
-9,Catalog & product data,EZPAWN,Not run yet,0,"Sampled products: required fields, prices, images, structured data, serial numbers",Built; not run in the current session
-9,Catalog & product data,Max Pawn,Not run yet,0,"Sampled products: required fields, prices, images, structured data, serial numbers",Built; not run in the current session
-10,Content & policies,EZPAWN,Not run yet,0,"Policy and info page text vs. approved text, header and footer links",Built; not run in the current session
-10,Content & policies,Max Pawn,Not run yet,0,"Policy and info page text vs. approved text, header and footer links",Built; not run in the current session
+9,Catalog & product data,EZPAWN,Covered,0,"Sampled products: required fields, prices, images, structured data, serial numbers",
+9,Catalog & product data,Max Pawn,Covered,0,"Sampled products: required fields, prices, images, structured data, serial numbers",
+10,Content & policies,EZPAWN,Covered,0,"Policy and info page text vs. approved text, header and footer links",
+10,Content & policies,Max Pawn,Covered,0,"Policy and info page text vs. approved text, header and footer links",
 11,Login & account,EZPAWN,Not covered,0,"Sign in, account pages, saved wishlist",Waiting on test credentials
 11,Login & account,Max Pawn,Not covered,0,"Sign in, account pages, saved wishlist",Waiting on test credentials
 12,Checkout,EZPAWN,Not covered,0,"Checkout up to payment, no order placed",Non-prod only: waiting on a non-prod URL

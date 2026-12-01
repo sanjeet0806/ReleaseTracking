@@ -27,3 +27,5 @@ QA-025,EZPAWN,Medium,"Deferred: screen-reader audience out of scope for now (QA 
 QA-026,Both,Low,"Deferred: screen-reader audience out of scope for now (QA owner, 2026-12-01)",Accessibility,"Invalid list markup (ul containing div or a) - EZPAWN 5 pages, Max Pawn 22 pages",2026-12-01
 QA-027,EZPAWN,Medium,Open (new),Accessibility,Keyboard users cannot reach a scrollable area (online-exclusive product page) or the map frame (store-inventory product page),2026-12-01
 QA-028,EZPAWN,Medium,"Deferred: screen-reader audience out of scope for now (QA owner, 2026-12-01)",Accessibility,"Search box is announced as ""Translation missing: en.Search iPhones, gold chains, tools..."" (missing theme translation in its accessible name)",2026-12-01
+QA-029,Max Pawn,Low,Open (new),Catalog data,Product type is blank on every product sampled (250 of 250); same as QA-010 on EZPAWN,2026-12-01
+QA-030,Max Pawn,Medium,Open (new),Catalog data,"Incomplete product tag setup: 249 of 3,423 products have no Category tag, 328 have tags named ""undefined_..."" (e.g. undefined_14K), 1,545 still tagged ""pendingtagsetup""",2026-12-01

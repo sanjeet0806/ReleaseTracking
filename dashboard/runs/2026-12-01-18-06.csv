@@ -1,0 +1,5 @@
+run_id,run_at,site,feature,suite,test,status,seconds,note
+2026-12-01 18:06 UTC,2026-12-01,EZPAWN,Content & policies,Regression checks,Page text matches the approved baseline,Passed,6.5,
+2026-12-01 18:06 UTC,2026-12-01,EZPAWN,Content & policies,Regression checks,Header and footer links match the approved baseline,Passed,1.0,
+2026-12-01 18:06 UTC,2026-12-01,Max Pawn,Content & policies,Regression checks,Page text matches the approved baseline,Passed,10.4,
+2026-12-01 18:06 UTC,2026-12-01,Max Pawn,Content & policies,Regression checks,Header and footer links match the approved baseline,Passed,1.0,
