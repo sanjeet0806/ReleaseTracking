@@ -38,3 +38,9 @@ Other lowercase names on jewelry: `material_` 1,132, `stonetype_` 841, `store_` 
 `manufacturer_` 413, `quality_` 62. The earlier "no karat tag 861" figure only looked for the
 capital spelling and is replaced by this table. The 280 items with `undefined_` tags also carry a
 lowercase `karat_` tag.
+
+## Filter applied on the Jewelry page (2026-12-01)
+https://maxpawn.com/collections/jewelry, KARAT filter options: 10K (.417) (2), 14K (.585) (29),
+18K (.750) (18). The Jewelry collection holds 559 14K items (30 tagged `Karat_14K`, 529 tagged
+`karat_14K`). Ticking 14K returns 29 items: only the capital-K tags are counted.
+Screenshot: karat-filter-14k-applied-jewelry-page.png.
