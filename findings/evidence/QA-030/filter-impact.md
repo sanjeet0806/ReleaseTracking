@@ -33,7 +33,7 @@ Live test: searching the 14k wedding set SKU 144020057491 (tag `karat_14K (.585)
 KARAT filter; searching the bangle SKU 144020057274 (tag `Karat_14K (.585)`) shows it.
 Screenshots: karat-filter-lowercase-tag-not-shown.png, karat-filter-capital-tag-shown.png.
 
-Stone has the same pattern: 1,179 jewelry items use `stone_` (lowercase), about 54 use `Stone_`.
+Stone: 1,179 jewelry items use `stone_` (lowercase), about 54 use `Stone_`, but the STONE filter does read the lowercase tag (it lists Yes/No values that only exist in `stone_`), so STONE is not affected.
 Other lowercase names on jewelry: `material_` 1,132, `stonetype_` 841, `store_` 1,103,
 `manufacturer_` 413, `quality_` 62. The earlier "no karat tag 861" figure only looked for the
 capital spelling and is replaced by this table. The 280 items with `undefined_` tags also carry a

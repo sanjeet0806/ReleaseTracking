@@ -14,7 +14,7 @@ Last reviewed: 2026-12-01.
 
 ## Product data model (what drives what)
 - **Tags are `Name_Value` pairs** and drive Wizzy filters and collections: `Category_`, `Store_`, `Karat_`, `Material Type_`, `Stone_`, `Color_`, `Style_`, `Manufacturer_`, `Model Number_`, `Serial#_`, plus EZPAWN `state_`, `city_`.
-  - **Tag names are case-sensitive for Wizzy filters:** `Karat_14K` is filterable, `karat_14K` is not (verified 2026-12-01). Max Pawn uses both spellings.
+  - **The KARAT filter is case-sensitive:** `Karat_14K` is filterable, `karat_14K` is not (verified 2026-12-01, bug EC-360). The STONE filter does read lowercase `stone_`. Check each facet separately.
   - A wrong name breaks filtering: `undefined_14K` instead of `Karat_14K` hides the item from the KARAT filter (QA-031); no `Category_` hides it from category pages (QA-030).
 - **Spec table** (what shoppers read on the product page) lives inside the product description (`body_html`): Max Pawn `<table class="tblSpecs">`, EZPAWN "Item Details". It is separate from tags; the page can be right while tags are wrong (and vice versa).
 - **Meta tags:** `og:description` and `twitter:description` are built from the description, so anything in the spec table (including Serial#) appears in social and search previews.
