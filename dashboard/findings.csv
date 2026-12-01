@@ -18,12 +18,12 @@ QA-016,EZPAWN,Low,Open (new),Search,"Search for ""gold"" reports exactly 20,000 
 QA-017,Max Pawn,Low,Open (new),Cart,"Pressing ""+"" on a one-of-a-kind item keeps quantity 1 with no message to the shopper",2026-12-01
 QA-018,Both,High,Open (new),Accessibility,Pinch-to-zoom is disabled on mobile (viewport maximum-scale=1.0) on every page,2026-12-01
 QA-019,EZPAWN,High,"Closed: not a bug (QA owner, 2026-12-01)",Accessibility,"Links with no name for screen readers, invisible when focused: header ""Show Me How"" link (0x0 px, every page), 3 image links per product card, footer ""Powered by Shopify"" (20 on home page, 56 on 19 pages)",2026-12-01
-QA-020,Both,High,Open (new),Accessibility,"Filter fields with no label for screen readers: EZPAWN zip box and radius slider (""Shop By Locations"", 4 pages); Max Pawn price-range checkboxes (6 pages, 30 fields)",2026-12-01
-QA-021,EZPAWN,Medium,Open (new),Accessibility,Cart icon uses an ARIA attribute not allowed on its element (aria-expanded on a span) - every page,2026-12-01
+QA-020,Both,High,"Deferred: screen-reader audience out of scope for now (QA owner, 2026-12-01)",Accessibility,"Filter fields with no label for screen readers: EZPAWN zip box and radius slider (""Shop By Locations"", 4 pages); Max Pawn price-range checkboxes (6 pages, 30 fields)",2026-12-01
+QA-021,EZPAWN,Medium,"Deferred: screen-reader audience out of scope for now (QA owner, 2026-12-01)",Accessibility,Cart icon uses an ARIA attribute not allowed on its element (aria-expanded on a span) - every page,2026-12-01
 QA-022,Both,Medium,Open (new),Accessibility,"Text below minimum contrast: EZPAWN ""Set zip"" and 96 more (4.48:1); Max Pawn ""Max Deals"" white on red (3.99:1); 4.5:1 required",2026-12-01
-QA-023,Max Pawn,High,Open (new),Accessibility,"Store and authenticity images have no alt text (5 pages, e.g. maxpawn_sahara.png)",2026-12-01
-QA-024,Max Pawn,Medium,Open (new),Accessibility,Store pages: Google Maps frames have no title (3 pages) and map links have no text (2 pages),2026-12-01
-QA-025,EZPAWN,Medium,Open (new),Accessibility,"Search ""clear"" button has no text for screen readers (search results page)",2026-12-01
-QA-026,Both,Low,Open (new),Accessibility,"Invalid list markup (ul containing div or a) - EZPAWN 5 pages, Max Pawn 22 pages",2026-12-01
+QA-023,Max Pawn,High,"Deferred: screen-reader audience out of scope for now (QA owner, 2026-12-01)",Accessibility,"Store and authenticity images have no alt text (5 pages, e.g. maxpawn_sahara.png)",2026-12-01
+QA-024,Max Pawn,Medium,"Deferred: screen-reader audience out of scope for now (QA owner, 2026-12-01)",Accessibility,Store pages: Google Maps frames have no title (3 pages) and map links have no text (2 pages),2026-12-01
+QA-025,EZPAWN,Medium,"Deferred: screen-reader audience out of scope for now (QA owner, 2026-12-01)",Accessibility,"Search ""clear"" button has no text for screen readers (search results page)",2026-12-01
+QA-026,Both,Low,"Deferred: screen-reader audience out of scope for now (QA owner, 2026-12-01)",Accessibility,"Invalid list markup (ul containing div or a) - EZPAWN 5 pages, Max Pawn 22 pages",2026-12-01
 QA-027,EZPAWN,Medium,Open (new),Accessibility,Keyboard users cannot reach a scrollable area (online-exclusive product page) or the map frame (store-inventory product page),2026-12-01
-QA-028,EZPAWN,Medium,Open (new),Accessibility,"Search box is announced as ""Translation missing: en.Search iPhones, gold chains, tools..."" (missing theme translation in its accessible name)",2026-12-01
+QA-028,EZPAWN,Medium,"Deferred: screen-reader audience out of scope for now (QA owner, 2026-12-01)",Accessibility,"Search box is announced as ""Translation missing: en.Search iPhones, gold chains, tools..."" (missing theme translation in its accessible name)",2026-12-01

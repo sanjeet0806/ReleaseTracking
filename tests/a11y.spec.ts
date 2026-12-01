@@ -7,6 +7,7 @@ import { recordFinding, verify } from '../src/findings/finding';
 
 /**
  * Accessibility: scans each key page (desktop) with axe against WCAG 2.0/2.1
+ * (sighted-shopper rules only; see IN_SCOPE_RULES)
  * A and AA, and compares with the approved baseline in
  * baselines/<site>/a11y.json (rule → impact, affected elements per page).
  *
@@ -20,6 +21,13 @@ import { recordFinding, verify } from '../src/findings/finding';
  */
 
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
+/**
+ * Scope set by the QA owner (2026-12-01): screen-reader (blind shopper) checks are
+ * out of scope for now. Only rules that affect sighted shoppers run:
+ * zoom on mobile, text contrast, and keyboard access. To bring screen-reader
+ * checks back, remove this list and the .withRules() call below.
+ */
+const IN_SCOPE_RULES = ['meta-viewport', 'meta-viewport-large', 'color-contrast', 'scrollable-region-focusable', 'frame-focusable-content'];
 type PageIssues = Record<string, { impact: string; count: number; help: string }>;
 type Baseline = Record<string, PageIssues>;
 
@@ -50,7 +58,7 @@ for (const s of loadSites()) {
           }
           await page.goto(url, { waitUntil: 'load', timeout: 45_000 }).catch(() => undefined);
           await page.waitForLoadState('networkidle', { timeout: 8_000 }).catch(() => undefined);
-          const result = await new AxeBuilder({ page }).withTags(TAGS).analyze();
+          const result = await new AxeBuilder({ page }).withTags(TAGS).withRules(IN_SCOPE_RULES).analyze();
           const issues: PageIssues = {};
           for (const v of result.violations) issues[v.id] = { impact: v.impact ?? 'unknown', count: v.nodes.length, help: v.help };
           const slug = snapshotSlug(p.name);

@@ -174,7 +174,7 @@ function render() {
   try { localStorage.setItem('qa-dash-filters', JSON.stringify(state)); } catch (e) { /* no storage */ }
   const tests = DATA.tests.filter(siteOk);
   const cov = DATA.coverage.filter((c) => siteOk(c) && c.status !== 'Not applicable');
-  const isClosed = (f) => /^closed/i.test(f.status || '');
+  const isClosed = (f) => /^(closed|deferred)/i.test(f.status || '');
   const allFinds = DATA.findings.filter(siteOk);
   const finds = allFinds.filter((f) => !isClosed(f));
   const passed = tests.filter((t) => t.status === 'Passed').length;
