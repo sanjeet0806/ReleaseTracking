@@ -18,7 +18,7 @@ QA-016,EZPAWN,Low,Open (new),Search,"Search for ""gold"" reports exactly 20,000 
 QA-017,Max Pawn,Low,Open (new),Cart,"Pressing ""+"" on a one-of-a-kind item keeps quantity 1 with no message to the shopper",2026-12-01
 QA-018,Both,High,Open (new),Accessibility,Pinch-to-zoom is disabled on mobile (viewport maximum-scale=1.0) on every page,2026-12-01
 QA-019,EZPAWN,High,"Closed: not a bug (QA owner, 2026-12-01)",Accessibility,"Links with no name for screen readers, invisible when focused: header ""Show Me How"" link (0x0 px, every page), 3 image links per product card, footer ""Powered by Shopify"" (20 on home page, 56 on 19 pages)",2026-12-01
-QA-020,Both,High,Open (new),Accessibility,"Search filter checkboxes and zip field have no labels - EZPAWN 4 pages, Max Pawn 6 pages (30 fields)",2026-12-01
+QA-020,Both,High,Open (new),Accessibility,"Filter fields with no label for screen readers: EZPAWN zip box and radius slider (""Shop By Locations"", 4 pages); Max Pawn price-range checkboxes (6 pages, 30 fields)",2026-12-01
 QA-021,EZPAWN,Medium,Open (new),Accessibility,Cart icon uses an ARIA attribute not allowed on its element (aria-expanded on a span) - every page,2026-12-01
 QA-022,Both,Medium,Open (new),Accessibility,"Text below minimum contrast: EZPAWN ""Set zip"" and 96 more (4.48:1); Max Pawn ""Max Deals"" white on red (3.99:1); 4.5:1 required",2026-12-01
 QA-023,Max Pawn,High,Open (new),Accessibility,"Store and authenticity images have no alt text (5 pages, e.g. maxpawn_sahara.png)",2026-12-01

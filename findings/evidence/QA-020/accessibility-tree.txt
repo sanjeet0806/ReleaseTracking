@@ -1,0 +1,18 @@
+QA-020 evidence: accessibility tree (what assistive technology receives), 2026-12-01, desktop Chrome.
+
+EZPAWN https://shop.ezpawn.com/collections/all  -  filter "Shop By Locations"
+  - text: Shop By Locations Enter zipcode
+  - spinbutton                      <- zip box: no name (should be "Zip code")
+  - text: use my current location Search Radius (35miles)
+  - slider: "35"                    <- radius: no name (should be "Search radius")
+  Elements: <input type="number" name="wizzy-zip">, <input type="range" class="wizzy-radius-slider-input" min="10" max="60">
+
+Max Pawn https://maxpawn.com/collections/jewelry  -  filter "PRICE"
+  - listitem:
+    - checkbox                      <- no name
+    - text: $1 - $500               <- visible text, not tied to the checkbox
+  (same for $501 - $1000, $1001 - $2000, $2001 - $5000, $5000 & ABOVE)
+  Element: <input type="checkbox" class="wizzy-facet-list-item-checkbox-input"> (no id, no aria-label, not inside a <label>)
+
+Axe rule: label (WCAG 1.3.1 Info and Relationships, 4.1.2 Name, Role, Value).
+Scope from the 2026-12-01 scan: EZPAWN 4 pages (all products, jewelry, electronics, search); Max Pawn 6 pages (all products, handbags, jewelry, watches, designers, search; 30 fields).
