@@ -1,0 +1,456 @@
+{
+  "home": {
+    "color-contrast": {
+      "impact": "serious",
+      "count": 1,
+      "help": "Elements must meet minimum color contrast ratio thresholds"
+    },
+    "list": {
+      "impact": "serious",
+      "count": 1,
+      "help": "<ul> and <ol> must only directly contain <li>, <script> or <template> elements"
+    },
+    "meta-viewport": {
+      "impact": "critical",
+      "count": 1,
+      "help": "Zooming and scaling must not be disabled"
+    }
+  },
+  "all-products": {
+    "color-contrast": {
+      "impact": "serious",
+      "count": 1,
+      "help": "Elements must meet minimum color contrast ratio thresholds"
+    },
+    "label": {
+      "impact": "critical",
+      "count": 5,
+      "help": "Form elements must have labels"
+    },
+    "list": {
+      "impact": "serious",
+      "count": 2,
+      "help": "<ul> and <ol> must only directly contain <li>, <script> or <template> elements"
+    },
+    "meta-viewport": {
+      "impact": "critical",
+      "count": 1,
+      "help": "Zooming and scaling must not be disabled"
+    }
+  },
+  "handbags": {
+    "color-contrast": {
+      "impact": "serious",
+      "count": 1,
+      "help": "Elements must meet minimum color contrast ratio thresholds"
+    },
+    "label": {
+      "impact": "critical",
+      "count": 5,
+      "help": "Form elements must have labels"
+    },
+    "list": {
+      "impact": "serious",
+      "count": 2,
+      "help": "<ul> and <ol> must only directly contain <li>, <script> or <template> elements"
+    },
+    "meta-viewport": {
+      "impact": "critical",
+      "count": 1,
+      "help": "Zooming and scaling must not be disabled"
+    }
+  },
+  "jewelry": {
+    "color-contrast": {
+      "impact": "serious",
+      "count": 1,
+      "help": "Elements must meet minimum color contrast ratio thresholds"
+    },
+    "label": {
+      "impact": "critical",
+      "count": 5,
+      "help": "Form elements must have labels"
+    },
+    "list": {
+      "impact": "serious",
+      "count": 2,
+      "help": "<ul> and <ol> must only directly contain <li>, <script> or <template> elements"
+    },
+    "meta-viewport": {
+      "impact": "critical",
+      "count": 1,
+      "help": "Zooming and scaling must not be disabled"
+    }
+  },
+  "watches": {
+    "color-contrast": {
+      "impact": "serious",
+      "count": 1,
+      "help": "Elements must meet minimum color contrast ratio thresholds"
+    },
+    "label": {
+      "impact": "critical",
+      "count": 5,
+      "help": "Form elements must have labels"
+    },
+    "list": {
+      "impact": "serious",
+      "count": 2,
+      "help": "<ul> and <ol> must only directly contain <li>, <script> or <template> elements"
+    },
+    "meta-viewport": {
+      "impact": "critical",
+      "count": 1,
+      "help": "Zooming and scaling must not be disabled"
+    }
+  },
+  "designers": {
+    "color-contrast": {
+      "impact": "serious",
+      "count": 1,
+      "help": "Elements must meet minimum color contrast ratio thresholds"
+    },
+    "label": {
+      "impact": "critical",
+      "count": 5,
+      "help": "Form elements must have labels"
+    },
+    "list": {
+      "impact": "serious",
+      "count": 2,
+      "help": "<ul> and <ol> must only directly contain <li>, <script> or <template> elements"
+    },
+    "meta-viewport": {
+      "impact": "critical",
+      "count": 1,
+      "help": "Zooming and scaling must not be disabled"
+    }
+  },
+  "search-results-shopify": {
+    "color-contrast": {
+      "impact": "serious",
+      "count": 1,
+      "help": "Elements must meet minimum color contrast ratio thresholds"
+    },
+    "list": {
+      "impact": "serious",
+      "count": 2,
+      "help": "<ul> and <ol> must only directly contain <li>, <script> or <template> elements"
+    },
+    "meta-viewport": {
+      "impact": "critical",
+      "count": 1,
+      "help": "Zooming and scaling must not be disabled"
+    }
+  },
+  "search-results": {
+    "color-contrast": {
+      "impact": "serious",
+      "count": 1,
+      "help": "Elements must meet minimum color contrast ratio thresholds"
+    },
+    "label": {
+      "impact": "critical",
+      "count": 5,
+      "help": "Form elements must have labels"
+    },
+    "list": {
+      "impact": "serious",
+      "count": 2,
+      "help": "<ul> and <ol> must only directly contain <li>, <script> or <template> elements"
+    },
+    "meta-viewport": {
+      "impact": "critical",
+      "count": 1,
+      "help": "Zooming and scaling must not be disabled"
+    }
+  },
+  "cart": {
+    "color-contrast": {
+      "impact": "serious",
+      "count": 1,
+      "help": "Elements must meet minimum color contrast ratio thresholds"
+    },
+    "list": {
+      "impact": "serious",
+      "count": 1,
+      "help": "<ul> and <ol> must only directly contain <li>, <script> or <template> elements"
+    },
+    "meta-viewport": {
+      "impact": "critical",
+      "count": 1,
+      "help": "Zooming and scaling must not be disabled"
+    }
+  },
+  "login": {
+    "color-contrast": {
+      "impact": "serious",
+      "count": 1,
+      "help": "Elements must meet minimum color contrast ratio thresholds"
+    },
+    "list": {
+      "impact": "serious",
+      "count": 1,
+      "help": "<ul> and <ol> must only directly contain <li>, <script> or <template> elements"
+    },
+    "meta-viewport": {
+      "impact": "critical",
+      "count": 1,
+      "help": "Zooming and scaling must not be disabled"
+    }
+  },
+  "about-us": {
+    "color-contrast": {
+      "impact": "serious",
+      "count": 1,
+      "help": "Elements must meet minimum color contrast ratio thresholds"
+    },
+    "list": {
+      "impact": "serious",
+      "count": 1,
+      "help": "<ul> and <ol> must only directly contain <li>, <script> or <template> elements"
+    },
+    "meta-viewport": {
+      "impact": "critical",
+      "count": 1,
+      "help": "Zooming and scaling must not be disabled"
+    }
+  },
+  "authenticity": {
+    "color-contrast": {
+      "impact": "serious",
+      "count": 1,
+      "help": "Elements must meet minimum color contrast ratio thresholds"
+    },
+    "image-alt": {
+      "impact": "critical",
+      "count": 1,
+      "help": "Images must have alternative text"
+    },
+    "list": {
+      "impact": "serious",
+      "count": 1,
+      "help": "<ul> and <ol> must only directly contain <li>, <script> or <template> elements"
+    },
+    "meta-viewport": {
+      "impact": "critical",
+      "count": 1,
+      "help": "Zooming and scaling must not be disabled"
+    }
+  },
+  "layaway": {
+    "color-contrast": {
+      "impact": "serious",
+      "count": 1,
+      "help": "Elements must meet minimum color contrast ratio thresholds"
+    },
+    "list": {
+      "impact": "serious",
+      "count": 1,
+      "help": "<ul> and <ol> must only directly contain <li>, <script> or <template> elements"
+    },
+    "meta-viewport": {
+      "impact": "critical",
+      "count": 1,
+      "help": "Zooming and scaling must not be disabled"
+    }
+  },
+  "sahara-ave-store": {
+    "color-contrast": {
+      "impact": "serious",
+      "count": 1,
+      "help": "Elements must meet minimum color contrast ratio thresholds"
+    },
+    "frame-title": {
+      "impact": "serious",
+      "count": 1,
+      "help": "Frames must have an accessible name"
+    },
+    "image-alt": {
+      "impact": "critical",
+      "count": 1,
+      "help": "Images must have alternative text"
+    },
+    "link-name": {
+      "impact": "serious",
+      "count": 1,
+      "help": "Links must have discernible text"
+    },
+    "list": {
+      "impact": "serious",
+      "count": 1,
+      "help": "<ul> and <ol> must only directly contain <li>, <script> or <template> elements"
+    },
+    "meta-viewport": {
+      "impact": "critical",
+      "count": 1,
+      "help": "Zooming and scaling must not be disabled"
+    }
+  },
+  "decatur-blvd-store": {
+    "color-contrast": {
+      "impact": "serious",
+      "count": 1,
+      "help": "Elements must meet minimum color contrast ratio thresholds"
+    },
+    "frame-title": {
+      "impact": "serious",
+      "count": 1,
+      "help": "Frames must have an accessible name"
+    },
+    "image-alt": {
+      "impact": "critical",
+      "count": 1,
+      "help": "Images must have alternative text"
+    },
+    "list": {
+      "impact": "serious",
+      "count": 1,
+      "help": "<ul> and <ol> must only directly contain <li>, <script> or <template> elements"
+    },
+    "meta-viewport": {
+      "impact": "critical",
+      "count": 1,
+      "help": "Zooming and scaling must not be disabled"
+    }
+  },
+  "durango-store": {
+    "color-contrast": {
+      "impact": "serious",
+      "count": 1,
+      "help": "Elements must meet minimum color contrast ratio thresholds"
+    },
+    "image-alt": {
+      "impact": "critical",
+      "count": 1,
+      "help": "Images must have alternative text"
+    },
+    "list": {
+      "impact": "serious",
+      "count": 1,
+      "help": "<ul> and <ol> must only directly contain <li>, <script> or <template> elements"
+    },
+    "meta-viewport": {
+      "impact": "critical",
+      "count": 1,
+      "help": "Zooming and scaling must not be disabled"
+    }
+  },
+  "miami-beach-store": {
+    "color-contrast": {
+      "impact": "serious",
+      "count": 1,
+      "help": "Elements must meet minimum color contrast ratio thresholds"
+    },
+    "frame-title": {
+      "impact": "serious",
+      "count": 1,
+      "help": "Frames must have an accessible name"
+    },
+    "image-alt": {
+      "impact": "critical",
+      "count": 1,
+      "help": "Images must have alternative text"
+    },
+    "link-name": {
+      "impact": "serious",
+      "count": 1,
+      "help": "Links must have discernible text"
+    },
+    "list": {
+      "impact": "serious",
+      "count": 1,
+      "help": "<ul> and <ol> must only directly contain <li>, <script> or <template> elements"
+    },
+    "meta-viewport": {
+      "impact": "critical",
+      "count": 1,
+      "help": "Zooming and scaling must not be disabled"
+    }
+  },
+  "refund-policy": {
+    "color-contrast": {
+      "impact": "serious",
+      "count": 1,
+      "help": "Elements must meet minimum color contrast ratio thresholds"
+    },
+    "list": {
+      "impact": "serious",
+      "count": 2,
+      "help": "<ul> and <ol> must only directly contain <li>, <script> or <template> elements"
+    },
+    "meta-viewport": {
+      "impact": "critical",
+      "count": 1,
+      "help": "Zooming and scaling must not be disabled"
+    }
+  },
+  "shipping-policy": {
+    "color-contrast": {
+      "impact": "serious",
+      "count": 1,
+      "help": "Elements must meet minimum color contrast ratio thresholds"
+    },
+    "list": {
+      "impact": "serious",
+      "count": 1,
+      "help": "<ul> and <ol> must only directly contain <li>, <script> or <template> elements"
+    },
+    "meta-viewport": {
+      "impact": "critical",
+      "count": 1,
+      "help": "Zooming and scaling must not be disabled"
+    }
+  },
+  "privacy-policy": {
+    "color-contrast": {
+      "impact": "serious",
+      "count": 1,
+      "help": "Elements must meet minimum color contrast ratio thresholds"
+    },
+    "list": {
+      "impact": "serious",
+      "count": 1,
+      "help": "<ul> and <ol> must only directly contain <li>, <script> or <template> elements"
+    },
+    "meta-viewport": {
+      "impact": "critical",
+      "count": 1,
+      "help": "Zooming and scaling must not be disabled"
+    }
+  },
+  "terms-of-service": {
+    "color-contrast": {
+      "impact": "serious",
+      "count": 1,
+      "help": "Elements must meet minimum color contrast ratio thresholds"
+    },
+    "list": {
+      "impact": "serious",
+      "count": 1,
+      "help": "<ul> and <ol> must only directly contain <li>, <script> or <template> elements"
+    },
+    "meta-viewport": {
+      "impact": "critical",
+      "count": 1,
+      "help": "Zooming and scaling must not be disabled"
+    }
+  },
+  "product-page": {
+    "color-contrast": {
+      "impact": "serious",
+      "count": 1,
+      "help": "Elements must meet minimum color contrast ratio thresholds"
+    },
+    "list": {
+      "impact": "serious",
+      "count": 1,
+      "help": "<ul> and <ol> must only directly contain <li>, <script> or <template> elements"
+    },
+    "meta-viewport": {
+      "impact": "critical",
+      "count": 1,
+      "help": "Zooming and scaling must not be disabled"
+    }
+  }
+}

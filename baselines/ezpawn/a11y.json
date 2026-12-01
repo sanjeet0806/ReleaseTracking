@@ -1,0 +1,480 @@
+{
+  "home": {
+    "aria-allowed-attr": {
+      "impact": "critical",
+      "count": 1,
+      "help": "Elements must only use supported ARIA attributes"
+    },
+    "color-contrast": {
+      "impact": "serious",
+      "count": 11,
+      "help": "Elements must meet minimum color contrast ratio thresholds"
+    },
+    "link-name": {
+      "impact": "serious",
+      "count": 20,
+      "help": "Links must have discernible text"
+    },
+    "meta-viewport": {
+      "impact": "critical",
+      "count": 1,
+      "help": "Zooming and scaling must not be disabled"
+    }
+  },
+  "all-products": {
+    "aria-allowed-attr": {
+      "impact": "critical",
+      "count": 1,
+      "help": "Elements must only use supported ARIA attributes"
+    },
+    "color-contrast": {
+      "impact": "serious",
+      "count": 15,
+      "help": "Elements must meet minimum color contrast ratio thresholds"
+    },
+    "label": {
+      "impact": "critical",
+      "count": 2,
+      "help": "Form elements must have labels"
+    },
+    "link-name": {
+      "impact": "serious",
+      "count": 2,
+      "help": "Links must have discernible text"
+    },
+    "list": {
+      "impact": "serious",
+      "count": 1,
+      "help": "<ul> and <ol> must only directly contain <li>, <script> or <template> elements"
+    },
+    "meta-viewport": {
+      "impact": "critical",
+      "count": 1,
+      "help": "Zooming and scaling must not be disabled"
+    }
+  },
+  "online-exclusives": {
+    "aria-allowed-attr": {
+      "impact": "critical",
+      "count": 1,
+      "help": "Elements must only use supported ARIA attributes"
+    },
+    "color-contrast": {
+      "impact": "serious",
+      "count": 1,
+      "help": "Elements must meet minimum color contrast ratio thresholds"
+    },
+    "link-name": {
+      "impact": "serious",
+      "count": 2,
+      "help": "Links must have discernible text"
+    },
+    "list": {
+      "impact": "serious",
+      "count": 1,
+      "help": "<ul> and <ol> must only directly contain <li>, <script> or <template> elements"
+    },
+    "meta-viewport": {
+      "impact": "critical",
+      "count": 1,
+      "help": "Zooming and scaling must not be disabled"
+    }
+  },
+  "jewelry": {
+    "aria-allowed-attr": {
+      "impact": "critical",
+      "count": 1,
+      "help": "Elements must only use supported ARIA attributes"
+    },
+    "color-contrast": {
+      "impact": "serious",
+      "count": 2,
+      "help": "Elements must meet minimum color contrast ratio thresholds"
+    },
+    "label": {
+      "impact": "critical",
+      "count": 2,
+      "help": "Form elements must have labels"
+    },
+    "link-name": {
+      "impact": "serious",
+      "count": 2,
+      "help": "Links must have discernible text"
+    },
+    "list": {
+      "impact": "serious",
+      "count": 1,
+      "help": "<ul> and <ol> must only directly contain <li>, <script> or <template> elements"
+    },
+    "meta-viewport": {
+      "impact": "critical",
+      "count": 1,
+      "help": "Zooming and scaling must not be disabled"
+    }
+  },
+  "electronics": {
+    "aria-allowed-attr": {
+      "impact": "critical",
+      "count": 1,
+      "help": "Elements must only use supported ARIA attributes"
+    },
+    "color-contrast": {
+      "impact": "serious",
+      "count": 23,
+      "help": "Elements must meet minimum color contrast ratio thresholds"
+    },
+    "label": {
+      "impact": "critical",
+      "count": 2,
+      "help": "Form elements must have labels"
+    },
+    "link-name": {
+      "impact": "serious",
+      "count": 2,
+      "help": "Links must have discernible text"
+    },
+    "list": {
+      "impact": "serious",
+      "count": 1,
+      "help": "<ul> and <ol> must only directly contain <li>, <script> or <template> elements"
+    },
+    "meta-viewport": {
+      "impact": "critical",
+      "count": 1,
+      "help": "Zooming and scaling must not be disabled"
+    }
+  },
+  "search-results-shopify": {
+    "aria-allowed-attr": {
+      "impact": "critical",
+      "count": 1,
+      "help": "Elements must only use supported ARIA attributes"
+    },
+    "color-contrast": {
+      "impact": "serious",
+      "count": 1,
+      "help": "Elements must meet minimum color contrast ratio thresholds"
+    },
+    "link-name": {
+      "impact": "serious",
+      "count": 2,
+      "help": "Links must have discernible text"
+    },
+    "meta-viewport": {
+      "impact": "critical",
+      "count": 1,
+      "help": "Zooming and scaling must not be disabled"
+    }
+  },
+  "search-results": {
+    "aria-allowed-attr": {
+      "impact": "critical",
+      "count": 1,
+      "help": "Elements must only use supported ARIA attributes"
+    },
+    "button-name": {
+      "impact": "critical",
+      "count": 1,
+      "help": "Buttons must have discernible text"
+    },
+    "color-contrast": {
+      "impact": "serious",
+      "count": 26,
+      "help": "Elements must meet minimum color contrast ratio thresholds"
+    },
+    "label": {
+      "impact": "critical",
+      "count": 2,
+      "help": "Form elements must have labels"
+    },
+    "link-name": {
+      "impact": "serious",
+      "count": 2,
+      "help": "Links must have discernible text"
+    },
+    "list": {
+      "impact": "serious",
+      "count": 1,
+      "help": "<ul> and <ol> must only directly contain <li>, <script> or <template> elements"
+    },
+    "meta-viewport": {
+      "impact": "critical",
+      "count": 1,
+      "help": "Zooming and scaling must not be disabled"
+    }
+  },
+  "cart": {
+    "aria-allowed-attr": {
+      "impact": "critical",
+      "count": 1,
+      "help": "Elements must only use supported ARIA attributes"
+    },
+    "color-contrast": {
+      "impact": "serious",
+      "count": 1,
+      "help": "Elements must meet minimum color contrast ratio thresholds"
+    },
+    "link-name": {
+      "impact": "serious",
+      "count": 2,
+      "help": "Links must have discernible text"
+    },
+    "meta-viewport": {
+      "impact": "critical",
+      "count": 1,
+      "help": "Zooming and scaling must not be disabled"
+    }
+  },
+  "faq": {
+    "aria-allowed-attr": {
+      "impact": "critical",
+      "count": 1,
+      "help": "Elements must only use supported ARIA attributes"
+    },
+    "color-contrast": {
+      "impact": "serious",
+      "count": 1,
+      "help": "Elements must meet minimum color contrast ratio thresholds"
+    },
+    "link-name": {
+      "impact": "serious",
+      "count": 2,
+      "help": "Links must have discernible text"
+    },
+    "meta-viewport": {
+      "impact": "critical",
+      "count": 1,
+      "help": "Zooming and scaling must not be disabled"
+    }
+  },
+  "shop-online": {
+    "aria-allowed-attr": {
+      "impact": "critical",
+      "count": 1,
+      "help": "Elements must only use supported ARIA attributes"
+    },
+    "color-contrast": {
+      "impact": "serious",
+      "count": 1,
+      "help": "Elements must meet minimum color contrast ratio thresholds"
+    },
+    "link-name": {
+      "impact": "serious",
+      "count": 2,
+      "help": "Links must have discernible text"
+    },
+    "meta-viewport": {
+      "impact": "critical",
+      "count": 1,
+      "help": "Zooming and scaling must not be disabled"
+    }
+  },
+  "why-buy-from-us": {
+    "aria-allowed-attr": {
+      "impact": "critical",
+      "count": 1,
+      "help": "Elements must only use supported ARIA attributes"
+    },
+    "color-contrast": {
+      "impact": "serious",
+      "count": 1,
+      "help": "Elements must meet minimum color contrast ratio thresholds"
+    },
+    "link-name": {
+      "impact": "serious",
+      "count": 2,
+      "help": "Links must have discernible text"
+    },
+    "meta-viewport": {
+      "impact": "critical",
+      "count": 1,
+      "help": "Zooming and scaling must not be disabled"
+    }
+  },
+  "show-me-how": {
+    "aria-allowed-attr": {
+      "impact": "critical",
+      "count": 1,
+      "help": "Elements must only use supported ARIA attributes"
+    },
+    "color-contrast": {
+      "impact": "serious",
+      "count": 1,
+      "help": "Elements must meet minimum color contrast ratio thresholds"
+    },
+    "link-name": {
+      "impact": "serious",
+      "count": 2,
+      "help": "Links must have discernible text"
+    },
+    "meta-viewport": {
+      "impact": "critical",
+      "count": 1,
+      "help": "Zooming and scaling must not be disabled"
+    }
+  },
+  "contact-us": {
+    "aria-allowed-attr": {
+      "impact": "critical",
+      "count": 1,
+      "help": "Elements must only use supported ARIA attributes"
+    },
+    "color-contrast": {
+      "impact": "serious",
+      "count": 1,
+      "help": "Elements must meet minimum color contrast ratio thresholds"
+    },
+    "link-name": {
+      "impact": "serious",
+      "count": 2,
+      "help": "Links must have discernible text"
+    },
+    "meta-viewport": {
+      "impact": "critical",
+      "count": 1,
+      "help": "Zooming and scaling must not be disabled"
+    }
+  },
+  "about-us": {
+    "aria-allowed-attr": {
+      "impact": "critical",
+      "count": 1,
+      "help": "Elements must only use supported ARIA attributes"
+    },
+    "color-contrast": {
+      "impact": "serious",
+      "count": 1,
+      "help": "Elements must meet minimum color contrast ratio thresholds"
+    },
+    "link-name": {
+      "impact": "serious",
+      "count": 2,
+      "help": "Links must have discernible text"
+    },
+    "meta-viewport": {
+      "impact": "critical",
+      "count": 1,
+      "help": "Zooming and scaling must not be disabled"
+    }
+  },
+  "refund-policy": {
+    "aria-allowed-attr": {
+      "impact": "critical",
+      "count": 1,
+      "help": "Elements must only use supported ARIA attributes"
+    },
+    "color-contrast": {
+      "impact": "serious",
+      "count": 1,
+      "help": "Elements must meet minimum color contrast ratio thresholds"
+    },
+    "link-name": {
+      "impact": "serious",
+      "count": 2,
+      "help": "Links must have discernible text"
+    },
+    "meta-viewport": {
+      "impact": "critical",
+      "count": 1,
+      "help": "Zooming and scaling must not be disabled"
+    }
+  },
+  "terms-of-service": {
+    "aria-allowed-attr": {
+      "impact": "critical",
+      "count": 1,
+      "help": "Elements must only use supported ARIA attributes"
+    },
+    "color-contrast": {
+      "impact": "serious",
+      "count": 1,
+      "help": "Elements must meet minimum color contrast ratio thresholds"
+    },
+    "link-name": {
+      "impact": "serious",
+      "count": 2,
+      "help": "Links must have discernible text"
+    },
+    "meta-viewport": {
+      "impact": "critical",
+      "count": 1,
+      "help": "Zooming and scaling must not be disabled"
+    }
+  },
+  "privacy-policy": {
+    "aria-allowed-attr": {
+      "impact": "critical",
+      "count": 1,
+      "help": "Elements must only use supported ARIA attributes"
+    },
+    "color-contrast": {
+      "impact": "serious",
+      "count": 1,
+      "help": "Elements must meet minimum color contrast ratio thresholds"
+    },
+    "link-name": {
+      "impact": "serious",
+      "count": 2,
+      "help": "Links must have discernible text"
+    },
+    "meta-viewport": {
+      "impact": "critical",
+      "count": 1,
+      "help": "Zooming and scaling must not be disabled"
+    }
+  },
+  "product-page-online-exclusive": {
+    "aria-allowed-attr": {
+      "impact": "critical",
+      "count": 1,
+      "help": "Elements must only use supported ARIA attributes"
+    },
+    "color-contrast": {
+      "impact": "serious",
+      "count": 2,
+      "help": "Elements must meet minimum color contrast ratio thresholds"
+    },
+    "link-name": {
+      "impact": "serious",
+      "count": 2,
+      "help": "Links must have discernible text"
+    },
+    "meta-viewport": {
+      "impact": "critical",
+      "count": 1,
+      "help": "Zooming and scaling must not be disabled"
+    },
+    "scrollable-region-focusable": {
+      "impact": "serious",
+      "count": 1,
+      "help": "Scrollable region must have keyboard access"
+    }
+  },
+  "product-page-store-inventory": {
+    "aria-allowed-attr": {
+      "impact": "critical",
+      "count": 1,
+      "help": "Elements must only use supported ARIA attributes"
+    },
+    "color-contrast": {
+      "impact": "serious",
+      "count": 6,
+      "help": "Elements must meet minimum color contrast ratio thresholds"
+    },
+    "frame-focusable-content": {
+      "impact": "serious",
+      "count": 1,
+      "help": "Frames with focusable content must not have tabindex=-1"
+    },
+    "link-name": {
+      "impact": "serious",
+      "count": 2,
+      "help": "Links must have discernible text"
+    },
+    "meta-viewport": {
+      "impact": "critical",
+      "count": 1,
+      "help": "Zooming and scaling must not be disabled"
+    }
+  }
+}

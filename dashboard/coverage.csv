@@ -25,7 +25,7 @@ order,feature,site,status,tests_run,what_is_checked,gap
 12,Checkout,Max Pawn,Not covered,0,"Checkout up to payment, no order placed",Non-prod only: waiting on a non-prod URL
 13,Contact & newsletter forms,EZPAWN,Not covered,0,Form validation and submission,Non-prod only: waiting on a non-prod URL
 13,Contact & newsletter forms,Max Pawn,Not covered,0,Form validation and submission,Non-prod only: waiting on a non-prod URL
-14,Accessibility,EZPAWN,Not covered,0,Automated accessibility scan (axe),Scanner install blocked in this environment
-14,Accessibility,Max Pawn,Not covered,0,Automated accessibility scan (axe),Scanner install blocked in this environment
+14,Accessibility,EZPAWN,Covered,0,axe scan (WCAG 2.0/2.1 A and AA) of every key page; new or worse issues flagged,Desktop scan; baseline of known issues approved 2026-12-01 (draft)
+14,Accessibility,Max Pawn,Covered,0,axe scan (WCAG 2.0/2.1 A and AA) of every key page; new or worse issues flagged,Desktop scan; baseline of known issues approved 2026-12-01 (draft)
 15,Third-party widgets,EZPAWN,Not covered,0,"Chat (Podium), live shopping (Bambuser), analytics",Hosts blocked by this runner's network
 15,Third-party widgets,Max Pawn,Not covered,0,"Chat (Podium), live shopping (Bambuser), analytics",Hosts blocked by this runner's network
