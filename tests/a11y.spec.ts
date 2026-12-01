@@ -62,7 +62,9 @@ for (const s of loadSites()) {
             area: 'Accessibility', title: `${p.name} has no accessibility baseline`, url, severity: 'Needs review',
             expected: path.relative(process.cwd(), file), actual: 'No baseline yet; run npm run a11y:baseline against production',
           })) return;
+          const ignored = new Map((site.a11yIgnoreRules ?? []).map((r) => [r.rule, r.reason]));
           for (const [rule, v] of Object.entries(issues)) {
+            if (ignored.has(rule)) continue;
             const before = base[rule];
             const finding = {
               area: 'Accessibility', url, fingerprint: `a11y:${slug}:${rule}`,
@@ -93,6 +95,7 @@ for (const s of loadSites()) {
       }
       const all = Object.values(current).flatMap((i) => Object.values(i));
       const by = (imp: string) => all.filter((v) => v.impact === imp).reduce((n, v) => n + v.count, 0);
+      for (const r of site.a11yIgnoreRules ?? []) ti.annotations.push({ type: 'coverage', description: `Accessibility rule "${r.rule}" ignored: ${r.reason}` });
       ti.annotations.push({ type: 'coverage', description: `Accessibility: ${Object.keys(current).length} pages scanned; elements affected: critical ${by('critical')}, serious ${by('serious')}, moderate ${by('moderate')}, minor ${by('minor')}` });
     });
   });

@@ -53,6 +53,11 @@ export interface SiteConfig {
    * the baseline, for parts that change on purpose (dates, counters).
    */
   contentMasks?: string[];
+  /**
+   * Accessibility (axe) rules the QA owner has accepted for this site; they are
+   * left out of the comparison and reported once per run as ignored.
+   */
+  a11yIgnoreRules?: Array<{ rule: string; reason: string }>;
   /** Browser snapshots compared with the production baseline (tests/snapshot.spec.ts). */
   snapshot?: SnapshotConfig;
   /** Interactive journeys (tests/e2e.spec.ts). */

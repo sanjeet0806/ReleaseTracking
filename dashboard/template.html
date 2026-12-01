@@ -63,6 +63,7 @@
   .chip.warn { background: var(--warn-soft); color: var(--warn); } .chip.mute { background: var(--mute-soft); color: var(--muted); }
   .gap { display: block; color: var(--muted); font-size: 12px; margin-top: 3px; }
   .empty { color: var(--muted); padding: 14px 12px; }
+  tr.closed td { color: var(--muted); } tr.closed td:nth-child(5) { text-decoration: line-through; }
   footer { color: var(--muted); font-size: 12px; }
   a.tk { color: var(--brand); font-weight: 600; text-decoration: none; }
   a.tk:hover { text-decoration: underline; }
@@ -136,7 +137,7 @@
   </section>
 
   <section aria-labelledby="h-find">
-    <h2 id="h-find">Open findings</h2>
+    <h2 id="h-find">Findings</h2>
     <p class="note">Severity is a suggestion for triage. "Phase 0" findings come from the first site crawl.</p>
     <div class="table-wrap"><table>
       <thead><tr><th>ID</th><th>Severity</th><th>Site</th><th>Area</th><th>Finding</th><th>Status</th><th>Jira ticket</th></tr></thead>
@@ -173,7 +174,9 @@ function render() {
   try { localStorage.setItem('qa-dash-filters', JSON.stringify(state)); } catch (e) { /* no storage */ }
   const tests = DATA.tests.filter(siteOk);
   const cov = DATA.coverage.filter((c) => siteOk(c) && c.status !== 'Not applicable');
-  const finds = DATA.findings.filter(siteOk);
+  const isClosed = (f) => /^closed/i.test(f.status || '');
+  const allFinds = DATA.findings.filter(siteOk);
+  const finds = allFinds.filter((f) => !isClosed(f));
   const passed = tests.filter((t) => t.status === 'Passed').length;
   const failed = tests.filter((t) => t.status === 'Failed').length;
   const run = passed + failed;
@@ -238,7 +241,7 @@ function render() {
     : [el('tr', {}, el('td', { colspan: 6, class: 'empty' }, 'No tests match these filters.'))]));
 
   // Findings
-  $('findings').replaceChildren(...finds.slice().sort((a, b) => (SEV[a.severity] ?? 9) - (SEV[b.severity] ?? 9) || a.id.localeCompare(b.id)).map((f) => el('tr', {},
+  $('findings').replaceChildren(...allFinds.slice().sort((a, b) => isClosed(a) - isClosed(b) || (SEV[a.severity] ?? 9) - (SEV[b.severity] ?? 9) || a.id.localeCompare(b.id)).map((f) => el('tr', { class: isClosed(f) ? 'closed' : '' },
     el('td', {}, f.id), el('td', {}, chip(f.severity)), el('td', {}, f.site), el('td', {}, f.area), el('td', {}, f.title), el('td', {}, f.status),
     el('td', {}, f.ticket ? [tkLink(f.ticket), el('span', { class: 'gap' }, f.ticket_status)] : el('span', { class: 'gap' }, 'Not ticketed')))));
 

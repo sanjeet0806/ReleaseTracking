@@ -284,5 +284,11 @@
       "mode": "sign-in",
       "heart": ".product-item__wishlist-button"
     }
-  }
+  },
+  "a11yIgnoreRules": [
+    {
+      "rule": "link-name",
+      "reason": "QA-019 closed as not a bug by the QA owner on 2026-12-01"
+    }
+  ]
 }
