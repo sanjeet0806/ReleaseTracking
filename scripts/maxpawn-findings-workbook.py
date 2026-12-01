@@ -80,9 +80,22 @@ detail['QA-033'] = ('QA-033 serial shown on page', rows)
 # QA-032: from the spec-table scan
 for key, name in [('wrong_attribute', 'QA-032 wrong attribute'), ('title_mismatch', 'QA-032 title vs table'),
                   ('duplicate_row', 'QA-032 listed twice'), ('placeholder', 'QA-032 placeholder values')]:
-    rows = [{'SKU': r['sku'], 'Shopify product ID': r['product_id'], 'Product title': r['title'], 'Product link': r['url'], 'Category': r['category'],
-             'In stock': r['in_stock'], 'Attribute (as shown)': r['attribute'], 'Value (as shown)': r['value'], 'Why flagged': r['detail']}
-            for r in read(f'{repo}/findings/evidence/QA-032/{key}.csv')]
+    # One row per product: a product with several problem rows (e.g. two Voltage rows) is listed once,
+    # with every attribute = value and reason combined.
+    grouped = {}
+    for r in read(f'{repo}/findings/evidence/QA-032/{key}.csv'):
+        g = grouped.setdefault(r['product_id'], {'SKU': r['sku'], 'Shopify product ID': r['product_id'], 'Product title': r['title'],
+                                                 'Product link': r['url'], 'Category': r['category'], 'In stock': r['in_stock'],
+                                                 'Issues on the page (attribute = value)': [], 'Why flagged': []})
+        g['Issues on the page (attribute = value)'].append(f"{r['attribute']} = {r['value'] or '(blank)'}")
+        if r['detail'] not in g['Why flagged']:
+            g['Why flagged'].append(r['detail'])
+    rows = []
+    for g in grouped.values():
+        g['Number of issues'] = len(g['Issues on the page (attribute = value)'])
+        g['Issues on the page (attribute = value)'] = ' | '.join(g['Issues on the page (attribute = value)'])
+        g['Why flagged'] = ' | '.join(g['Why flagged'])
+        rows.append(g)
     detail[f'QA-032:{key}'] = (name, rows)
 
 counts = {'QA-030': len(detail['QA-030'][1]), 'QA-031': len(detail['QA-031'][1]), 'QA-033': len(detail['QA-033'][1]),
@@ -130,7 +143,7 @@ for key, (name, rows) in detail.items():
             cell = s.cell(row=s.max_row, column=cols.index('Product link') + 1); cell.hyperlink = r['Product link']; cell.font = Font(color='0563C1', underline='single')
     for i, c in enumerate(cols, 1):
         s.column_dimensions[get_column_letter(i)].width = {'Product title': 58, 'Product link': 46, 'Why flagged': 50, 'Tags named undefined_': 40,
-                                                          'Karat only in undefined_ tag': 26, 'Value (as shown)': 24}.get(c, 15)
+                                                          'Karat only in undefined_ tag': 26, 'Issues on the page (attribute = value)': 46}.get(c, 15)
     s.freeze_panes = 'A2'; s.auto_filter.ref = s.dimensions
 
 wb.save(out)
