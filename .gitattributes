@@ -2,3 +2,4 @@ baselines/** text eol=lf
 *.ts text eol=lf
 *.json text eol=lf
 *.png binary
+vendor/*.js -text

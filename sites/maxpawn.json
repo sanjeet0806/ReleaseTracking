@@ -224,5 +224,30 @@
         "collection": "jewelry"
       }
     ]
+  },
+  "e2e": {
+    "searchTerms": [
+      "diamond",
+      "gold"
+    ],
+    "sortTerm": "gold",
+    "filterFacet": "MATERIAL",
+    "selectors": {
+      "searchInput": "input.wizzy-search-input:visible, input[name=q]:visible",
+      "autocomplete": ".wizzy-autocomplete-wrapper",
+      "resultCard": ".wizzy-result-product",
+      "productTitle": "h1",
+      "cardTitle": ".ProductItem__Title, .product-item-title",
+      "cardPrice": ".ProductItem__PriceValue, .ProductItem__Price, .wizzy-product-item-price"
+    },
+    "cart": {
+      "collection": "jewelry",
+      "addToCart": ".ProductForm__AddToCart:visible",
+      "productPrice": ".ProductMeta__Price",
+      "cartLine": ".CartItem",
+      "increase": "main .QuantitySelector__Button[data-quantity='2']:visible",
+      "remove": "main .CartItem__Remove:visible",
+      "checkout": "main [name=checkout]:visible"
+    }
   }
 }

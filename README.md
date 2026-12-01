@@ -116,6 +116,31 @@ Failures caused by the runner's network (for example a proxy blocking a
 third-party host) are listed under `environmentBlockedHosts` and are never
 compared.
 
+## Shopper journeys (E2E)
+
+`npm run test:e2e` drives a real browser through what a shopper does. Settings
+(search terms, filter, selectors, zip code) are in `e2e` in each site file.
+
+| Journey | What is checked |
+|---|---|
+| Search | Autocomplete opens while typing; results for each term (e.g. "diamond", "gold") show a count and complete cards (title, price, link); at least half the top titles contain the term; the first product opens and its title and price match the card |
+| Sort | "Price: Low to High" and "High to Low" order the first 12 products correctly |
+| Filter | Applying the first option of a filter gives exactly the count shown next to it; clearing it restores the total |
+| Zip / radius (EZPAWN) | Zip 78701, radius 10 → 25 → 50 → 100 mi: store count never drops; Apply shows the zip and products; the search filter shows the chosen radius |
+| Cart | Add an in-stock item; cart price equals product page price; item listed with an enabled Checkout button (never clicked); "+" on a one-of-a-kind item; remove empties the cart. The cart is always cleared at the end |
+
+Approved on production: search, filters, sorting, zip/radius, add to cart,
+change quantity, remove. **Checkout, sign-up and contact/newsletter forms run
+on non-prod only; no order is ever placed.**
+
+## Blocked CDN scripts
+
+Some runners block public CDNs. The storefronts need jQuery from cdnjs (without
+it EZPAWN's desktop product grid stays hidden), so browser tests try the real
+CDN first and fall back to a checksum-verified copy in `vendor/` only if that
+fails. Each fallback is listed in the run summary's coverage notes. See
+`vendor/README.md`.
+
 ## Onboard a new Shopify site
 
 1. Copy `sites/maxpawn.json` to `sites/<id>.json` and set `id`, `name`,

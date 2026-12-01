@@ -55,6 +55,8 @@ export interface SiteConfig {
   contentMasks?: string[];
   /** Browser snapshots compared with the production baseline (tests/snapshot.spec.ts). */
   snapshot?: SnapshotConfig;
+  /** Interactive journeys (tests/e2e.spec.ts). */
+  e2e?: E2EConfig;
   /** Regexes (case-insensitive) for page handles that look like leftovers. */
   leftoverPagePatterns: string[];
   /** Page handles that match a leftover pattern but are legitimate. */
@@ -106,4 +108,51 @@ export interface SnapshotConfig {
    * the catalog differs between environments.
    */
   productSamples: Array<{ name: string; collection: string }>;
+}
+
+/**
+ * Interactive journeys (tests/e2e.spec.ts). Allowed on production: search,
+ * filters, sorting, zip/radius, add to cart / update / remove. Never checkout,
+ * orders or form submissions.
+ */
+export interface E2EConfig {
+  /** Terms typed into the search box; each must return results. */
+  searchTerms: string[];
+  /** Term used for the sorting and filter journeys. */
+  sortTerm: string;
+  /** Facet heading (as shown) whose first option is applied in the filter journey. */
+  filterFacet: string;
+  selectors: {
+    searchInput: string;
+    autocomplete: string;
+    resultCard: string;
+    cardTitle: string;
+    cardPrice: string;
+    productTitle: string;
+  };
+  location?: {
+    zip: string;
+    /** Radii set in order on the slider; the store count must not go down. */
+    radii: number[];
+    trigger: string;
+    input: string;
+    slider: string;
+    radiusValue: string;
+    storeCountText: string;
+    apply: string;
+    chip: string;
+    /** Radius control of the search filter (label and slider), compared with the chosen radius. */
+    filterRadius?: { label: string; slider: string };
+  };
+  cart: {
+    /** Collection to pick an available product from. */
+    collection: string;
+    addToCart: string;
+    productPrice: string;
+    cartLine: string;
+    /** "+" control, if the cart allows changing quantity. */
+    increase?: string;
+    remove: string;
+    checkout: string;
+  };
 }

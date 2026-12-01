@@ -231,5 +231,49 @@
         "collection": "tools"
       }
     ]
+  },
+  "e2e": {
+    "searchTerms": [
+      "diamond",
+      "gold"
+    ],
+    "sortTerm": "gold",
+    "filterFacet": "Location",
+    "selectors": {
+      "searchInput": "input.wizzy-search-input:visible, input[name=q]:visible",
+      "autocomplete": ".wizzy-autocomplete-wrapper",
+      "resultCard": ".wizzy-result-product",
+      "productTitle": "h1",
+      "cardTitle": ".product-item__title, .product-item-title",
+      "cardPrice": ".price:not(.price--compare), .wizzy-product-item-price"
+    },
+    "location": {
+      "zip": "78701",
+      "radii": [
+        10,
+        25,
+        50,
+        100
+      ],
+      "trigger": "button.ez-header__location-chip:visible",
+      "input": ".ez-location-sheet__input",
+      "slider": ".ez-location-sheet__slider",
+      "radiusValue": ".ez-location-sheet__radius-value",
+      "storeCountText": ".ez-location-sheet__radius-block",
+      "apply": ".ez-location-sheet__apply",
+      "chip": "button.ez-header__location-chip:visible",
+      "filterRadius": {
+        "label": ".wizzy-current-radius",
+        "slider": ".wizzy-radius-slider-input"
+      }
+    },
+    "cart": {
+      "collection": "online-exclusives",
+      "addToCart": ".ez-pdp-catalog__btn-primary:visible",
+      "productPrice": ".ez-pdp-catalog__price",
+      "cartLine": ".cart-item, [class*=cart-item], [class*=CartItem], tr.line-item",
+      "remove": "main a[href*='/cart/change'][data-quantity='0']:visible",
+      "checkout": "main [name=checkout]:visible"
+    }
   }
 }

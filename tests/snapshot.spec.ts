@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
-import { test, expect } from '../src/fixtures';
+import { test, expect, noteFallback } from '../src/fixtures';
+import { useVendoredScripts } from '../src/browser/vendor';
 import { loadSites, snapshotSlug } from '../src/config/load';
 import { recordFinding, verify } from '../src/findings/finding';
 import { capturePage, compareRecords, PageRecord, siteWideTechnical, SiteWideTechnical, templatize, VIEWPORTS } from '../src/snapshot/capture';
@@ -46,6 +47,7 @@ for (const s of loadSites().filter((x) => x.snapshot)) {
         for (const vp of VIEWPORTS) {
           await test.step(`${p.name} (${vp.id})`, async () => {
             const ctx = await browser.newContext({ ...vp.options, userAgent: vp.options.userAgent ?? site.run.userAgent });
+            await useVendoredScripts(ctx, (url) => noteFallback(ti, url));
             try {
               const page = await ctx.newPage();
               if (!target && p.collection) {
