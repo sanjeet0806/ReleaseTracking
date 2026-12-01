@@ -13,7 +13,8 @@
     "typecheck": "tsc --noEmit",
     "baseline:capture": "playwright test --grep @snapshot --update-snapshots=all",
     "compare": "playwright test",
-    "test:e2e": "playwright test --grep @e2e"
+    "test:e2e": "playwright test --grep @e2e",
+    "dashboard": "node scripts/build-dashboard.mjs"
   },
   "devDependencies": {
     "@playwright/test": "1.56.1",

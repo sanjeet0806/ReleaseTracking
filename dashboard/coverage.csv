@@ -1,0 +1,31 @@
+order,feature,site,status,tests_run,what_is_checked,gap
+1,Visual & page structure,EZPAWN,Covered,19,Screenshots (desktop + mobile) and page records for every key page vs. the production baseline,
+1,Visual & page structure,Max Pawn,Covered,22,Screenshots (desktop + mobile) and page records for every key page vs. the production baseline,
+2,Search,EZPAWN,Covered,1,"Autocomplete, results for ""diamond"" and ""gold"", complete cards, relevance, product page title and price match",
+2,Search,Max Pawn,Covered,1,"Autocomplete, results for ""diamond"" and ""gold"", complete cards, relevance, product page title and price match",
+3,Sorting,EZPAWN,Covered,1,Price low→high and high→low order the first 12 products,
+3,Sorting,Max Pawn,Covered,1,Price low→high and high→low order the first 12 products,
+4,Filters,EZPAWN,Covered,1,Apply a filter: count matches the number shown; clear restores the total,
+4,Filters,Max Pawn,Covered,1,Apply a filter: count matches the number shown; clear restores the total,
+5,Zip & radius,EZPAWN,Covered,1,"Zip 78701, radius 10 → 100 mi: store count grows; filter shows the chosen radius",
+5,Zip & radius,Max Pawn,Not applicable,0,"Zip 78701, radius 10 → 100 mi: store count grows; filter shows the chosen radius",No zip / radius search on this site
+6,Wishlist,EZPAWN,Partial,1,"Save from search results, listed in wishlist panel, remove",Needs an account: only the sign-in redirect is checked until a test login is provided
+6,Wishlist,Max Pawn,Covered,1,"Save from search results, listed in wishlist panel, remove",
+7,Cart,EZPAWN,Covered,1,"Add, price matches product page, Checkout button present (not clicked), quantity, remove",
+7,Cart,Max Pawn,Covered,1,"Add, price matches product page, Checkout button present (not clicked), quantity, remove",
+8,Site health,EZPAWN,Not run yet,0,"Key pages load, redirects, response time",Built; not run in the current session
+8,Site health,Max Pawn,Not run yet,0,"Key pages load, redirects, response time",Built; not run in the current session
+9,Catalog & product data,EZPAWN,Not run yet,0,"Sampled products: required fields, prices, images, structured data, serial numbers",Built; not run in the current session
+9,Catalog & product data,Max Pawn,Not run yet,0,"Sampled products: required fields, prices, images, structured data, serial numbers",Built; not run in the current session
+10,Content & policies,EZPAWN,Not run yet,0,"Policy and info page text vs. approved text, header and footer links",Built; not run in the current session
+10,Content & policies,Max Pawn,Not run yet,0,"Policy and info page text vs. approved text, header and footer links",Built; not run in the current session
+11,Login & account,EZPAWN,Not covered,0,"Sign in, account pages, saved wishlist",Waiting on test credentials
+11,Login & account,Max Pawn,Not covered,0,"Sign in, account pages, saved wishlist",Waiting on test credentials
+12,Checkout,EZPAWN,Not covered,0,"Checkout up to payment, no order placed",Non-prod only: waiting on a non-prod URL
+12,Checkout,Max Pawn,Not covered,0,"Checkout up to payment, no order placed",Non-prod only: waiting on a non-prod URL
+13,Contact & newsletter forms,EZPAWN,Not covered,0,Form validation and submission,Non-prod only: waiting on a non-prod URL
+13,Contact & newsletter forms,Max Pawn,Not covered,0,Form validation and submission,Non-prod only: waiting on a non-prod URL
+14,Accessibility,EZPAWN,Not covered,0,Automated accessibility scan (axe),Scanner install blocked in this environment
+14,Accessibility,Max Pawn,Not covered,0,Automated accessibility scan (axe),Scanner install blocked in this environment
+15,Third-party widgets,EZPAWN,Not covered,0,"Chat (Podium), live shopping (Bambuser), analytics",Hosts blocked by this runner's network
+15,Third-party widgets,Max Pawn,Not covered,0,"Chat (Podium), live shopping (Bambuser), analytics",Hosts blocked by this runner's network

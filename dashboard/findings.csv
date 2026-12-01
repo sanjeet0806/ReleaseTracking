@@ -1,0 +1,18 @@
+id,site,severity,status,area,title,found_on
+QA-001,EZPAWN,Medium,Open (Phase 0),SEO / structured data,Product structured data has a doubled URL,2026-10-16
+QA-002,EZPAWN,High,Open (Phase 0),SEO / structured data,Every product shows a placeholder 5-star rating and review,2026-10-16
+QA-003,EZPAWN,Medium,Open (Phase 0),Zip / radius filter,Radius options differ between location controls,2026-10-16
+QA-004,Both,High,Open (Phase 0),Data exposure,Serial number tags published in public product data,2026-10-16
+QA-005,Max Pawn,Low,Open (Phase 0),Content,Test page is live,2026-10-16
+QA-006,Max Pawn,Low,Open (Phase 0),Merchandising,Old promotion names still in use,2026-10-16
+QA-007,EZPAWN,Low,Open (Phase 0),Configuration,Production template references the dev store,2026-10-16
+QA-008,EZPAWN,Needs review,Open (Phase 0),Security,Third-party polyfill script host on production page,2026-10-16
+QA-009,EZPAWN,Low,Open (Phase 0),SEO / redirects,Store pickup policy URL redirects to a different page,2026-10-16
+QA-010,EZPAWN,Low,Open (Phase 0),Catalog data,Product type and structured-data category are empty,2026-10-16
+QA-011,Both,Low,Open (Phase 0),Performance,Large page HTML size,2026-10-16
+QA-012,Max Pawn,Low,Open (Phase 0),Performance,Slow collection response seen once,2026-10-16
+QA-013,EZPAWN,High,Open (new),Data exposure,"Serial number shown in ""Item Details"" on store-inventory product pages (extends QA-004)",2026-12-01
+QA-014,EZPAWN,Medium,Open (new),Location,Search filter radius slider maxes at 60 mi while its label shows the chosen 100 mi (confirms QA-003),2026-12-01
+QA-015,EZPAWN,Medium,Open (new),Technical,favicon-16x16.png requested with a relative path: 404 on every page except home,2026-12-01
+QA-016,EZPAWN,Low,Open (new),Search,"Search for ""gold"" reports exactly 20,000 results (likely a display cap)",2026-12-01
+QA-017,Max Pawn,Low,Open (new),Cart,"Pressing ""+"" on a one-of-a-kind item keeps quantity 1 with no message to the shopper",2026-12-01

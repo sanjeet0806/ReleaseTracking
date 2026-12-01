@@ -170,3 +170,13 @@ and writes one CSV row saying what is wrong.
 | `src/shopify/` | Sitemap and catalog helpers |
 | `src/content/` | Content baselines |
 | `tests/` | Checks: health, catalog/product, content, search, helper unit tests |
+
+## QA dashboard (EZShow)
+
+`npm run dashboard` builds `reports/dashboard.html`: one self-contained page with
+pass/fail, coverage by feature and open findings, for hosting on EZShow
+(internal, EZCORP sign-in). Each test run writes `reports/results.json`; the
+command saves it as `dashboard/runs/<run>.csv` and shows the latest result per
+test across all saved runs, so a partial run (for example E2E only) does not
+hide the others. Edit `dashboard/coverage.csv` (feature plan per site) and
+`dashboard/findings.csv` (open findings) by hand as scope and triage change.

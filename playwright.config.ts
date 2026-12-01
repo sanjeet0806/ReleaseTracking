@@ -61,6 +61,8 @@ export default defineConfig<SiteOptions>({
     ['list'],
     ['html', { outputFolder: 'reports/html', open: 'never' }],
     ['./src/findings/csv-reporter.ts'],
+    // Machine-readable results for the dashboard (npm run dashboard).
+    ['json', { outputFile: 'reports/results.json' }],
   ],
   projects: sites.map((site) => ({
     name: site.id,

@@ -1,0 +1,115 @@
+#!/usr/bin/env node
+/**
+ * Builds the single-file QA dashboard (reports/dashboard.html) for EZShow.
+ *
+ *   npm run dashboard            # add the last run (reports/results.json) and build
+ *   node scripts/build-dashboard.mjs --no-import   # build from saved runs only
+ *
+ * Inputs (all in dashboard/):
+ *   runs/<run>.csv   one file per run; the latest result per site + test wins
+ *   coverage.csv     feature coverage plan per site (status, what is checked, gap)
+ *   findings.csv     open findings
+ *   template.html    the page; data is injected at DATA_PLACEHOLDER
+ */
+import fs from 'fs';
+import path from 'path';
+
+const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const DIR = path.join(ROOT, 'dashboard');
+const RUNS = path.join(DIR, 'runs');
+const SITE = { ezpawn: 'EZPAWN', maxpawn: 'Max Pawn' };
+const SPEC_FEATURE = { health: 'Site health', catalog: 'Catalog & product data', content: 'Content & policies', search: 'Search', snapshot: 'Visual & page structure' };
+const E2E_FEATURE = [
+  ['search: autocomplete', 'Search'], ['search: sort', 'Sorting'], ['search: apply and clear', 'Filters'],
+  ['location:', 'Zip & radius'], ['wishlist:', 'Wishlist'], ['cart:', 'Cart'],
+];
+const COLUMNS = ['run_id', 'run_at', 'site', 'feature', 'suite', 'test', 'status', 'seconds', 'note'];
+
+// --- CSV -------------------------------------------------------------------
+function parseCsv(text) {
+  const rows = []; let row = []; let f = ''; let q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) {
+      if (c === '"' && text[i + 1] === '"') { f += '"'; i++; } else if (c === '"') q = false; else f += c;
+    } else if (c === '"') q = true;
+    else if (c === ',') { row.push(f); f = ''; }
+    else if (c === '\n') { row.push(f); rows.push(row); row = []; f = ''; }
+    else if (c !== '\r') f += c;
+  }
+  if (f !== '' || row.length) { row.push(f); rows.push(row); }
+  const [head, ...body] = rows.filter((r) => r.length > 1 || r[0] !== '');
+  return body.map((r) => Object.fromEntries(head.map((h, i) => [h, r[i] ?? ''])));
+}
+const cell = (v) => (/[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v ?? ''));
+const toCsv = (rows, cols) => [cols.join(','), ...rows.map((r) => cols.map((c) => cell(r[c])).join(','))].join('\n') + '\n';
+
+// --- Import the last Playwright run (reports/results.json) ------------------
+function importResults(file) {
+  if (!fs.existsSync(file)) return null;
+  const report = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const started = new Date(report.stats?.startTime ?? fs.statSync(file).mtime);
+  const runAt = started.toISOString().slice(0, 16).replace('T', ' ');
+  const runId = `${runAt} UTC`;
+  const rows = [];
+  const walk = (suite, titles) => { // titles: describe blocks (not used in names, which stay stable across runs)
+    const t = suite.title ? [...titles, suite.title] : titles;
+    for (const spec of suite.specs ?? []) {
+      const specName = path.basename(spec.file ?? suite.file ?? '').replace('.spec.ts', '');
+      if (specName === '00-config' || specName === 'unit-helpers') continue;
+      for (const test of spec.tests ?? []) {
+        const siteId = test.projectName;
+        const last = test.results?.at(-1);
+        const skipReason = [...(test.annotations ?? []), ...(last?.annotations ?? [])].find((a) => a.type === 'skip')?.description ?? '';
+        if (/another site/i.test(skipReason)) continue; // cross-site placeholder, not a real test
+        const name = spec.title.replace(/\s*@\w+/g, '').trim();
+        let feature = SPEC_FEATURE[specName] ?? 'Other';
+        let testName = name;
+        if (specName === 'e2e') feature = E2E_FEATURE.find(([k]) => name.startsWith(k))?.[1] ?? 'Other';
+        if (specName === 'snapshot') testName = `${name.replace(' matches the baseline', '')}: desktop + mobile match baseline`;
+        const status = { expected: 'Passed', flaky: 'Passed', unexpected: 'Failed', skipped: skipReason ? 'Not applicable' : 'Skipped' }[test.status] ?? test.status;
+        rows.push({
+          run_id: runId, run_at: runAt.slice(0, 10), site: SITE[siteId] ?? siteId, feature,
+          suite: specName === 'e2e' ? 'Shopper journeys (E2E)' : specName === 'snapshot' ? 'Visual & page structure' : 'Regression checks',
+          test: testName.charAt(0).toUpperCase() + testName.slice(1), status,
+          seconds: last?.duration ? (last.duration / 1000).toFixed(1) : '',
+          note: test.status === 'flaky' ? 'Passed on retry' : skipReason,
+        });
+      }
+    }
+    for (const s of suite.suites ?? []) walk(s, t);
+  };
+  for (const s of report.suites ?? []) walk(s, []);
+  if (!rows.length) return null;
+  const out = path.join(RUNS, `${runAt.replace(/[: ]/g, '-')}.csv`);
+  fs.mkdirSync(RUNS, { recursive: true });
+  fs.writeFileSync(out, toCsv(rows, COLUMNS));
+  return { out, count: rows.length };
+}
+
+// --- Build ------------------------------------------------------------------
+const args = process.argv.slice(2);
+if (!args.includes('--no-import')) {
+  const imported = importResults(path.join(ROOT, 'reports', 'results.json'));
+  if (imported) console.log(`Imported ${imported.count} results into ${path.relative(ROOT, imported.out)}`);
+}
+const runFiles = fs.existsSync(RUNS) ? fs.readdirSync(RUNS).filter((f) => f.endsWith('.csv')).sort() : [];
+if (!runFiles.length) throw new Error('No runs in dashboard/runs/. Run the tests first.');
+const latest = new Map();
+for (const f of runFiles) for (const r of parseCsv(fs.readFileSync(path.join(RUNS, f), 'utf8'))) latest.set(`${r.site}|${r.test}`, r);
+const tests = [...latest.values()];
+
+const coverage = parseCsv(fs.readFileSync(path.join(DIR, 'coverage.csv'), 'utf8')).map((c) => ({
+  ...c, tests_run: tests.filter((t) => t.site === c.site && t.feature === c.feature && (t.status === 'Passed' || t.status === 'Failed')).length,
+}));
+const findings = parseCsv(fs.readFileSync(path.join(DIR, 'findings.csv'), 'utf8'));
+const data = { builtAt: new Date().toISOString(), tests, coverage, findings };
+
+const template = fs.readFileSync(path.join(DIR, 'template.html'), 'utf8');
+if (!template.includes('/*DATA_PLACEHOLDER*/null')) throw new Error('template.html has no /*DATA_PLACEHOLDER*/null');
+const html = template.replace('/*DATA_PLACEHOLDER*/null', () => JSON.stringify(data).replace(/</g, '\\u003c'));
+const outFile = path.join(ROOT, 'reports', 'dashboard.html');
+fs.mkdirSync(path.dirname(outFile), { recursive: true });
+fs.writeFileSync(outFile, html);
+const n = (s) => tests.filter((t) => t.status === s).length;
+console.log(`Dashboard: ${path.relative(ROOT, outFile)} (${tests.length} tests from ${runFiles.length} run file(s): ${n('Passed')} passed, ${n('Failed')} failed; ${(html.length / 1024).toFixed(0)} KB)`);

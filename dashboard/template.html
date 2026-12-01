@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Storefront QA Dashboard</title>
+<style>
+  /* Layout: header band, filters, headline tiles, then pass/fail by feature, coverage matrix, results and findings tables. */
+  :root {
+    --bg: #f5f7fa; --panel: #ffffff; --fg: #13202f; --muted: #5a6778; --line: #dde3ea;
+    --brand: #0b2e59; --brand-fg: #ffffff; --accent: #e8661c;
+    --ok: #13804f; --ok-soft: #e5f4ec; --bad: #c0352b; --bad-soft: #fbeae8; --warn: #a65e00; --warn-soft: #fdf1df; --mute-soft: #eef1f5;
+    --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0e141c; --panel: #161e29; --fg: #e5ebf2; --muted: #9aa7b6; --line: #2a3544;
+      --brand: #10335f; --brand-fg: #ffffff; --accent: #f5893f;
+      --ok: #5fd39b; --ok-soft: #133024; --bad: #f2847a; --bad-soft: #3a1c1a; --warn: #f2b25c; --warn-soft: #36280f; --mute-soft: #222c39;
+      color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.5 var(--font); }
+  .band { background: var(--brand); color: var(--brand-fg); }
+  .wrap { max-width: 1240px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .band .wrap { padding-block: 22px 20px; display: grid; gap: 6px; }
+  .eyebrow { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; opacity: .8; }
+  h1 { margin: 0; font-size: clamp(22px, 3vw, 30px); font-weight: 700; letter-spacing: -.01em; text-wrap: balance; }
+  .band p { margin: 0; opacity: .9; max-width: 80ch; }
+  .band b { color: #fff; }
+  main.wrap { padding-block: 20px 48px; display: grid; gap: 28px; }
+  h2 { margin: 0; font-size: 18px; text-wrap: balance; }
+  .note { margin: 0; color: var(--muted); font-size: 13px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; }
+  .controls label { display: grid; gap: 4px; font-size: 12px; color: var(--muted); }
+  select { font: inherit; font-size: 14px; padding: 7px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); min-width: 160px; }
+  select:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+  .tile { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: grid; gap: 2px; min-width: 0; }
+  .tile .label { font-size: 13px; color: var(--muted); }
+  .tile .big { font-size: 30px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.15; }
+  .tile .sub { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .tile.good .big { color: var(--ok); } .tile.bad .big { color: var(--bad); }
+  section { display: grid; gap: 12px; min-width: 0; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; min-width: 0; }
+  .bars { display: grid; gap: 10px; }
+  .bar-row { display: grid; grid-template-columns: minmax(110px, 200px) 1fr auto; gap: 12px; align-items: center; }
+  .bar-row .name { font-size: 14px; overflow-wrap: anywhere; }
+  .track { height: 18px; background: var(--mute-soft); border-radius: 4px; overflow: hidden; display: flex; }
+  .seg-ok { background: var(--ok); } .seg-bad { background: var(--bad); }
+  .bar-row .count { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; min-width: 84px; text-align: right; }
+  .legend { display: flex; gap: 16px; font-size: 13px; color: var(--muted); }
+  .legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; background: var(--sw); vertical-align: -1px; }
+  .table-wrap { overflow-x: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 640px; }
+  th, td { text-align: left; padding: 9px 12px; border-top: 1px solid var(--line); vertical-align: top; }
+  thead th { border-top: 0; font-size: 12px; color: var(--muted); font-weight: 600; white-space: nowrap; position: sticky; top: 0; background: var(--panel); }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .chip { display: inline-block; padding: 1px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+  .chip.ok { background: var(--ok-soft); color: var(--ok); } .chip.bad { background: var(--bad-soft); color: var(--bad); }
+  .chip.warn { background: var(--warn-soft); color: var(--warn); } .chip.mute { background: var(--mute-soft); color: var(--muted); }
+  .gap { display: block; color: var(--muted); font-size: 12px; margin-top: 3px; }
+  .empty { color: var(--muted); padding: 14px 12px; }
+  footer { color: var(--muted); font-size: 12px; }
+  @media (max-width: 560px) { .bar-row { grid-template-columns: 1fr auto; } .bar-row .track { grid-column: 1 / -1; grid-row: 2; } }
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <span class="eyebrow">Release tracking · Production</span>
+    <h1>Storefront QA Dashboard</h1>
+    <p id="lede">Loading…</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="controls">
+    <label for="f-site">Site
+      <select id="f-site"><option value="">Both sites</option><option>EZPAWN</option><option>Max Pawn</option></select>
+    </label>
+  </div>
+
+  <div class="tiles" id="tiles" aria-live="polite"></div>
+
+  <section aria-labelledby="h-bars">
+    <h2 id="h-bars">Pass / fail by feature</h2>
+    <div class="legend"><span style="--sw: var(--ok)">Passed</span><span style="--sw: var(--bad)">Failed</span></div>
+    <div class="card"><div class="bars" id="bars"></div></div>
+  </section>
+
+  <section aria-labelledby="h-cov">
+    <h2 id="h-cov">Coverage by feature</h2>
+    <p class="note">Covered counts fully, partly covered counts half; not applicable is left out of the percentage.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Feature</th><th>What is checked</th><th>EZPAWN</th><th>Max Pawn</th><th style="text-align:right">Tests run</th></tr></thead>
+      <tbody id="cov"></tbody>
+    </table></div>
+  </section>
+
+  <section aria-labelledby="h-tests">
+    <h2 id="h-tests">Test results</h2>
+    <div class="controls">
+      <label for="f-feature">Feature <select id="f-feature"><option value="">All features</option></select></label>
+      <label for="f-status">Result
+        <select id="f-status"><option value="">All results</option><option>Passed</option><option>Failed</option><option>Not applicable</option><option>Skipped</option></select>
+      </label>
+    </div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Site</th><th>Feature</th><th>Test</th><th>Result</th><th style="text-align:right">Seconds</th><th>Run</th></tr></thead>
+      <tbody id="tests"></tbody>
+    </table></div>
+  </section>
+
+  <section aria-labelledby="h-find">
+    <h2 id="h-find">Open findings</h2>
+    <p class="note">Severity is a suggestion for triage. "Phase 0" findings come from the first site crawl.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>ID</th><th>Severity</th><th>Site</th><th>Area</th><th>Finding</th><th>Status</th></tr></thead>
+      <tbody id="findings"></tbody>
+    </table></div>
+  </section>
+
+  <footer id="foot"></footer>
+</main>
+
+<script>
+const DATA = /*DATA_PLACEHOLDER*/null;
+const $ = (id) => document.getElementById(id);
+const SEV = { Critical: 0, High: 1, Medium: 2, Low: 3, 'Needs review': 4 };
+const CHIP = { Passed: 'ok', Covered: 'ok', Failed: 'bad', 'Not covered': 'bad', Critical: 'bad', High: 'bad', Partial: 'warn', 'Not run yet': 'warn', Medium: 'warn' };
+const state = { site: '', feature: '', status: '' };
+try { Object.assign(state, JSON.parse(localStorage.getItem('qa-dash-filters') || '{}')); } catch (e) { /* no storage */ }
+const order = new Map(DATA.coverage.map((c) => [c.feature, Number(c.order)]));
+const byOrder = (a, b) => (order.get(a) ?? 99) - (order.get(b) ?? 99);
+
+function el(tag, attrs = {}, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) if (k === 'class') e.className = v; else if (k === 'style') e.style.cssText = v; else e.setAttribute(k, v);
+  for (const k of kids) if (k !== null && k !== undefined) e.append(k instanceof Node ? k : String(k));
+  return e;
+}
+const chip = (t) => el('span', { class: `chip ${CHIP[t] || 'mute'}` }, t || '—');
+const fmt = (n) => (n === null || n === undefined || Number.isNaN(n) ? '—' : n.toLocaleString('en-US'));
+const siteOk = (r) => !state.site || r.site === state.site || r.site === 'Both';
+
+function render() {
+  try { localStorage.setItem('qa-dash-filters', JSON.stringify(state)); } catch (e) { /* no storage */ }
+  const tests = DATA.tests.filter(siteOk);
+  const cov = DATA.coverage.filter((c) => siteOk(c) && c.status !== 'Not applicable');
+  const finds = DATA.findings.filter(siteOk);
+  const passed = tests.filter((t) => t.status === 'Passed').length;
+  const failed = tests.filter((t) => t.status === 'Failed').length;
+  const run = passed + failed;
+  const na = tests.length - run;
+  const covered = cov.filter((c) => c.status === 'Covered').length;
+  const partial = cov.filter((c) => c.status === 'Partial').length;
+  const covPct = cov.length ? Math.round(((covered + partial / 2) / cov.length) * 100) : null;
+  const passPct = run ? Math.round((passed / run) * 100) : null;
+  const high = finds.filter((f) => f.severity === 'High' || f.severity === 'Critical').length;
+  const runs = [...new Set(tests.map((t) => t.run_id))].sort();
+
+  $('lede').replaceChildren(
+    el('b', {}, fmt(passed)), ' of ', el('b', {}, fmt(run)), ' tests passed in the latest runs',
+    failed ? [', ', el('b', {}, fmt(failed)), ' failed'] : '', '. ', el('b', {}, `${fmt(covPct)}%`), ' of feature areas are tested, and ',
+    el('b', {}, fmt(finds.length)), ' findings are open',
+    state.site ? ` (${state.site}).` : ' (both sites).');
+
+  $('tiles').replaceChildren(
+    el('div', { class: `tile ${failed ? 'bad' : 'good'}` }, el('span', { class: 'label' }, 'Pass rate'), el('span', { class: 'big' }, passPct === null ? '—' : `${passPct}%`), el('span', { class: 'sub' }, `${fmt(passed)} passed, ${fmt(failed)} failed`)),
+    el('div', { class: 'tile' }, el('span', { class: 'label' }, 'Tests in latest runs'), el('span', { class: 'big' }, fmt(run)), el('span', { class: 'sub' }, `${fmt(na)} not applicable or skipped`)),
+    el('div', { class: 'tile' }, el('span', { class: 'label' }, 'Feature coverage'), el('span', { class: 'big' }, covPct === null ? '—' : `${covPct}%`), el('span', { class: 'sub' }, `${covered} covered, ${partial} partly, of ${cov.length} feature areas`)),
+    el('div', { class: `tile ${high ? 'bad' : ''}` }, el('span', { class: 'label' }, 'Open findings'), el('span', { class: 'big' }, fmt(finds.length)), el('span', { class: 'sub' }, `${fmt(high)} high severity`)),
+  );
+
+  // Pass / fail bars
+  const feats = [...new Set(tests.map((t) => t.feature))].sort(byOrder);
+  const rows = feats.map((f) => {
+    const ts = tests.filter((t) => t.feature === f);
+    return { f, p: ts.filter((t) => t.status === 'Passed').length, x: ts.filter((t) => t.status === 'Failed').length };
+  }).filter((r) => r.p + r.x > 0);
+  const max = Math.max(1, ...rows.map((r) => r.p + r.x));
+  $('bars').replaceChildren(...(rows.length ? rows.map((r) => el('div', { class: 'bar-row', title: `${r.f}: ${r.p} passed, ${r.x} failed` },
+    el('span', { class: 'name' }, r.f),
+    el('div', { class: 'track', role: 'img', 'aria-label': `${r.f}: ${r.p} passed, ${r.x} failed` },
+      el('span', { class: 'seg-ok', style: `width:${(r.p / max) * 100}%` }), el('span', { class: 'seg-bad', style: `width:${(r.x / max) * 100}%` })),
+    el('span', { class: 'count' }, r.x ? `${r.p} of ${r.p + r.x} passed` : `${r.p} passed`))) : [el('p', { class: 'empty' }, 'No tests ran for this selection.')]));
+
+  // Coverage matrix (both sites side by side)
+  const matrix = new Map();
+  for (const c of DATA.coverage) {
+    const m = matrix.get(c.feature) ?? { feature: c.feature, what: c.what_is_checked, run: 0 };
+    m[c.site] = c; if (!state.site || c.site === state.site) m.run += Number(c.tests_run) || 0;
+    matrix.set(c.feature, m);
+  }
+  $('cov').replaceChildren(...[...matrix.values()].sort((a, b) => byOrder(a.feature, b.feature)).map((m) => el('tr', {},
+    el('td', {}, m.feature), el('td', {}, m.what),
+    ...['EZPAWN', 'Max Pawn'].map((s) => el('td', {}, chip(m[s]?.status), m[s]?.gap ? el('span', { class: 'gap' }, m[s].gap) : null)),
+    el('td', { class: 'num' }, fmt(m.run)))));
+
+  // Feature filter choices
+  const fsel = $('f-feature');
+  const allFeats = [...new Set(DATA.tests.map((t) => t.feature))].sort(byOrder);
+  if (fsel.options.length !== allFeats.length + 1) fsel.replaceChildren(new Option('All features', ''), ...allFeats.map((f) => new Option(f, f)));
+  fsel.value = state.feature; $('f-status').value = state.status; $('f-site').value = state.site;
+
+  // Results table
+  const shown = tests.filter((t) => (!state.feature || t.feature === state.feature) && (!state.status || t.status === state.status))
+    .sort((a, b) => (a.status === 'Failed' ? -1 : 0) - (b.status === 'Failed' ? -1 : 0) || a.site.localeCompare(b.site) || byOrder(a.feature, b.feature));
+  $('tests').replaceChildren(...(shown.length ? shown.map((t) => el('tr', {},
+    el('td', {}, t.site), el('td', {}, t.feature), el('td', {}, t.test, t.note ? el('span', { class: 'gap' }, t.note) : null),
+    el('td', {}, chip(t.status)), el('td', { class: 'num' }, t.seconds ? Number(t.seconds).toFixed(1) : '—'), el('td', {}, t.run_id)))
+    : [el('tr', {}, el('td', { colspan: 6, class: 'empty' }, 'No tests match these filters.'))]));
+
+  // Findings
+  $('findings').replaceChildren(...finds.slice().sort((a, b) => (SEV[a.severity] ?? 9) - (SEV[b.severity] ?? 9) || a.id.localeCompare(b.id)).map((f) => el('tr', {},
+    el('td', {}, f.id), el('td', {}, chip(f.severity)), el('td', {}, f.site), el('td', {}, f.area), el('td', {}, f.title), el('td', {}, f.status))));
+
+  $('foot').textContent = `Runs included: ${runs.join(' · ')}. Built ${new Date(DATA.builtAt).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' })}. Sites: shop.ezpawn.com and maxpawn.com (production).`;
+}
+
+$('f-site').addEventListener('change', (e) => { state.site = e.target.value; render(); });
+$('f-feature').addEventListener('change', (e) => { state.feature = e.target.value; render(); });
+$('f-status').addEventListener('change', (e) => { state.status = e.target.value; render(); });
+render();
+</script>
+</body>
+</html>
