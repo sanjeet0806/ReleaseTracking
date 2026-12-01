@@ -1,0 +1,21 @@
+# What the data has taught us (patterns behind the findings)
+
+Last reviewed: 2026-12-01. Use these to decide where to look next.
+
+1. **Serial numbers leak through three channels.** Tags in the public feed (QA-004: EZPAWN >= 16,828 products, Max Pawn 1,388), the product page spec table (QA-013: EZPAWN 96% of products; QA-033: Max Pawn 1,388 pages) and `og:`/`twitter:description` meta tags (link previews). One decision from data owners closes all three.
+2. **Max Pawn catalog data comes in batches with different quality.** 328 products published 9 Jun - 15 Sep 2026 have `undefined_` tags and no store tag (one import/mapping problem). Uncategorized products also get the wrong spec template ("Voltage" holding materials). Recently added items (awaiting manual review) are the best tagged.
+3. **Filters depend on tags, not on what the page shows.** A product page can look perfect while the item is invisible to KARAT/STONE/CATEGORY filters (QA-030, QA-031: only 95 of 1,236 jewelry items are in the KARAT filter).
+4. **Two location controls disagree on EZPAWN** (header 1-100 mi, filter 10-60 mi; QA-003/QA-014).
+5. **Quarter ring sizes do not fit the spec table** (184 rings show the nearest half size); designer rings mix EU and US sizes.
+6. **SEO markup is risky on EZPAWN:** placeholder 5-star rating on every product (QA-002) and doubled product URLs (QA-001).
+7. **Theme leftovers:** production references the dev store (QA-007), unverified polyfill host (QA-008), a live test page on Max Pawn (QA-005), old promotion collections (QA-006).
+8. **Healthy areas so far:** search relevance for common terms, sorting, filter counts, cart flows, price consistency (card = product page = cart), policy text stability.
+
+## Where to look next (critical-issue hunting)
+- Price sanity across the whole catalog: $0 or $1 prices, compare-at lower than price, discounts above 50%, Online Exclusive prices vs store prices.
+- Sold or unavailable items still listed or still in collections; stock vs "Add to cart" state.
+- Broken or missing product images (count per product, placeholder images).
+- Store data: store cards, hours and phone numbers vs the store locator; items whose store tag has no matching store.
+- Search "zero results" for real shopper terms (brands, misspellings, "14 karat", "rolex datejust").
+- Duplicate listings (same title, photos, or serial on two products) and items listed on both stores.
+- Mobile journeys (all E2E journeys currently run on desktop).
