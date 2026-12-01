@@ -19,3 +19,22 @@ Screenshot: search-filters-affected-ring.png.
 
 Only 54 jewelry items have a `Stone_` tag.
 Examples with karat in the title but no karat tag: SKU 144020057491, 144020052311, 144020052312.
+
+## Update (same day): the main cause is letter case
+Re-checked by tag spelling. Of 1,240 jewelry items:
+
+| Karat tag | Items | In KARAT filter? |
+|---|---|---|
+| `Karat_...` (capital K) | 100 | Yes (KARAT filter totals 10K 13 + 14K 54 + 18K 24 = 91) |
+| `karat_...` (lowercase k) | **1,018** | **No** |
+| none | 122 | No |
+
+Live test: searching the 14k wedding set SKU 144020057491 (tag `karat_14K (.585)`) shows no
+KARAT filter; searching the bangle SKU 144020057274 (tag `Karat_14K (.585)`) shows it.
+Screenshots: karat-filter-lowercase-tag-not-shown.png, karat-filter-capital-tag-shown.png.
+
+Stone has the same pattern: 1,179 jewelry items use `stone_` (lowercase), about 54 use `Stone_`.
+Other lowercase names on jewelry: `material_` 1,132, `stonetype_` 841, `store_` 1,103,
+`manufacturer_` 413, `quality_` 62. The earlier "no karat tag 861" figure only looked for the
+capital spelling and is replaced by this table. The 280 items with `undefined_` tags also carry a
+lowercase `karat_` tag.
