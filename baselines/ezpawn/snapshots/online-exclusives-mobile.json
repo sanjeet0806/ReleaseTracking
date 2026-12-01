@@ -9,7 +9,7 @@
     "headings": [
       "h2: Menu",
       "h2: Categories",
-      "h2: SALE"
+      "h2: HOLIDAY SALE"
     ],
     "buttons": [
       "Sort By: Newest First"
@@ -30,8 +30,7 @@
       "About EZPAWN → /pages/about-us",
       "Privacy Policy → www.ezcorp.com/privacy-policy",
       "Terms and Conditions → /policies/terms-of-service",
-      "Online ExclusiveBuy items online, ships free. → /collections/online-exclusives",
-      "(no text) → /search"
+      "Online ExclusiveBuy items online, shipping included. → /collections/online-exclusives"
     ],
     "footerLinks": [
       "Terms and Conditions → /policies/terms-of-service",
@@ -49,7 +48,7 @@
       "/cart []",
       "/collections/online-exclusives [wizzy-zip]",
       "/localization []",
-      "/search [q]"
+      "/pages/search [q]"
     ],
     "jsonLdTypes": [
       "BreadcrumbList",
@@ -65,25 +64,23 @@
       "Search results grid": "visible",
       "Search filters": "hidden",
       "Sort control": "visible",
-      "Add to cart button": "missing",
-      "Wishlist button": "missing",
+      "Add to cart button": "hidden",
+      "Wishlist button": "visible",
       "Set zip / location": "hidden"
     }
   },
   "technical": {
     "consoleErrors": [
-      "Uncaught: $ is not defined",
       "Uncaught: Failed to fetch"
     ],
     "failedRequests": [],
     "brokenImages": 0,
-    "loadMs": 1185,
+    "loadMs": 1191,
     "environmentBlockedHosts": [
       "api.speedien.com",
       "api.us1.exponea.com",
       "bat.bing.com",
       "cdn1.avada.io",
-      "cdnjs.cloudflare.com",
       "connect.facebook.net",
       "polyfill-fastly.net",
       "seo.apps.avada.io",
@@ -95,6 +92,6 @@
   },
   "info": {
     "url": "https://shop.ezpawn.com/collections/online-exclusives",
-    "capturedAt": "2026-11-30T16:20:24.487Z"
+    "capturedAt": "2026-12-01T09:18:30.604Z"
   }
 }

@@ -189,7 +189,7 @@
     "consoleErrors": [],
     "failedRequests": [],
     "brokenImages": 0,
-    "loadMs": 985,
+    "loadMs": 1224,
     "environmentBlockedHosts": [
       "api.maxaccess.io",
       "api.us1.exponea.com",
@@ -197,7 +197,6 @@
       "chimpstatic.com",
       "connect.facebook.net",
       "connect.podium.com",
-      "ct.pinterest.com",
       "dr4qe3ddw9y32.cloudfront.net",
       "dyuszqdfuyvqq.cloudfront.net",
       "lcx-widgets.bambuser.com",
@@ -208,6 +207,6 @@
   },
   "info": {
     "url": "https://maxpawn.com/policies/terms-of-service",
-    "capturedAt": "2026-11-30T16:35:08.266Z"
+    "capturedAt": "2026-12-01T09:34:52.206Z"
   }
 }

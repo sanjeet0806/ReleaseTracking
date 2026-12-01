@@ -3,7 +3,7 @@
     "status": 200,
     "finalPath": "/products/{handle}",
     "title": "{product title} – Max Pawn",
-    "metaDescription": "Overview 144030043495 Diamond &amp; 10k White Gold Interlocking Hearts Ring. 2.1 grams. Size 7. Setting measures 8mm high and 9mm wide. Stamped 10K. Excellent Pre-Owned Condition. Material Type Gold Weight (in grams) 2.1 Color White Karat 10K (.417) Ring Size 7 Stone Details # of Stones Color Size Shape Quality 16 Diam",
+    "metaDescription": "Overview 144030043131 1.19 CTTW Diamond &amp; 18k Yellow Gold Dome Ring. 7.8 grams. Size 5.5. Ring tapers from 17mm wide at front to 4.2mm at back. Stamped 18K. Great Pre-Owned Condition with light scratches on the band. Material Type Gold Weight (in grams) 7.8 Color Yellow Karat 18K (.750) Ring Size 5.5 Stone Details",
     "canonicalPath": "/products/{handle}",
     "robots": "",
     "headings": [
@@ -196,7 +196,7 @@
     ],
     "failedRequests": [],
     "brokenImages": 0,
-    "loadMs": 1759,
+    "loadMs": 1635,
     "environmentBlockedHosts": [
       "api.maxaccess.io",
       "api.us1.exponea.com",
@@ -204,7 +204,6 @@
       "chimpstatic.com",
       "connect.facebook.net",
       "connect.podium.com",
-      "ct.pinterest.com",
       "dr4qe3ddw9y32.cloudfront.net",
       "dyuszqdfuyvqq.cloudfront.net",
       "lcx-widgets.bambuser.com",
@@ -214,8 +213,8 @@
     ]
   },
   "info": {
-    "url": "https://maxpawn.com/products/diamond-10k-white-gold-interlocking-hearts-ring-2-1-grams-size-7-fw1026lxzdu",
-    "capturedAt": "2026-11-30T16:35:40.983Z",
-    "sampleProduct": "diamond-10k-white-gold-interlocking-hearts-ring-2-1-grams-size-7-fw1026lxzdu"
+    "url": "https://maxpawn.com/products/1-19-cttw-diamond-18k-yellow-gold-dome-ring-7-8-grams-size-5-5-fw1026loxzdu",
+    "capturedAt": "2026-12-01T09:35:25.390Z",
+    "sampleProduct": "1-19-cttw-diamond-18k-yellow-gold-dome-ring-7-8-grams-size-5-5-fw1026loxzdu"
   }
 }

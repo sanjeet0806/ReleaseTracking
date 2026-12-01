@@ -36,8 +36,7 @@
       "About EZPAWN → /pages/about-us",
       "Privacy Policy → www.ezcorp.com/privacy-policy",
       "Terms and Conditions → /policies/terms-of-service",
-      "Online ExclusiveBuy items online, ships free. → /collections/online-exclusives",
-      "(no text) → /search"
+      "Online ExclusiveBuy items online, shipping included. → /collections/online-exclusives"
     ],
     "footerLinks": [
       "Terms and Conditions → /policies/terms-of-service",
@@ -54,8 +53,8 @@
       "/account/recover [email]",
       "/cart []",
       "/localization []",
-      "/policies/refund-policy [wizzy-zip]",
-      "/search [q]"
+      "/pages/search [q]",
+      "/policies/refund-policy [wizzy-zip]"
     ],
     "jsonLdTypes": [
       "BreadcrumbList",
@@ -78,20 +77,18 @@
   },
   "technical": {
     "consoleErrors": [
-      "Uncaught: $ is not defined",
       "Uncaught: Failed to fetch"
     ],
     "failedRequests": [
       "shop.ezpawn.com/policies/files/favicon-16x16.png 404"
     ],
     "brokenImages": 0,
-    "loadMs": 1358,
+    "loadMs": 1281,
     "environmentBlockedHosts": [
       "api.speedien.com",
       "api.us1.exponea.com",
       "bat.bing.com",
       "cdn1.avada.io",
-      "cdnjs.cloudflare.com",
       "connect.facebook.net",
       "polyfill-fastly.net",
       "seo.apps.avada.io",
@@ -103,6 +100,6 @@
   },
   "info": {
     "url": "https://shop.ezpawn.com/policies/refund-policy",
-    "capturedAt": "2026-11-30T16:24:10.430Z"
+    "capturedAt": "2026-12-01T09:23:11.691Z"
   }
 }

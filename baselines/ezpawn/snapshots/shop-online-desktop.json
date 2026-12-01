@@ -26,8 +26,7 @@
       "About EZPAWN → /pages/about-us",
       "Privacy Policy → www.ezcorp.com/privacy-policy",
       "Terms and Conditions → /policies/terms-of-service",
-      "Online ExclusiveBuy items online, ships free. → /collections/online-exclusives",
-      "(no text) → /search"
+      "Online ExclusiveBuy items online, shipping included. → /collections/online-exclusives"
     ],
     "footerLinks": [
       "Terms and Conditions → /policies/terms-of-service",
@@ -44,8 +43,8 @@
       "/account/recover [email]",
       "/cart []",
       "/localization []",
-      "/pages/shop-online [wizzy-zip]",
-      "/search [q]"
+      "/pages/search [q]",
+      "/pages/shop-online [wizzy-zip]"
     ],
     "jsonLdTypes": [
       "BreadcrumbList",
@@ -68,18 +67,16 @@
   },
   "technical": {
     "consoleErrors": [
-      "Uncaught: $ is not defined",
       "Uncaught: Failed to fetch"
     ],
     "failedRequests": [],
     "brokenImages": 0,
-    "loadMs": 991,
+    "loadMs": 1225,
     "environmentBlockedHosts": [
       "api.speedien.com",
       "api.us1.exponea.com",
       "bat.bing.com",
       "cdn1.avada.io",
-      "cdnjs.cloudflare.com",
       "connect.facebook.net",
       "polyfill-fastly.net",
       "seo.apps.avada.io",
@@ -91,6 +88,6 @@
   },
   "info": {
     "url": "https://shop.ezpawn.com/pages/shop-online",
-    "capturedAt": "2026-11-30T16:22:26.540Z"
+    "capturedAt": "2026-12-01T09:21:26.237Z"
   }
 }

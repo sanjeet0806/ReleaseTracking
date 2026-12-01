@@ -190,7 +190,7 @@
     "consoleErrors": [],
     "failedRequests": [],
     "brokenImages": 0,
-    "loadMs": 797,
+    "loadMs": 862,
     "environmentBlockedHosts": [
       "api.maxaccess.io",
       "api.us1.exponea.com",
@@ -198,7 +198,6 @@
       "chimpstatic.com",
       "connect.facebook.net",
       "connect.podium.com",
-      "ct.pinterest.com",
       "dr4qe3ddw9y32.cloudfront.net",
       "dyuszqdfuyvqq.cloudfront.net",
       "lcx-widgets.bambuser.com",
@@ -209,6 +208,6 @@
   },
   "info": {
     "url": "https://maxpawn.com/pages/10x10x10-layaway",
-    "capturedAt": "2026-11-30T16:32:02.663Z"
+    "capturedAt": "2026-12-01T09:31:42.982Z"
   }
 }

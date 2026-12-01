@@ -1,23 +1,19 @@
 {
   "structure": {
     "status": 200,
-    "finalPath": "/search?q=gucci",
-    "title": "Search: N results found for \"gucci\" – Max Pawn",
-    "metaDescription": "Max Pawn",
-    "canonicalPath": "/search?q=gucci",
+    "finalPath": "/pages/search?q=gucci",
+    "title": "Search Results for: gucci",
+    "metaDescription": "",
+    "canonicalPath": "/pages/search?q=gucci",
     "robots": "",
     "headings": [
-      "h1: Search",
       "h2: About Us",
       "h2: Customer Service",
       "h2: Our Services",
       "h2: Locations",
       "h2: Mailing List"
     ],
-    "buttons": [
-      "Filter",
-      "Sort"
-    ],
+    "buttons": [],
     "headerLinks": [
       "DesignersDesigners → /collections/designers",
       "Designers A-B → /collections/designers",
@@ -168,8 +164,7 @@
     "forms": [
       "/cart []",
       "/contact [contact[email]]",
-      "/search?q=gucci [filter.v.price.gte|filter.v.price.lte]",
-      "/search?q=gucci [q]"
+      "/pages/search?q=gucci [q]"
     ],
     "jsonLdTypes": [
       "BreadcrumbList",
@@ -182,8 +177,8 @@
       "Cart link": "visible",
       "Account link": "visible",
       "Product grid": "visible",
-      "Search results grid": "missing",
-      "Search filters": "missing",
+      "Search results grid": "visible",
+      "Search filters": "hidden",
       "Sort control": "visible",
       "Add to cart button": "missing",
       "Wishlist button": "visible"
@@ -193,7 +188,7 @@
     "consoleErrors": [],
     "failedRequests": [],
     "brokenImages": 0,
-    "loadMs": 946,
+    "loadMs": 954,
     "environmentBlockedHosts": [
       "api.maxaccess.io",
       "api.us1.exponea.com",
@@ -201,7 +196,6 @@
       "chimpstatic.com",
       "connect.facebook.net",
       "connect.podium.com",
-      "ct.pinterest.com",
       "dr4qe3ddw9y32.cloudfront.net",
       "dyuszqdfuyvqq.cloudfront.net",
       "lcx-widgets.bambuser.com",
@@ -211,7 +205,7 @@
     ]
   },
   "info": {
-    "url": "https://maxpawn.com/search?q=gucci",
-    "capturedAt": "2026-11-30T16:30:00.441Z"
+    "url": "https://maxpawn.com/pages/search?q=gucci",
+    "capturedAt": "2026-12-01T09:29:37.257Z"
   }
 }

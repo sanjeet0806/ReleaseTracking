@@ -26,8 +26,7 @@
       "About EZPAWN → /pages/about-us",
       "Privacy Policy → www.ezcorp.com/privacy-policy",
       "Terms and Conditions → /policies/terms-of-service",
-      "Online ExclusiveBuy items online, ships free. → /collections/online-exclusives",
-      "(no text) → /search"
+      "Online ExclusiveBuy items online, shipping included. → /collections/online-exclusives"
     ],
     "footerLinks": [
       "Terms and Conditions → /policies/terms-of-service",
@@ -45,7 +44,7 @@
       "/cart []",
       "/collections/jewelry [wizzy-zip]",
       "/localization []",
-      "/search [q]"
+      "/pages/search [q]"
     ],
     "jsonLdTypes": [
       "BreadcrumbList",
@@ -57,31 +56,29 @@
       "Search box": "visible",
       "Cart link": "visible",
       "Account link": "visible",
-      "Product grid": "hidden",
-      "Search results grid": "hidden",
+      "Product grid": "visible",
+      "Search results grid": "visible",
       "Search filters": "visible",
       "Sort control": "visible",
       "Add to cart button": "missing",
-      "Wishlist button": "missing",
+      "Wishlist button": "visible",
       "Set zip / location": "hidden"
     }
   },
   "technical": {
     "consoleErrors": [
-      "Uncaught: $ is not defined",
       "Uncaught: Failed to fetch"
     ],
     "failedRequests": [
       "cdn.shopify.com net::ERR_BLOCKED_BY_ORB"
     ],
-    "brokenImages": 0,
-    "loadMs": 1698,
+    "brokenImages": 1,
+    "loadMs": 1549,
     "environmentBlockedHosts": [
       "api.speedien.com",
       "api.us1.exponea.com",
       "bat.bing.com",
       "cdn1.avada.io",
-      "cdnjs.cloudflare.com",
       "connect.facebook.net",
       "polyfill-fastly.net",
       "seo.apps.avada.io",
@@ -92,7 +89,7 @@
     ]
   },
   "info": {
-    "url": "https://shop.ezpawn.com/collections/jewelry",
-    "capturedAt": "2026-11-30T16:20:34.800Z"
+    "url": "https://shop.ezpawn.com/collections/jewelry?categories[]=jewelry&sort_field[]=product_value_tags_image_based_sort_ruled_based_bt%3Afloat&sort_field[]=relevance&sort_field[]=name&sort_order[]=asc&sort_order[]=asc&sort_order[]=asc&page=1&type=CATEGORY_PAGE&getAllVariants=false&currency=&productsCount=24&includeCategoriesFacetForPage=true&attributeFacetValuesLimit=600&showOOSProductsInOrder=true&searchedKey=NzhHalJra25ucnVzZThqMmlwemRMVDJnUzYzZWwxZVRVSU9SRkdPYlVRZz0%3D",
+    "capturedAt": "2026-12-01T09:18:47.988Z"
   }
 }
