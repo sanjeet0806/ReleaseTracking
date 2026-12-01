@@ -13,8 +13,8 @@ order,feature,site,status,tests_run,what_is_checked,gap
 6,Wishlist,Max Pawn,Covered,1,"Save from search results, listed in wishlist panel, remove",
 7,Cart,EZPAWN,Covered,1,"Add, price matches product page, Checkout button present (not clicked), quantity, remove",
 7,Cart,Max Pawn,Covered,1,"Add, price matches product page, Checkout button present (not clicked), quantity, remove",
-8,Site health,EZPAWN,Not run yet,0,"Key pages load, redirects, response time",Built; not run in the current session
-8,Site health,Max Pawn,Not run yet,0,"Key pages load, redirects, response time",Built; not run in the current session
+8,Site health,EZPAWN,Covered,0,"Key pages load, redirects, response time",
+8,Site health,Max Pawn,Covered,0,"Key pages load, redirects, response time",
 9,Catalog & product data,EZPAWN,Not run yet,0,"Sampled products: required fields, prices, images, structured data, serial numbers",Built; not run in the current session
 9,Catalog & product data,Max Pawn,Not run yet,0,"Sampled products: required fields, prices, images, structured data, serial numbers",Built; not run in the current session
 10,Content & policies,EZPAWN,Not run yet,0,"Policy and info page text vs. approved text, header and footer links",Built; not run in the current session
