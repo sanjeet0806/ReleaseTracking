@@ -103,7 +103,17 @@ const coverage = parseCsv(fs.readFileSync(path.join(DIR, 'coverage.csv'), 'utf8'
   ...c, tests_run: tests.filter((t) => t.site === c.site && t.feature === c.feature && (t.status === 'Passed' || t.status === 'Failed')).length,
 }));
 const findings = parseCsv(fs.readFileSync(path.join(DIR, 'findings.csv'), 'utf8'));
-const data = { builtAt: new Date().toISOString(), tests, coverage, findings };
+// Jira tickets under the QA epic (dashboard/jira.csv, refreshed from Jira); a ticket is linked to a
+// finding by "[QA-xxx]" in its title.
+const jiraFile = path.join(DIR, 'jira.csv');
+const jira = fs.existsSync(jiraFile) ? parseCsv(fs.readFileSync(jiraFile, 'utf8')) : [];
+const JIRA_BASE = 'https://ezcorp.atlassian.net/browse/';
+for (const f of findings) {
+  const t = jira.find((j) => j.finding_id === f.id || (j.finding_id || '').split(/[ ;/]+/).includes(f.id));
+  f.ticket = t ? t.key : '';
+  f.ticket_status = t ? t.status : '';
+}
+const data = { builtAt: new Date().toISOString(), jiraBase: JIRA_BASE, tests, coverage, findings, jira };
 
 const template = fs.readFileSync(path.join(DIR, 'template.html'), 'utf8');
 if (!template.includes('/*DATA_PLACEHOLDER*/null')) throw new Error('template.html has no /*DATA_PLACEHOLDER*/null');

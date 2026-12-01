@@ -180,3 +180,10 @@ command saves it as `dashboard/runs/<run>.csv` and shows the latest result per
 test across all saved runs, so a partial run (for example E2E only) does not
 hide the others. Edit `dashboard/coverage.csv` (feature plan per site) and
 `dashboard/findings.csv` (open findings) by hand as scope and triage change.
+
+### Jira tracking
+
+`dashboard/jira.csv` lists the tickets under epic EC-357 (refreshed from Jira
+each working session). A ticket is tied to a finding by `[QA-xxx]` at the start
+of its title; the dashboard shows each finding's ticket and status, and the
+epic's progress. Evidence for individual findings is in `findings/evidence/<ID>/`.

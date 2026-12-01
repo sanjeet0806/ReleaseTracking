@@ -1,0 +1,27 @@
+QA-019 evidence: keyboard Tab order on https://shop.ezpawn.com/ (desktop, Chrome, 2026-12-01)
+Name = what a screen reader announces. Size = on-screen size of the focused element.
+
+ 1. a /                                name="EZPAWN home"         size=152x40
+ 2. a /pages/why-ezpawn                name="Why Buy From Us"     size=121x26
+ 3. a /pages/show-me-how               name=""  (UNNAMED)         size=0x0   <- invisible focus
+ 4. a https://ezpawn.com/find-a-location/ name="Find A Shop"     size=83x26
+ 5. button                             name="Set your zip code"   size=90x31
+ 6. a /account                         name="Sign in / Sign up"   size=114x20
+ 7. a #                                name="Open wishlist"       size=34x42
+ 8. a /cart                            name="Cart"                size=24x24
+ 9. input (search)                     name="Translation missing: en.Search iPhones, ..."   <- separate issue (QA-028)
+10. button                             name="Search"              size=50x42
+...
+15. a /products/religious-pendant...   name="30% off"             size=190x190
+16. a /products/religious-pendant...   name=""  (UNNAMED)         size=190x0  <- invisible focus
+17. a /products/religious-pendant...   name=""  (UNNAMED)         size=170x0  <- invisible focus
+18. a /products/religious-pendant...   name=""  (UNNAMED)         size=170x0  <- invisible focus
+19. a /products/religious-pendant...   name="10k Yellow Gold Jesus Crucifix Cross Rec..."
+    (pattern repeats for every product card)
+
+Accessibility tree of the header (excerpt):
+    - link "Why buy from us"
+    - link:                      <- no name
+    - link "Find a Shop"
+
+Axe rule: link-name (WCAG 2.4.4, 4.1.2). Home page: 20 links (1 header, 18 product-card image links, 1 footer "Powered by Shopify").

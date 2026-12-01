@@ -64,6 +64,14 @@
   .gap { display: block; color: var(--muted); font-size: 12px; margin-top: 3px; }
   .empty { color: var(--muted); padding: 14px 12px; }
   footer { color: var(--muted); font-size: 12px; }
+  a.tk { color: var(--brand); font-weight: 600; text-decoration: none; }
+  a.tk:hover { text-decoration: underline; }
+  @media (prefers-color-scheme: dark) { a.tk { color: #8fb6ff; } }
+  .progress { display: flex; height: 10px; border-radius: 999px; overflow: hidden; background: var(--mute-soft); }
+  .progress span { display: block; height: 100%; }
+  .p-todo { background: var(--muted); } .p-doing { background: var(--warn); } .p-done { background: var(--ok); }
+  .pstats { display: flex; flex-wrap: wrap; gap: 16px; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .pstats b { color: var(--fg); }
   @media (max-width: 560px) { .bar-row { grid-template-columns: 1fr auto; } .bar-row .track { grid-column: 1 / -1; grid-row: 2; } }
 </style>
 </head>
@@ -114,11 +122,24 @@
     </table></div>
   </section>
 
+  <section aria-labelledby="h-jira">
+    <h2 id="h-jira">Jira tickets</h2>
+    <p class="note" id="jira-note"></p>
+    <div class="card" style="display:grid;gap:10px">
+      <div class="progress" id="jira-bar" role="img"></div>
+      <div class="pstats" id="jira-stats"></div>
+    </div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Ticket</th><th>Finding</th><th>Type</th><th>Title</th><th>Status</th><th>Priority</th><th>Updated</th></tr></thead>
+      <tbody id="jira"></tbody>
+    </table></div>
+  </section>
+
   <section aria-labelledby="h-find">
     <h2 id="h-find">Open findings</h2>
     <p class="note">Severity is a suggestion for triage. "Phase 0" findings come from the first site crawl.</p>
     <div class="table-wrap"><table>
-      <thead><tr><th>ID</th><th>Severity</th><th>Site</th><th>Area</th><th>Finding</th><th>Status</th></tr></thead>
+      <thead><tr><th>ID</th><th>Severity</th><th>Site</th><th>Area</th><th>Finding</th><th>Status</th><th>Jira ticket</th></tr></thead>
       <tbody id="findings"></tbody>
     </table></div>
   </section>
@@ -130,7 +151,9 @@
 const DATA = /*DATA_PLACEHOLDER*/null;
 const $ = (id) => document.getElementById(id);
 const SEV = { Critical: 0, High: 1, Medium: 2, Low: 3, 'Needs review': 4 };
-const CHIP = { Passed: 'ok', Covered: 'ok', Failed: 'bad', 'Not covered': 'bad', Critical: 'bad', High: 'bad', Partial: 'warn', 'Not run yet': 'warn', Medium: 'warn' };
+const CAT = { 'To Do': 'todo', 'In Progress': 'doing', Done: 'done' };
+const tkLink = (key) => { const a = el('a', { class: 'tk', href: DATA.jiraBase + key, target: '_blank', rel: 'noopener' }, key); return a; };
+const CHIP = { Done: 'ok', 'In Progress': 'warn', Passed: 'ok', Covered: 'ok', Failed: 'bad', 'Not covered': 'bad', Critical: 'bad', High: 'bad', Partial: 'warn', 'Not run yet': 'warn', Medium: 'warn' };
 const state = { site: '', feature: '', status: '' };
 try { Object.assign(state, JSON.parse(localStorage.getItem('qa-dash-filters') || '{}')); } catch (e) { /* no storage */ }
 const order = new Map(DATA.coverage.map((c) => [c.feature, Number(c.order)]));
@@ -139,7 +162,7 @@ const byOrder = (a, b) => (order.get(a) ?? 99) - (order.get(b) ?? 99);
 function el(tag, attrs = {}, ...kids) {
   const e = document.createElement(tag);
   for (const [k, v] of Object.entries(attrs)) if (k === 'class') e.className = v; else if (k === 'style') e.style.cssText = v; else e.setAttribute(k, v);
-  for (const k of kids) if (k !== null && k !== undefined) e.append(k instanceof Node ? k : String(k));
+  for (const k of kids.flat(Infinity)) if (k !== null && k !== undefined) e.append(k instanceof Node ? k : String(k));
   return e;
 }
 const chip = (t) => el('span', { class: `chip ${CHIP[t] || 'mute'}` }, t || '—');
@@ -172,7 +195,7 @@ function render() {
     el('div', { class: `tile ${failed ? 'bad' : 'good'}` }, el('span', { class: 'label' }, 'Pass rate'), el('span', { class: 'big' }, passPct === null ? '—' : `${passPct}%`), el('span', { class: 'sub' }, `${fmt(passed)} passed, ${fmt(failed)} failed`)),
     el('div', { class: 'tile' }, el('span', { class: 'label' }, 'Tests in latest runs'), el('span', { class: 'big' }, fmt(run)), el('span', { class: 'sub' }, `${fmt(na)} not applicable or skipped`)),
     el('div', { class: 'tile' }, el('span', { class: 'label' }, 'Feature coverage'), el('span', { class: 'big' }, covPct === null ? '—' : `${covPct}%`), el('span', { class: 'sub' }, `${covered} covered, ${partial} partly, of ${cov.length} feature areas`)),
-    el('div', { class: `tile ${high ? 'bad' : ''}` }, el('span', { class: 'label' }, 'Open findings'), el('span', { class: 'big' }, fmt(finds.length)), el('span', { class: 'sub' }, `${fmt(high)} high severity`)),
+    el('div', { class: `tile ${high ? 'bad' : ''}` }, el('span', { class: 'label' }, 'Open findings'), el('span', { class: 'big' }, fmt(finds.length)), el('span', { class: 'sub' }, `${fmt(high)} high severity · ${fmt(finds.filter((f) => f.ticket).length)} ticketed`)),
   );
 
   // Pass / fail bars
@@ -216,7 +239,31 @@ function render() {
 
   // Findings
   $('findings').replaceChildren(...finds.slice().sort((a, b) => (SEV[a.severity] ?? 9) - (SEV[b.severity] ?? 9) || a.id.localeCompare(b.id)).map((f) => el('tr', {},
-    el('td', {}, f.id), el('td', {}, chip(f.severity)), el('td', {}, f.site), el('td', {}, f.area), el('td', {}, f.title), el('td', {}, f.status))));
+    el('td', {}, f.id), el('td', {}, chip(f.severity)), el('td', {}, f.site), el('td', {}, f.area), el('td', {}, f.title), el('td', {}, f.status),
+    el('td', {}, f.ticket ? [tkLink(f.ticket), el('span', { class: 'gap' }, f.ticket_status)] : el('span', { class: 'gap' }, 'Not ticketed')))));
+
+  // Jira tickets under the epic (children only; the epic is named in the note)
+  const epic = DATA.jira.find((j) => j.type === 'Epic');
+  const kids = DATA.jira.filter((j) => j.type !== 'Epic').filter((j) => {
+    if (!state.site) return true;
+    const f = DATA.findings.find((x) => x.id === j.finding_id);
+    return !f || siteOk(f);
+  });
+  const cats = { todo: 0, doing: 0, done: 0 };
+  for (const j of kids) cats[CAT[j.status_category] || 'todo'] += 1;
+  const total = kids.length;
+  const ticketed = finds.filter((f) => f.ticket).length;
+  $('jira-note').replaceChildren(...(epic ? ['Epic ', tkLink(epic.key), ` (${epic.status}): ${epic.summary}. `] : ['No epic linked yet. ']),
+    `${ticketed} of ${finds.length} findings have a ticket. Last synced from Jira: ${DATA.jira[0]?.synced_at || '-'}.`);
+  $('jira-bar').setAttribute('aria-label', `${cats.done} done, ${cats.doing} in progress, ${cats.todo} to do`);
+  $('jira-bar').replaceChildren(...(total ? [['p-done', cats.done], ['p-doing', cats.doing], ['p-todo', cats.todo]].map(([c, n]) => el('span', { class: c, style: `width:${(n / total) * 100}%` })) : []));
+  $('jira-stats').replaceChildren(el('span', {}, el('b', {}, total), total === 1 ? ' ticket' : ' tickets'), el('span', {}, el('b', {}, cats.todo), ' to do'),
+    el('span', {}, el('b', {}, cats.doing), ' in progress'), el('span', {}, el('b', {}, cats.done), ' done'),
+    el('span', {}, el('b', {}, finds.length - ticketed), ' findings not ticketed yet'));
+  $('jira').replaceChildren(...(kids.length ? kids.map((j) => el('tr', {},
+    el('td', {}, tkLink(j.key)), el('td', {}, j.finding_id || '—'), el('td', {}, j.type), el('td', {}, j.summary.replace(/^\[QA-\d+\]\s*/, '')),
+    el('td', {}, chip(j.status_category === 'Done' ? 'Done' : j.status_category === 'In Progress' ? 'In Progress' : j.status)), el('td', {}, j.priority), el('td', {}, j.updated)))
+    : [el('tr', {}, el('td', { colspan: 7, class: 'empty' }, 'No tickets under the epic yet.'))]));
 
   $('foot').textContent = `Runs included: ${runs.join(' · ')}. Built ${new Date(DATA.builtAt).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' })}. Sites: shop.ezpawn.com and maxpawn.com (production).`;
 }
