@@ -197,3 +197,10 @@ epic's progress. Evidence for individual findings is in `findings/evidence/<ID>/
 | 2026-12-01 | QA-019 (unnamed links, EZPAWN) closed as not a bug; axe rule `link-name` ignored for EZPAWN. |
 | 2026-12-01 | Screen-reader (blind shopper) checks out of scope for now; accessibility checks cover zoom, contrast and keyboard only. QA-020, 021, 023-026, 028 deferred. |
 | 2026-12-01 | Max Pawn tag `pendingtagsetup` is a deliberate marker for manual review in the tag portal; never checked or reported. |
+
+### Coverage (breadth) vs checks (depth)
+
+Feature coverage counts feature areas with at least one test (covered 1, partly
+0.5, not applicable excluded). Depth is the number of distinct checks per
+feature, listed in `dashboard/checks.csv` (sites: Shopify, Maxpawn or Both;
+kind: Test or Scan). Add a row whenever a new check is built.

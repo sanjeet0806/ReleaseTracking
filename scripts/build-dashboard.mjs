@@ -113,7 +113,10 @@ for (const f of findings) {
   f.ticket = t ? t.key : '';
   f.ticket_status = t ? t.status : '';
 }
-const data = { builtAt: new Date().toISOString(), jiraBase: JIRA_BASE, tests, coverage, findings, jira };
+// Depth: distinct checks in place per feature (dashboard/checks.csv, sites = Shopify | Maxpawn | Both).
+const checksFile = path.join(DIR, 'checks.csv');
+const checks = fs.existsSync(checksFile) ? parseCsv(fs.readFileSync(checksFile, 'utf8')) : [];
+const data = { builtAt: new Date().toISOString(), jiraBase: JIRA_BASE, tests, coverage, findings, jira, checks };
 
 const template = fs.readFileSync(path.join(DIR, 'template.html'), 'utf8');
 if (!template.includes('/*DATA_PLACEHOLDER*/null')) throw new Error('template.html has no /*DATA_PLACEHOLDER*/null');

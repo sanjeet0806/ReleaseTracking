@@ -104,7 +104,7 @@
     <h2 id="h-cov">Coverage by feature</h2>
     <p class="note">Covered counts fully, partly covered counts half; not applicable is left out of the percentage.</p>
     <div class="table-wrap"><table>
-      <thead><tr><th>Feature</th><th>What is checked</th><th>EZPAWN</th><th>Max Pawn</th><th style="text-align:right">Tests run</th></tr></thead>
+      <thead><tr><th>Feature</th><th>What is checked</th><th>EZPAWN</th><th>Max Pawn</th><th style="text-align:right">Tests run</th><th style="text-align:right">Checks</th></tr></thead>
       <tbody id="cov"></tbody>
     </table></div>
   </section>
@@ -198,6 +198,12 @@ function render() {
     el('div', { class: `tile ${failed ? 'bad' : 'good'}` }, el('span', { class: 'label' }, 'Pass rate'), el('span', { class: 'big' }, passPct === null ? '—' : `${passPct}%`), el('span', { class: 'sub' }, `${fmt(passed)} passed, ${fmt(failed)} failed`)),
     el('div', { class: 'tile' }, el('span', { class: 'label' }, 'Tests in latest runs'), el('span', { class: 'big' }, fmt(run)), el('span', { class: 'sub' }, `${fmt(na)} not applicable or skipped`)),
     el('div', { class: 'tile' }, el('span', { class: 'label' }, 'Feature coverage'), el('span', { class: 'big' }, covPct === null ? '—' : `${covPct}%`), el('span', { class: 'sub' }, `${covered} covered, ${partial} partly, of ${cov.length} feature areas`)),
+    (() => {
+      const cs = (DATA.checks || []).filter((c) => !state.site || c.sites === 'Both' || c.sites === ({ EZPAWN: 'Shopify', 'Max Pawn': 'Maxpawn' })[state.site]);
+      const scans = cs.filter((c) => c.kind === 'Scan').length;
+      return el('div', { class: 'tile' }, el('span', { class: 'label' }, 'Checks in place (depth)'), el('span', { class: 'big' }, fmt(cs.length)),
+        el('span', { class: 'sub' }, `${fmt(cs.length - scans)} automated tests · ${fmt(scans)} catalog scans · ${new Set(cs.map((c) => c.feature)).size} features`));
+    })(),
     el('div', { class: `tile ${high ? 'bad' : ''}` }, el('span', { class: 'label' }, 'Open findings'), el('span', { class: 'big' }, fmt(finds.length)), el('span', { class: 'sub' }, `${fmt(high)} high severity · ${fmt(finds.filter((f) => f.ticket).length)} ticketed`)),
   );
 
@@ -214,6 +220,10 @@ function render() {
       el('span', { class: 'seg-ok', style: `width:${(r.p / max) * 100}%` }), el('span', { class: 'seg-bad', style: `width:${(r.x / max) * 100}%` })),
     el('span', { class: 'count' }, r.x ? `${r.p} of ${r.p + r.x} passed` : `${r.p} passed`))) : [el('p', { class: 'empty' }, 'No tests ran for this selection.')]));
 
+  // Depth: distinct checks per feature for the selected site
+  const SITE_TAG = { EZPAWN: 'Shopify', 'Max Pawn': 'Maxpawn' };
+  const checkOk = (c) => !state.site || c.sites === 'Both' || c.sites === SITE_TAG[state.site];
+  const checksFor = (feature) => (DATA.checks || []).filter((c) => c.feature === feature && checkOk(c));
   // Coverage matrix (both sites side by side)
   const matrix = new Map();
   for (const c of DATA.coverage) {
@@ -224,7 +234,7 @@ function render() {
   $('cov').replaceChildren(...[...matrix.values()].sort((a, b) => byOrder(a.feature, b.feature)).map((m) => el('tr', {},
     el('td', {}, m.feature), el('td', {}, m.what),
     ...['EZPAWN', 'Max Pawn'].map((s) => el('td', {}, chip(m[s]?.status), m[s]?.gap ? el('span', { class: 'gap' }, m[s].gap) : null)),
-    el('td', { class: 'num' }, fmt(m.run)))));
+    el('td', { class: 'num' }, fmt(m.run)), el('td', { class: 'num' }, fmt(checksFor(m.feature).length)))));
 
   // Feature filter choices
   const fsel = $('f-feature');

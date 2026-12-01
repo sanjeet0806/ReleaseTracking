@@ -1,0 +1,66 @@
+feature,check,sites,kind,source
+Visual & page structure,Full-page screenshot vs baseline (desktop),Both,Test,tests/snapshot.spec.ts
+Visual & page structure,Full-page screenshot vs baseline (mobile),Both,Test,tests/snapshot.spec.ts
+Visual & page structure,"Status, title, meta description, canonical",Both,Test,tests/snapshot.spec.ts
+Visual & page structure,Header and footer links,Both,Test,tests/snapshot.spec.ts
+Visual & page structure,"Headings, buttons and forms",Both,Test,tests/snapshot.spec.ts
+Visual & page structure,Key components present and visible,Both,Test,tests/snapshot.spec.ts
+Visual & page structure,Structured data types,Both,Test,tests/snapshot.spec.ts
+Visual & page structure,New browser console errors,Both,Test,tests/snapshot.spec.ts
+Visual & page structure,New failed requests,Both,Test,tests/snapshot.spec.ts
+Visual & page structure,Broken images,Both,Test,tests/snapshot.spec.ts
+Visual & page structure,Page load time vs baseline,Both,Test,tests/snapshot.spec.ts
+Search,Autocomplete opens while typing,Both,Test,tests/e2e.spec.ts
+Search,Result count shown,Both,Test,tests/e2e.spec.ts
+Search,"Result cards complete (title, price, link)",Both,Test,tests/e2e.spec.ts
+Search,Results relevant to the term,Both,Test,tests/e2e.spec.ts
+Search,Product page title matches the result,Both,Test,tests/e2e.spec.ts
+Search,Search result price = product page price,Both,Test,tests/e2e.spec.ts
+Search,"Suggestions relevant, complete, in stock",Both,Test,tests/search.spec.ts
+Search,No-match search returns empty result,Both,Test,tests/search.spec.ts
+Search,Misspellings still find the product,Both,Test,tests/search.spec.ts
+Sorting,Price low to high,Both,Test,tests/e2e.spec.ts
+Sorting,Price high to low,Both,Test,tests/e2e.spec.ts
+Filters,Filtered count matches the option count,Both,Test,tests/e2e.spec.ts
+Filters,Clearing a filter restores the total,Both,Test,tests/e2e.spec.ts
+Filters,Jewelry findable by KARAT and STONE filters (tag coverage),Maxpawn,Scan,findings/evidence/QA-030/filter-impact.md
+Zip & radius,Store count grows with radius,Shopify,Test,tests/e2e.spec.ts
+Zip & radius,Zip applied to header,Shopify,Test,tests/e2e.spec.ts
+Zip & radius,Products shown after setting zip,Shopify,Test,tests/e2e.spec.ts
+Zip & radius,Search filter shows the chosen radius,Shopify,Test,tests/e2e.spec.ts
+Wishlist,Guest saves an item,Maxpawn,Test,tests/e2e.spec.ts
+Wishlist,Saved item listed in wishlist panel,Maxpawn,Test,tests/e2e.spec.ts
+Wishlist,Remove from wishlist,Maxpawn,Test,tests/e2e.spec.ts
+Wishlist,Guest is sent to sign in,Shopify,Test,tests/e2e.spec.ts
+Cart,Add to cart,Both,Test,tests/e2e.spec.ts
+Cart,Cart price = product page price,Both,Test,tests/e2e.spec.ts
+Cart,Item listed on cart page,Both,Test,tests/e2e.spec.ts
+Cart,Checkout button present and enabled (not clicked),Both,Test,tests/e2e.spec.ts
+Cart,Quantity limit on one-of-a-kind items,Maxpawn,Test,tests/e2e.spec.ts
+Cart,Remove empties the cart,Both,Test,tests/e2e.spec.ts
+Site health,"Key pages: status, title, expected text",Both,Test,tests/health.spec.ts
+Site health,robots.txt and sitemaps served,Both,Test,tests/health.spec.ts
+Site health,Missing product returns 404,Both,Test,tests/health.spec.ts
+Site health,Server response time,Both,Test,tests/health.spec.ts
+Catalog & product data,Key collections load and have products,Both,Test,tests/catalog.spec.ts
+Catalog & product data,Required product fields filled,Both,Test,tests/catalog.spec.ts
+Catalog & product data,Required tags present,Both,Test,tests/catalog.spec.ts
+Catalog & product data,Product page matches product data,Both,Test,tests/catalog.spec.ts
+Catalog & product data,Structured data valid,Both,Test,tests/catalog.spec.ts
+Catalog & product data,No category / undefined_ tags (whole catalog),Maxpawn,Scan,scripts/qa030-export-maxpawn-tags.py
+Catalog & product data,Spec table: wrong attribute for category,Maxpawn,Scan,scripts/maxpawn-spec-table-scan.py
+Catalog & product data,Spec table: title vs table (size/karat/weight),Maxpawn,Scan,scripts/maxpawn-spec-table-scan.py
+Catalog & product data,Spec table: attribute listed twice,Maxpawn,Scan,scripts/maxpawn-spec-table-scan.py
+Catalog & product data,Spec table: placeholder values,Maxpawn,Scan,scripts/maxpawn-spec-table-scan.py
+Catalog & product data,Price missing or $0,Both,Scan,scripts/price-sanity-scan.py
+Catalog & product data,Placeholder price ($1 or less),Both,Scan,scripts/price-sanity-scan.py
+Catalog & product data,Was price not higher than price,Both,Scan,scripts/price-sanity-scan.py
+Catalog & product data,Discount over 70%,Both,Scan,scripts/price-sanity-scan.py
+Catalog & product data,Price far below brand/category median,Both,Scan,scripts/price-sanity-scan.py
+Catalog & product data,Price far above brand/category median,Both,Scan,scripts/price-sanity-scan.py
+Content & policies,Policy and info page text vs approved,Both,Test,tests/content.spec.ts
+Content & policies,Header and footer links vs approved,Both,Test,tests/content.spec.ts
+Accessibility,Zoom allowed on mobile,Both,Test,tests/a11y.spec.ts
+Accessibility,Text contrast,Both,Test,tests/a11y.spec.ts
+Accessibility,Keyboard: scrollable areas reachable,Both,Test,tests/a11y.spec.ts
+Accessibility,Keyboard: frames reachable,Both,Test,tests/a11y.spec.ts
