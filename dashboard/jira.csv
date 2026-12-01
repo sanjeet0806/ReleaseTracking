@@ -1,4 +1,4 @@
 key,finding_id,type,summary,status,status_category,priority,updated,synced_at
-EC-357,,Epic,Shopify Storefront Enhancements Identified Through QA Automation (EZPAWN & Max Pawn),Draft,To Do,Medium,2026-12-01,2026-12-01
-EC-358,QA-018,Story,[QA-018] Mobile shoppers cannot pinch-to-zoom on EZPAWN and Max Pawn storefronts,Draft,To Do,High,2026-12-01,2026-12-01
-EC-359,QA-032,Story,"[QA-032] Max Pawn product pages show wrong, repeated or placeholder details in the spec table",Draft,To Do,Medium,2026-12-01,2026-12-01
+EC-357,,Epic,[Shopify][Maxpawn] Storefront Enhancements Identified Through QA Automation,Draft,To Do,Medium,2026-12-01,2026-12-01
+EC-358,QA-018,Story,[Shopify][Maxpawn][QA-018] Mobile shoppers cannot pinch-to-zoom on EZPAWN and Max Pawn storefronts,Draft,To Do,High,2026-12-01,2026-12-01
+EC-359,QA-032,Story,"[Maxpawn][QA-032] Product pages show wrong, repeated or placeholder details in the spec table",Draft,To Do,Medium,2026-12-01,2026-12-01

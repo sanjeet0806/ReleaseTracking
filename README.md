@@ -184,8 +184,10 @@ hide the others. Edit `dashboard/coverage.csv` (feature plan per site) and
 ### Jira tracking
 
 `dashboard/jira.csv` lists the tickets under epic EC-357 (refreshed from Jira
-each working session). A ticket is tied to a finding by `[QA-xxx]` at the start
-of its title; the dashboard shows each finding's ticket and status, and the
+each working session). Ticket titles start with the site tag(s), then the finding ID:
+`[Shopify]` = shop.ezpawn.com, `[Maxpawn]` = maxpawn.com, both when a ticket covers
+both stores, e.g. `[Maxpawn][QA-032] ...`. A ticket is tied to a finding by its
+`[QA-xxx]` tag; the dashboard shows each finding's ticket and status, and the
 epic's progress. Evidence for individual findings is in `findings/evidence/<ID>/`.
 
 ### Out-of-scope decisions (QA owner)

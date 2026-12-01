@@ -264,7 +264,7 @@ function render() {
     el('span', {}, el('b', {}, cats.doing), ' in progress'), el('span', {}, el('b', {}, cats.done), ' done'),
     el('span', {}, el('b', {}, finds.length - ticketed), ' findings not ticketed yet'));
   $('jira').replaceChildren(...(kids.length ? kids.map((j) => el('tr', {},
-    el('td', {}, tkLink(j.key)), el('td', {}, j.finding_id || '—'), el('td', {}, j.type), el('td', {}, j.summary.replace(/^\[QA-\d+\]\s*/, '')),
+    el('td', {}, tkLink(j.key)), el('td', {}, j.finding_id || '—'), el('td', {}, j.type), el('td', {}, j.summary.replace(/\[QA-\d+\]\s*/, '')),
     el('td', {}, chip(j.status_category === 'Done' ? 'Done' : j.status_category === 'In Progress' ? 'In Progress' : j.status)), el('td', {}, j.priority), el('td', {}, j.updated)))
     : [el('tr', {}, el('td', { colspan: 7, class: 'empty' }, 'No tickets under the epic yet.'))]));
 
