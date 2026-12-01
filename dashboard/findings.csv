@@ -2,7 +2,7 @@ id,site,severity,status,area,title,found_on
 QA-001,EZPAWN,Medium,Open (Phase 0),SEO / structured data,Product structured data has a doubled URL,2026-10-16
 QA-002,EZPAWN,High,Open (Phase 0),SEO / structured data,Every product shows a placeholder 5-star rating and review,2026-10-16
 QA-003,EZPAWN,Medium,Open (Phase 0),Zip / radius filter,Radius options differ between location controls,2026-10-16
-QA-004,Both,High,Open (Phase 0),Data exposure,"Serial numbers published in the public product data feed (/products.json, /products/<handle>.js) as ""Serial#_..."" tags: EZPAWN at least 16,828 products (feed capped at 25,000), Max Pawn 1,388 (41%)",2026-10-16
+QA-004,Both,High,"Closed: accepted by QA owner (serial in public feed is OK), 2026-12-01",Data exposure,"Serial numbers published in the public product data feed (/products.json, /products/<handle>.js) as ""Serial#_..."" tags: EZPAWN at least 16,828 products (feed capped at 25,000), Max Pawn 1,388 (41%)",2026-10-16
 QA-005,Max Pawn,Low,Open (Phase 0),Content,Test page is live,2026-10-16
 QA-006,Max Pawn,Low,Open (Phase 0),Merchandising,Old promotion names still in use,2026-10-16
 QA-007,EZPAWN,Low,Open (Phase 0),Configuration,Production template references the dev store,2026-10-16

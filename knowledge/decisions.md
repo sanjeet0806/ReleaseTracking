@@ -4,6 +4,7 @@ Newest first. These override defaults. Add every new decision here with its date
 
 | Date | Decision |
 |---|---|
+| 2026-12-01 | QA-004 closed: serial numbers in the public product feed are acceptable. The catalog test no longer flags `Serial#` tags. QA-013/QA-033 (serial on the page and in link previews) still open. |
 | 2026-12-01 | Jira titles start with site tags: `[Shopify]` (shop.ezpawn.com), `[Maxpawn]` (maxpawn.com), both when a ticket covers both, then `[QA-xxx]`. |
 | 2026-12-01 | Max Pawn tag `pendingtagsetup` is intentional (manual review in the tag portal). Never check or report it. |
 | 2026-12-01 | Screen-reader (blind shopper) checks are out of scope for now; accessibility covers zoom, contrast, keyboard. QA-020, 021, 023-026, 028 deferred. |

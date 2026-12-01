@@ -134,9 +134,7 @@
       "city_",
       "Category_"
     ],
-    "forbiddenTagPrefixes": [
-      "Serial#"
-    ],
+    "forbiddenTagPrefixes": [],
     "currency": "USD",
     "locale": "en-US",
     "priceInHtml": false
@@ -170,10 +168,6 @@
     {
       "match": "includes ratings or reviews",
       "id": "QA-002"
-    },
-    {
-      "match": "Public product data includes \"Serial#\"",
-      "id": "QA-004"
     },
     {
       "match": "Product field \"product_type\" is blank",

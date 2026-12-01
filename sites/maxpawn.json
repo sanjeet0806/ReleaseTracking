@@ -140,9 +140,7 @@
     "requiredTagPrefixes": [
       "Category_"
     ],
-    "forbiddenTagPrefixes": [
-      "Serial#"
-    ],
+    "forbiddenTagPrefixes": [],
     "currency": "USD",
     "locale": "en-US",
     "priceInHtml": true
@@ -168,12 +166,7 @@
       }
     ]
   },
-  "knownIssues": [
-    {
-      "match": "Public product data includes \"Serial#\"",
-      "id": "QA-004"
-    }
-  ],
+  "knownIssues": [],
   "contentMasks": [
     "\\u00a9\\s*\\d{4}(\\s*[-\\u2013]\\s*\\d{4})?",
     "copyright\\s*\\d{4}(\\s*[-\\u2013]\\s*\\d{4})?"
