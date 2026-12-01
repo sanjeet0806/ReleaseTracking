@@ -8,8 +8,7 @@
     "robots": "",
     "headings": [
       "h2: Menu",
-      "h2: Categories",
-      "h2: HOLIDAY SALE"
+      "h2: Categories"
     ],
     "buttons": [
       "Sort By: Newest First"
@@ -75,7 +74,7 @@
     ],
     "failedRequests": [],
     "brokenImages": 0,
-    "loadMs": 1191,
+    "loadMs": 1154,
     "environmentBlockedHosts": [
       "api.speedien.com",
       "api.us1.exponea.com",
@@ -92,6 +91,6 @@
   },
   "info": {
     "url": "https://shop.ezpawn.com/collections/online-exclusives",
-    "capturedAt": "2026-12-01T09:18:30.604Z"
+    "capturedAt": "2026-12-01T09:55:51.633Z"
   }
 }

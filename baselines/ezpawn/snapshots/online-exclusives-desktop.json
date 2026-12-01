@@ -69,9 +69,11 @@
     "consoleErrors": [
       "Uncaught: Failed to fetch"
     ],
-    "failedRequests": [],
+    "failedRequests": [
+      "shop.ezpawn.com/collections/files/favicon-16x16.png 404"
+    ],
     "brokenImages": 0,
-    "loadMs": 1393,
+    "loadMs": 1794,
     "environmentBlockedHosts": [
       "api.speedien.com",
       "api.us1.exponea.com",
@@ -88,6 +90,6 @@
   },
   "info": {
     "url": "https://shop.ezpawn.com/collections/online-exclusives",
-    "capturedAt": "2026-12-01T09:18:18.664Z"
+    "capturedAt": "2026-12-01T09:55:40.214Z"
   }
 }

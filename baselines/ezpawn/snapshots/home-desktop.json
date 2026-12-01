@@ -7,7 +7,6 @@
     "canonicalPath": "/",
     "robots": "",
     "headings": [
-      "h1: HOLIDAY SALE",
       "h2: Buy online - Shipping included",
       "h2: Near you right now"
     ],
@@ -76,7 +75,7 @@
       "shop.ezpawn.com/files/favicon-16x16.png 404"
     ],
     "brokenImages": 0,
-    "loadMs": 2048,
+    "loadMs": 2280,
     "environmentBlockedHosts": [
       "api.speedien.com",
       "api.us1.exponea.com",
@@ -94,6 +93,6 @@
   },
   "info": {
     "url": "https://shop.ezpawn.com/",
-    "capturedAt": "2026-12-01T09:17:27.480Z"
+    "capturedAt": "2026-12-01T09:55:10.445Z"
   }
 }

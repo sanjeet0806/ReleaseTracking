@@ -209,7 +209,8 @@
       ".ez-pdp-catalog__price-row",
       ".ez-pdp-catalog__section--description",
       ".ez-pdp-catalog__sticky-price-wrap",
-      "iframe"
+      "iframe",
+      ".ez-home-hero__viewport"
     ],
     "components": {
       "Header": "#shopify-section-header, .shopify-section-group-header-group",
