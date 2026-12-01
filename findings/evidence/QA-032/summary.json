@@ -1,0 +1,218 @@
+{
+ "read_at": "2026-12-01 18:29 UTC",
+ "products": 3425,
+ "with_spec_table": 3425,
+ "serial_rows_shown": 2170,
+ "Wrong attribute for category": {
+  "rows": 166,
+  "products": 114
+ },
+ "Attribute listed twice": {
+  "rows": 225,
+  "products": 210
+ },
+ "Placeholder value shown": {
+  "rows": 532,
+  "products": 509
+ },
+ "Title vs table mismatch": {
+  "rows": 248,
+  "products": 246
+ },
+ "wrong_attribute_top": [
+  [
+   "Handbags: Regular Outerwear",
+   20
+  ],
+  [
+   "Accessories & Shoes: Gender",
+   19
+  ],
+  [
+   "Accessories & Shoes: Number of Pieces",
+   16
+  ],
+  [
+   "Accessories & Shoes: Luggage Type",
+   16
+  ],
+  [
+   "Accessories & Shoes: Extra Laces",
+   16
+  ],
+  [
+   "Accessories & Shoes: Style",
+   16
+  ],
+  [
+   "Accessories & Shoes: Outerwear Product Type",
+   13
+  ],
+  [
+   "(no category): Karat",
+   7
+  ],
+  [
+   "Accessories & Shoes: Strap",
+   5
+  ],
+  [
+   "(no category): 9521402",
+   5
+  ],
+  [
+   "(no category): Pendant Description",
+   4
+  ],
+  [
+   "(no category): 9521404",
+   3
+  ],
+  [
+   "Watches: Color",
+   3
+  ],
+  [
+   "Watches: Karat",
+   3
+  ],
+  [
+   "(no category): Length (in inches)",
+   3
+  ],
+  [
+   "(no category): Internal Storage Capacity",
+   2
+  ],
+  [
+   "Accessories & Shoes: WATER RESISTANT",
+   2
+  ],
+  [
+   "(no category): Device Type",
+   1
+  ],
+  [
+   "(no category): Material / Line",
+   1
+  ],
+  [
+   "Watches: Length (in inches)",
+   1
+  ],
+  [
+   "Accessories & Shoes: WHEELED",
+   1
+  ],
+  [
+   "Handbags: LOCK",
+   1
+  ],
+  [
+   "(no category): CASE / BAG",
+   1
+  ],
+  [
+   "(no category): Name of Game",
+   1
+  ],
+  [
+   "(no category): Is This a Chromebook?",
+   1
+  ]
+ ],
+ "placeholder_top": [
+  [
+   "Serial# = NA",
+   362
+  ],
+  [
+   "Serial# = N/A",
+   88
+  ],
+  [
+   "Voltage = UNIDENTIFIED",
+   35
+  ],
+  [
+   "Serial# = -",
+   18
+  ],
+  [
+   "Weight (in grams) = --",
+   6
+  ],
+  [
+   "Serial# = CAN NOT FIND",
+   5
+  ],
+  [
+   "Serial# = CANNOT FIND",
+   4
+  ],
+  [
+   "Size = UNIDENTIFIED",
+   3
+  ],
+  [
+   "Model Number = NA",
+   3
+  ],
+  [
+   "Model Number = N/A",
+   3
+  ],
+  [
+   "Size = n/a",
+   2
+  ],
+  [
+   "Model Number = UNIDENTIFIED",
+   1
+  ],
+  [
+   "Size = NA",
+   1
+  ],
+  [
+   "Size = na",
+   1
+  ]
+ ],
+ "duplicate_top": [
+  [
+   "Voltage",
+   121
+  ],
+  [
+   "Ring Size",
+   81
+  ],
+  [
+   "Number of Pieces",
+   15
+  ],
+  [
+   "Manufacturer",
+   7
+  ],
+  [
+   "Pendant Description",
+   1
+  ]
+ ],
+ "mismatch_top": [
+  [
+   "Ring Size",
+   239
+  ],
+  [
+   "Karat",
+   6
+  ],
+  [
+   "Weight (grams)",
+   3
+  ]
+ ]
+}
