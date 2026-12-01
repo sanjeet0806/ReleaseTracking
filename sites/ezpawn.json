@@ -278,6 +278,10 @@
       "cartLine": ".cart-item, [class*=cart-item], [class*=CartItem], tr.line-item",
       "remove": "main a[href*='/cart/change'][data-quantity='0']:visible",
       "checkout": "main [name=checkout]:visible"
+    },
+    "wishlist": {
+      "mode": "sign-in",
+      "heart": ".product-item__wishlist-button"
     }
   }
 }

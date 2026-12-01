@@ -252,6 +252,14 @@
       "increase": "main .QuantitySelector__Button[data-quantity='2']:visible",
       "remove": "main .CartItem__Remove:visible",
       "checkout": "main [name=checkout]:visible"
+    },
+    "wishlist": {
+      "mode": "guest",
+      "heart": ".swym-advanced-wishlist-collections",
+      "headerIcon": "a.swym-advanced-header-icon:visible",
+      "panelItem": ".swym-storefront-layout-grid-item",
+      "panelRemove": "button.swym-storefront-layout-delete-btn",
+      "panelRemoveConfirmText": "Remove from list"
     }
   }
 }

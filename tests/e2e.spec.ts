@@ -253,6 +253,70 @@ test.describe('shopper journeys', () => {
     });
   });
 
+  test('wishlist: save and remove an item @e2e', async ({ page, site }, ti) => {
+    const cfg = cfgOf(site);
+    const w = cfg.wishlist;
+    test.skip(!w, 'Site has no wishlist settings');
+    test.setTimeout(150_000);
+    if (!(await search(page, site, cfg, cfg.sortTerm, ti))) return;
+    const card = (await visibleCards(page, cfg))[0];
+    const title = norm((await card.getAttribute('title')) || (await card.locator(cfg.selectors.cardTitle).first().innerText()));
+    const heart = card.locator(w!.heart).first();
+
+    if (w!.mode === 'sign-in') {
+      await checkStep(ti, 'Wishlist asks a guest to sign in', 'Wishlist', async () => {
+        const toAccount = page.waitForRequest((r) => r.isNavigationRequest() && /\/account/.test(r.url()), { timeout: 15_000 }).then((r) => r.url(), () => null);
+        await heart.click();
+        const url = await toAccount;
+        verify(ti, !!url, {
+          area: 'Wishlist', title: 'Wishlist heart does nothing for a guest', url: page.url(), severity: 'High',
+          steps: `Search "${cfg.sortTerm}", press the heart on the first product without signing in.`, expected: 'Sent to sign in (wishlist needs an account)', actual: 'No sign-in page opened',
+        });
+        if (url) ti.annotations.push({ type: 'coverage', description: `Wishlist needs sign-in: guest sent to ${new URL(url).host}${new URL(url).pathname.replace(/\d+/g, 'N')}` });
+      });
+      return;
+    }
+
+    let saved = false;
+    try {
+      await checkStep(ti, 'Save to wishlist (guest)', 'Wishlist', async () => {
+        const recorded = page.waitForResponse((r) => /recordWishlistAction/.test(r.url()), { timeout: 15_000 }).then((r) => r.ok(), () => false);
+        await heart.click();
+        const ok = await recorded;
+        const pressed = await expect(heart).toHaveAttribute('aria-label', /remove/i, { timeout: 10_000 }).then(() => true, () => false);
+        saved = ok || pressed;
+        verify(ti, ok && pressed, {
+          area: 'Wishlist', title: 'Saving to the wishlist does not work for a guest', url: page.url(), severity: 'High',
+          steps: `Search "${cfg.sortTerm}", press the heart on "${title}".`, expected: 'Saved (heart switches to "Remove from Wishlist")',
+          actual: `Wishlist service ${ok ? 'accepted' : 'did not accept'} the save; heart ${pressed ? 'switched' : 'did not switch'}`,
+        });
+        await page.locator('.swym-consent-popup-close:visible').first().click({ timeout: 3_000 }).catch(() => undefined);
+      });
+
+      await checkStep(ti, 'Wishlist panel lists the item, then remove it', 'Wishlist', async () => {
+        await page.locator(w!.headerIcon!).first().click();
+        const item = page.locator(`${w!.panelItem!}:visible`).filter({ hasText: new RegExp(title.slice(0, 20).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i') }).first();
+        const listed = await item.waitFor({ state: 'visible', timeout: 10_000 }).then(() => true, () => false);
+        verify(ti, listed, {
+          area: 'Wishlist', title: 'Saved item is not in the wishlist panel', url: page.url(), severity: 'High',
+          expected: `"${title}" listed`, actual: 'Not listed',
+        });
+        if (!listed) return;
+        await item.locator(w!.panelRemove!).first().click();
+        if (w!.panelRemoveConfirmText) {
+          const confirm = page.getByText(w!.panelRemoveConfirmText, { exact: true }).locator('visible=true').first();
+          await confirm.click({ timeout: 5_000 }).catch(() => undefined);
+        }
+        const gone = await item.waitFor({ state: 'hidden', timeout: 10_000 }).then(() => true, () => false);
+        verify(ti, gone, { area: 'Wishlist', title: 'Removing an item from the wishlist panel does not work', url: page.url(), severity: 'High', expected: 'Item removed', actual: 'Still listed' });
+        if (gone) saved = false;
+      });
+    } finally {
+      // Leave the guest wishlist empty, whatever happened above.
+      if (saved && /remove/i.test((await heart.getAttribute('aria-label').catch(() => '')) ?? '')) await heart.click({ timeout: 5_000 }).catch(() => undefined);
+    }
+  });
+
   test('cart: add, change quantity, remove @e2e', async ({ page, site }, ti) => {
     const cfg = cfgOf(site);
     test.setTimeout(180_000);

@@ -127,9 +127,10 @@ compared.
 | Sort | "Price: Low to High" and "High to Low" order the first 12 products correctly |
 | Filter | Applying the first option of a filter gives exactly the count shown next to it; clearing it restores the total |
 | Zip / radius (EZPAWN) | Zip 78701, radius 10 → 25 → 50 → 100 mi: store count never drops; Apply shows the zip and products; the search filter shows the chosen radius |
+| Wishlist | Max Pawn (guest): heart on a search result saves the item, it appears in the wishlist panel, "Remove from list" removes it (wishlist left empty). EZPAWN: wishlist needs an account, so the heart must send a guest to sign in |
 | Cart | Add an in-stock item; cart price equals product page price; item listed with an enabled Checkout button (never clicked); "+" on a one-of-a-kind item; remove empties the cart. The cart is always cleared at the end |
 
-Approved on production: search, filters, sorting, zip/radius, add to cart,
+Approved on production: search, filters, sorting, zip/radius, wishlist, add to cart,
 change quantity, remove. **Checkout, sign-up and contact/newsletter forms run
 on non-prod only; no order is ever placed.**
 

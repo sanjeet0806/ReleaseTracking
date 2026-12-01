@@ -144,6 +144,23 @@ export interface E2EConfig {
     /** Radius control of the search filter (label and slider), compared with the chosen radius. */
     filterRadius?: { label: string; slider: string };
   };
+  /**
+   * Wishlist. "guest": a shopper can save items without signing in (add, see in the
+   * wishlist panel, remove). "sign-in": saving sends a guest to sign in.
+   */
+  wishlist?: {
+    mode: 'guest' | 'sign-in';
+    /** Heart on a search result card. */
+    heart: string;
+    /** Header icon that opens the wishlist panel (guest mode). */
+    headerIcon?: string;
+    /** Item row inside the wishlist panel (guest mode). */
+    panelItem?: string;
+    /** Remove control inside the wishlist panel (guest mode). */
+    panelRemove?: string;
+    /** Text of the menu item to confirm removal, when the remove control opens a menu. */
+    panelRemoveConfirmText?: string;
+  };
   cart: {
     /** Collection to pick an available product from. */
     collection: string;
