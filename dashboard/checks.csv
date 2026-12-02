@@ -47,7 +47,7 @@ Catalog & product data,Required product fields filled,Both,Test,tests/catalog.sp
 Catalog & product data,Required tags present,Both,Test,tests/catalog.spec.ts
 Catalog & product data,Product page matches product data,Both,Test,tests/catalog.spec.ts
 Catalog & product data,Structured data valid,Both,Test,tests/catalog.spec.ts
-Catalog & product data,No category / undefined_ tags (whole catalog),Maxpawn,Scan,scripts/qa030-export-maxpawn-tags.py
+Catalog & product data,"No category, undefined_, merged or numeric tag names (whole catalog)",Maxpawn,Scan,scripts/qa030-bug-workbook.py
 Catalog & product data,Spec table: wrong attribute for category,Maxpawn,Scan,scripts/maxpawn-spec-table-scan.py
 Catalog & product data,Spec table: title vs table (size/karat/weight),Maxpawn,Scan,scripts/maxpawn-spec-table-scan.py
 Catalog & product data,Spec table: attribute listed twice,Maxpawn,Scan,scripts/maxpawn-spec-table-scan.py

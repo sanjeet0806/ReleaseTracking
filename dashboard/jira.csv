@@ -3,3 +3,4 @@ EC-357,,Epic,[Shopify][Maxpawn] Storefront Enhancements Identified Through QA Au
 EC-358,QA-018,Story,[Shopify][Maxpawn][QA-018] Mobile shoppers cannot pinch-to-zoom on EZPAWN and Max Pawn storefronts,Draft,To Do,High,2026-12-01,2026-12-01
 EC-359,QA-032,Story,"[Maxpawn][QA-032] Product pages show wrong, repeated or placeholder details in the spec table",Draft,To Do,Medium,2026-12-01,2026-12-01
 EC-360,QA-031,Bug,"[Maxpawn][QA-031] KARAT filter hides most jewelry: tags spelled ""karat_"" (lowercase k) are ignored",Draft,To Do,High,2026-12-01,2026-12-01
+EC-361,QA-030,Bug,"[Maxpawn][QA-030] Product tags set up wrong: 248 items have no category (150 luxury bags missing from Handbags page) and 328 items have ""undefined_"" tags",Draft,To Do,Medium,2026-12-02,2026-12-02
