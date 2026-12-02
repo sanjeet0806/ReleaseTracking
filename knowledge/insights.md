@@ -31,3 +31,9 @@ Last reviewed: 2026-12-01. Use these to decide where to look next.
 - Brand is typed by hand: 44 brands have several spellings (246 products). Case differences are mostly merged by the filter; spacing, punctuation and typos are not (LOUISVUITTON, louis vutton, tiffany&Co, stella mc cartney).
 - Brand ("designer") pages in the Designers menu miss 56 products: 20 explained by spelling, 36 with correct spelling (Celine 16 of 18, Saint Laurent 8 of 8 missing): brand-page rule worth checking.
 - Re-run with `scripts/maxpawn-brand-spelling-scan.py`.
+
+## 2026-12-02: price-sanity scan (EZPAWN 25,000 feed-capped, Max Pawn 3,456)
+- No $0 or placeholder prices; no discounts over 70%.
+- Real error found: Xbox One at $52,999 on EZPAWN (QA-035). Most other outliers are genuine (heavy gold chains, designer bags, a real Chevrolet car at $20,000.99 in "Vehicles").
+- EZPAWN items without a brand use vendor "EZPAWN", so brand medians are meaningless there; category medians work better. Tune the outlier rule before automating it.
+- "Was" price is usually equal to (EZPAWN) or 1 cent below (Max Pawn) the price; themes hide it, so no shopper impact. 10 EZPAWN items have a much lower "was" price (QA-036).

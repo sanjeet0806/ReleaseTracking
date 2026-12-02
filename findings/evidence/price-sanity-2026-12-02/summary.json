@@ -1,0 +1,18 @@
+{
+ "EZPAWN": {
+  "products_in_feed": 25000,
+  "products_in_sitemap": "not counted",
+  "variants_for_sale": 24878,
+  "was_not_higher": 24678,
+  "high_outlier": 258,
+  "low_outlier": 179
+ },
+ "Max Pawn": {
+  "products_in_feed": 3456,
+  "products_in_sitemap": "not counted",
+  "variants_for_sale": 3456,
+  "was_not_higher": 3409,
+  "low_outlier": 46,
+  "high_outlier": 33
+ }
+}
