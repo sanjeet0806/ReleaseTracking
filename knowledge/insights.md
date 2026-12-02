@@ -7,7 +7,7 @@ Last reviewed: 2026-12-01. Use these to decide where to look next.
 3. **Filters depend on tags, and tag names are case-sensitive.** The KARAT filter reads only `Karat_`; 1,018 Max Pawn jewelry items use `karat_` and are invisible to it (QA-031). The STONE filter does read lowercase `stone_` (it lists Yes/No values from it), so case-sensitivity is facet-specific; lowercase `material_`, `store_`, `manufacturer_` also exist and are unverified. A product page can look perfect while the item is missing from filters.
 4. **Two location controls disagree on EZPAWN** (header 1-100 mi, filter 10-60 mi; QA-003/QA-014).
 5. **Quarter ring sizes do not fit the spec table** (184 rings show the nearest half size); designer rings mix EU and US sizes.
-6. **SEO markup is risky on EZPAWN:** placeholder 5-star rating on every product (QA-002) and doubled product URLs (QA-001).
+6. **SEO markup is risky on EZPAWN:** doubled product URLs (QA-001). (The placeholder 5-star rating, QA-002, was closed as not a bug: single-item inventory.)
 7. **Theme leftovers:** production references the dev store (QA-007), unverified polyfill host (QA-008), a live test page on Max Pawn (QA-005), old promotion collections (QA-006).
 8. **Healthy areas so far:** search relevance for common terms, sorting, filter counts, cart flows, price consistency (card = product page = cart), policy text stability.
 
@@ -26,3 +26,8 @@ Last reviewed: 2026-12-01. Use these to decide where to look next.
 - New malformed patterns: numeric tag names `9521401_...` to `9521405_...` (62 products) and merged tags such as `Category_Jewelry and SubCategory_Jewelry Accessories` (7).
 - Vendor spelling is inconsistent (`LOUIS VUITTON`, `LOUISVUITTON`, `louis vuitton`): not reported yet, possible brand-filter split.
 - Re-run with `scripts/qa030-bug-workbook.py`.
+
+## 2026-12-02: brand spelling (QA-034)
+- Brand is typed by hand: 44 brands have several spellings (246 products). Case differences are mostly merged by the filter; spacing, punctuation and typos are not (LOUISVUITTON, louis vutton, tiffany&Co, stella mc cartney).
+- Brand ("designer") pages in the Designers menu miss 56 products: 20 explained by spelling, 36 with correct spelling (Celine 16 of 18, Saint Laurent 8 of 8 missing): brand-page rule worth checking.
+- Re-run with `scripts/maxpawn-brand-spelling-scan.py`.

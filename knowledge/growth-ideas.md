@@ -9,7 +9,7 @@ These are suggestions for the business to weigh, each tied to something QA measu
 
 ## Trust (luxury and pre-owned buyers need it)
 4. **Add a visible "Entrupy authenticated" badge** on search cards and product pages (Max Pawn). Showing serials is accepted by the business; a badge turns authentication into a selling point beyond the photos.
-5. **Remove the fake 5-star rating and collect real reviews** (QA-002): avoids a Google rich-result penalty and builds genuine social proof.
+5. **One spelling per brand** (QA-034): a picklist instead of free text puts every Louis Vuitton, Celine and Saint Laurent item on its designer page and in one filter option.
 
 ## Reduce friction
 6. **Guest wishlist on EZPAWN** (Max Pawn already has it): today a guest tapping the heart is sent to sign in, which loses many casual browsers. Saved items can feed "price drop" or "still available" emails (Exponea is already on both sites).

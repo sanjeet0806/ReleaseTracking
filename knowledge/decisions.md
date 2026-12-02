@@ -6,6 +6,7 @@ Newest first. These override defaults. Add every new decision here with its date
 |---|---|
 | 2026-12-01 | Serial numbers are acceptable everywhere they appear (public feed QA-004, product page and link previews QA-013/QA-033): all closed. Do not report serial exposure again; the catalog test no longer flags `Serial#` tags. Still never copy serial values into QA files. |
 | 2026-12-01 | Jira titles start with site tags: `[Shopify]` (shop.ezpawn.com), `[Maxpawn]` (maxpawn.com), both when a ticket covers both, then `[QA-xxx]`. |
+| 2026-12-02 | QA-002 (EZPAWN placeholder 5-star rating) closed: not a bug per QA owner, because every item is single inventory. Do not report it again. |
 | 2026-12-01 | Max Pawn tag `pendingtagsetup` is intentional (manual review in the tag portal). Never check or report it. |
 | 2026-12-01 | Screen-reader (blind shopper) checks are out of scope for now; accessibility covers zoom, contrast, keyboard. QA-020, 021, 023-026, 028 deferred. |
 | 2026-12-01 | QA-019 (unnamed links, EZPAWN) closed: not a bug. |
@@ -20,4 +21,4 @@ Newest first. These override defaults. Add every new decision here with its date
 - Never copy serial-number values into any file, report, ticket or chat (count only).
 - Keep personal data out of test data; no personal mailboxes for test accounts.
 - Dashboard: https://ezshow.app/sanjeet_tiwari/shopify-maxpawn-qa (owner-only until the QA owner adds people). Rebuild with `npm run dashboard`.
-- Legal-sensitive items (fake ratings QA-002, accessibility with demand letter in EC-149): point to legal@ezcorp.com.
+- Legal-sensitive items (accessibility with demand letter in EC-149): point to legal@ezcorp.com.
