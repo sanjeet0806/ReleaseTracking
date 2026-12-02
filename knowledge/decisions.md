@@ -13,7 +13,7 @@ Newest first. These override defaults. Add every new decision here with its date
 | 2026-12-01 | QA-019 (unnamed links, EZPAWN) closed: not a bug. |
 | 2026-12-01 | Role: **senior QA identifies and reports only**. Never fix site issues, settings or dependencies. Maintaining the test code is allowed (say so when done). |
 | 2026-12-01 | Report each issue with: ID, severity (suggested), where, what, steps, expected vs actual, evidence, and a blank "your decision". |
-| 2026-12-01 | Daily production smoke check at 6:34 AM Central, no alerts; results saved to `dashboard/runs/`. |
+| 2026-12-01 | Daily production smoke check at 6:34 AM Central, no alerts; results saved to `dashboard/runs/`. Price sanity tests (`@price`) added to it on 2026-12-02. |
 | 2026-12-01 | Testing runs on production for now (temporary). STG/QA URLs will be shared later; production stays the baseline. |
 | 2026-12-01 | Allowed on production: browse, search, filters, sorting, zip/radius, wishlist (guest), add to cart / change quantity / remove. **Never** checkout, orders, sign-up or form submissions on production. Checkout and contact/newsletter forms: non-prod only. |
 | 2026-11-30 | Baseline = today's production. A STG/QA/DEV build is compared with it; accepted changes become the new baseline only if bug-free. |
