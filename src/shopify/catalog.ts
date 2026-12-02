@@ -11,7 +11,7 @@ export interface CatalogProduct {
   product_type: string;
   tags: string[];
   images: Array<{ src: string }>;
-  variants: Array<{ id: number; price: string; sku: string | null; available: boolean }>;
+  variants: Array<{ id: number; price: string; sku: string | null; available: boolean; compare_at_price?: string | null }>;
 }
 
 /** Product as returned by /products/<handle>.js (prices in cents). */

@@ -52,12 +52,12 @@ Catalog & product data,Spec table: wrong attribute for category,Maxpawn,Scan,scr
 Catalog & product data,Spec table: title vs table (size/karat/weight),Maxpawn,Scan,scripts/maxpawn-spec-table-scan.py
 Catalog & product data,Spec table: attribute listed twice,Maxpawn,Scan,scripts/maxpawn-spec-table-scan.py
 Catalog & product data,Spec table: placeholder values,Maxpawn,Scan,scripts/maxpawn-spec-table-scan.py
-Catalog & product data,Price missing or $0,Both,Scan,scripts/price-sanity-scan.py
-Catalog & product data,Placeholder price ($1 or less),Both,Scan,scripts/price-sanity-scan.py
-Catalog & product data,Was price not higher than price,Both,Scan,scripts/price-sanity-scan.py
-Catalog & product data,Discount over 70%,Both,Scan,scripts/price-sanity-scan.py
-Catalog & product data,Price far below brand/category median,Both,Scan,scripts/price-sanity-scan.py
-Catalog & product data,Price far above brand/category median,Both,Scan,scripts/price-sanity-scan.py
+Price sanity,Price missing or $0,Both,Test,tests/price.spec.ts
+Price sanity,Placeholder price ($1 or less),Both,Test,tests/price.spec.ts
+Price sanity,Was price not higher than price,Both,Scan,scripts/price-sanity-scan.py
+Price sanity,Discount over 70%,Both,Test,tests/price.spec.ts
+Price sanity,Price far below brand/category median,Both,Scan,scripts/price-sanity-scan.py
+Price sanity,Price far above brand/category median,Both,Scan,scripts/price-sanity-scan.py
 Content & policies,Policy and info page text vs approved,Both,Test,tests/content.spec.ts
 Content & policies,Header and footer links vs approved,Both,Test,tests/content.spec.ts
 Accessibility,Zoom allowed on mobile,Both,Test,tests/a11y.spec.ts

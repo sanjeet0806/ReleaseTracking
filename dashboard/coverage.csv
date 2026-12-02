@@ -29,3 +29,5 @@ order,feature,site,status,tests_run,what_is_checked,gap
 14,Accessibility,Max Pawn,Covered,0,"axe scan of every key page for issues that affect sighted shoppers: zoom on mobile, text contrast, keyboard access","Screen-reader checks out of scope for now (QA owner decision, 2026-12-01)"
 15,Third-party widgets,EZPAWN,Not covered,0,"Chat (Podium), live shopping (Bambuser), analytics",Hosts blocked by this runner's network
 15,Third-party widgets,Max Pawn,Not covered,0,"Chat (Podium), live shopping (Bambuser), analytics",Hosts blocked by this runner's network
+16,Price sanity,EZPAWN,Covered,0,"Every item for sale in the public feed: price above $0, no placeholder price ($1 or less), no discount over 70%","EZPAWN feed capped at 25,000 products by Shopify"
+16,Price sanity,Max Pawn,Covered,0,"Every item for sale in the public feed: price above $0, no placeholder price ($1 or less), no discount over 70%",

@@ -18,7 +18,7 @@ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const DIR = path.join(ROOT, 'dashboard');
 const RUNS = path.join(DIR, 'runs');
 const SITE = { ezpawn: 'EZPAWN', maxpawn: 'Max Pawn' };
-const SPEC_FEATURE = { health: 'Site health', catalog: 'Catalog & product data', content: 'Content & policies', search: 'Search', snapshot: 'Visual & page structure', a11y: 'Accessibility' };
+const SPEC_FEATURE = { health: 'Site health', catalog: 'Catalog & product data', content: 'Content & policies', search: 'Search', snapshot: 'Visual & page structure', a11y: 'Accessibility', price: 'Price sanity' };
 const E2E_FEATURE = [
   ['search: autocomplete', 'Search'], ['search: sort', 'Sorting'], ['search: apply and clear', 'Filters'],
   ['location:', 'Zip & radius'], ['wishlist:', 'Wishlist'], ['cart:', 'Cart'],

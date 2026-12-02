@@ -16,6 +16,7 @@
     "test:e2e": "playwright test --grep @e2e",
     "dashboard": "node scripts/build-dashboard.mjs",
     "test:a11y": "playwright test --grep @a11y",
+    "test:price": "playwright test --grep @price",
     "a11y:baseline": "playwright test --grep @a11y --update-snapshots=all"
   },
   "devDependencies": {
