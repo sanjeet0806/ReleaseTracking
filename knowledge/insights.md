@@ -19,3 +19,10 @@ Last reviewed: 2026-12-01. Use these to decide where to look next.
 - Search "zero results" for real shopper terms (brands, misspellings, "14 karat", "rolex datejust").
 - Duplicate listings (same title, photos, or serial on two products) and items listed on both stores.
 - Mobile journeys (all E2E journeys currently run on desktop).
+
+## 2026-12-02: QA-030 re-check (bug EC-361)
+- No-category items are rising fast (Nov 2026: 154 of 248); 150 are luxury handbags, none on /collections/handbags. Collections are built from `Category_` tags.
+- `undefined_` tags come from one window (created 9 Jun to 15 Sep 2026); 1,557 of 1,582 duplicate a correctly named tag on the same product.
+- New malformed patterns: numeric tag names `9521401_...` to `9521405_...` (62 products) and merged tags such as `Category_Jewelry and SubCategory_Jewelry Accessories` (7).
+- Vendor spelling is inconsistent (`LOUIS VUITTON`, `LOUISVUITTON`, `louis vuitton`): not reported yet, possible brand-filter split.
+- Re-run with `scripts/qa030-bug-workbook.py`.
