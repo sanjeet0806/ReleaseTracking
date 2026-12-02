@@ -54,7 +54,6 @@ Catalog & product data,Spec table: attribute listed twice,Maxpawn,Scan,scripts/m
 Catalog & product data,Spec table: placeholder values,Maxpawn,Scan,scripts/maxpawn-spec-table-scan.py
 Price sanity,Price missing or $0,Both,Test,tests/price.spec.ts
 Price sanity,Placeholder price ($1 or less),Both,Test,tests/price.spec.ts
-Price sanity,Was price not higher than price,Both,Scan,scripts/price-sanity-scan.py
 Price sanity,Discount over 70%,Both,Test,tests/price.spec.ts
 Price sanity,Price far below brand/category median,Both,Scan,scripts/price-sanity-scan.py
 Price sanity,Price far above brand/category median,Both,Scan,scripts/price-sanity-scan.py
