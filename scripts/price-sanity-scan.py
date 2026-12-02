@@ -1,7 +1,8 @@
 """Price sanity scan for EZPAWN [Shopify] and Max Pawn [Maxpawn].
 
 Reads the public catalog feeds (read-only, 1 request/second). The EZPAWN feed returns at most
-25,000 products (Shopify caps /products.json at 100 pages); the sitemap total is reported too.
+25,000 products (Shopify caps /products.json at 100 pages). Set PRICE_SCAN_SITEMAP=1 to also count the
+sitemap total (slow on EZPAWN: many sitemap files).
 
 Checks per variant (only variants that are for sale = available):
   missing_or_zero   price missing or 0
@@ -87,7 +88,7 @@ for tagname, name, base in SITES:
         if med and pr > 10 * med:
             flagged['high_outlier'].append({**r, 'why': f'${pr:,.2f} is {pr / med:.0f}x the {group} median ${med:,.2f}'})
     results[tagname] = flagged
-    summary[name] = {'products_in_feed': len(products), 'products_in_sitemap': sitemap_total(base), 'variants_for_sale': len(rows),
+    summary[name] = {'products_in_feed': len(products), 'products_in_sitemap': sitemap_total(base) if os.environ.get('PRICE_SCAN_SITEMAP') == '1' else 'not counted', 'variants_for_sale': len(rows),
                      **{k: len(v) for k, v in flagged.items()}}
     print(name, json.dumps(summary[name]))
 
