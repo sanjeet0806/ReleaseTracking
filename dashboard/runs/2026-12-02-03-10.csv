@@ -1,0 +1,7 @@
+run_id,run_at,site,feature,suite,test,status,seconds,note
+2026-12-02 03:10 UTC,2026-12-02,EZPAWN,Price sanity,Regression checks,Every item for sale has a price above $0,Passed,99.4,
+2026-12-02 03:10 UTC,2026-12-02,EZPAWN,Price sanity,Regression checks,No item for sale has a placeholder price ($1 or less),Passed,0.0,
+2026-12-02 03:10 UTC,2026-12-02,EZPAWN,Price sanity,Regression checks,No item for sale is discounted more than 70%,Passed,0.0,
+2026-12-02 03:10 UTC,2026-12-02,Max Pawn,Price sanity,Regression checks,Every item for sale has a price above $0,Passed,14.2,
+2026-12-02 03:10 UTC,2026-12-02,Max Pawn,Price sanity,Regression checks,No item for sale has a placeholder price ($1 or less),Passed,0.0,
+2026-12-02 03:10 UTC,2026-12-02,Max Pawn,Price sanity,Regression checks,No item for sale is discounted more than 70%,Passed,0.0,
