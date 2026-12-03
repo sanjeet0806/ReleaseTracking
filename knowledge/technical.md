@@ -9,7 +9,7 @@ Last reviewed: 2026-12-01.
 | Search, filters, autocomplete | Wizzy (`/pages/search?q=`), also Shopify `/search` | Wizzy (`/pages/search?q=`), also Shopify `/search` |
 | Wishlist | Swym, **sign-in required** (guest is sent to Shopify account login) | Swym, **guest wishlist works** (heart, panel, "Remove from list" two-step) |
 | Accounts | New Shopify customer accounts (`shopify.com/36560601132/account`, email code) | Classic `/account/login` (email + password) |
-| Other scripts | jQuery 3.5.1 from cdnjs (**required**: without it the desktop product grid stays hidden), Google Maps (store locator), Exponea/Bloomreach, Clarity, Lucky Orange, Speedien, Avada SEO, hCaptcha, polyfill-fastly.net (QA-008) | lazysizes (`Image--lazyLoad`), Podium chat, Bambuser, Mailchimp, Exponea, Clarity, Facebook, Bing, Pinterest, GTM |
+| Other scripts | jQuery 3.5.1 from cdnjs (**required**: without it the desktop product grid stays hidden), Google Maps (store locator), Exponea/Bloomreach, Clarity, Lucky Orange, Speedien, Avada SEO, hCaptcha, polyfill-fastly.net (QA-008; operated by Fastly per security review 2026-12-02, not needed by modern browsers) | lazysizes (`Image--lazyLoad`), Podium chat, Bambuser, Mailchimp, Exponea, Clarity, Facebook, Bing, Pinterest, GTM |
 | Location API | `nv0lfbt1zk.execute-api.us-east-1.amazonaws.com/geocode?zip=&radius=` | none |
 
 ## Product data model (what drives what)
