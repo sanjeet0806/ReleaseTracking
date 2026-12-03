@@ -10,6 +10,3 @@ Theme `t/75` loads, in the page head right after `lazysizes.min.js`:
 - Background: in June 2024 the polyfill.io domain changed owner and served malicious code to sites that loaded it (widely reported). Any script loaded this way runs with full access to the page, including the cart.
 - Checkout runs on Shopify-hosted pages (not the theme), so this tag is not on the checkout pages.
 - The listed features (fetch, classList, Object.assign, IntersectionObserver ...) are built into all current browsers.
-
-## Security review (2026-12-02, on EC-366)
-The host is operated by Fastly (official polyfill.io replacement announced Feb 2024; shared certificate with polyfill-fastly.io issued by Fastly's CA; Fastly DNS). It serves the standard open-source polyfill v3.111.0, identical to polyfill-fastly.io, with no signs of the 2024 attack. Severity lowered to Low on 2026-12-03; removing the tag in a normal theme release is still recommended.

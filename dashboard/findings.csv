@@ -6,7 +6,7 @@ QA-004,Both,High,"Closed: accepted by QA owner (serial in public feed is OK), 20
 QA-005,Max Pawn,Low,Open (Phase 0),Content,Test page is live,2026-10-16
 QA-006,Max Pawn,Low,Open (Phase 0),Merchandising,Old promotion names still in use,2026-10-16
 QA-007,EZPAWN,Low,Open (Phase 0),Configuration,Production template references the dev store,2026-10-16
-QA-008,EZPAWN,Low,"Open (ticket EC-366, lowered to Low after security review 2026-12-02)",Security,"Script from polyfill-fastly.net loaded on every EZPAWN page (theme t/75 head, no integrity check). Security review (2026-12-02): host is operated by Fastly, serves the standard polyfill, no sign of compromise. Remaining ask: remove the unneeded tag in a normal theme release.",2026-10-16
+QA-008,EZPAWN,High,"Open (ticket EC-366, needs security review)",Security,"Script from third-party host polyfill-fastly.net loaded on every EZPAWN page incl. cart (theme t/75 head, no integrity check); owner of the host not verified. Re-checked 2026-12-02. Evidence: findings/evidence/QA-008/.",2026-10-16
 QA-009,EZPAWN,Low,Open (Phase 0),SEO / redirects,Store pickup policy URL redirects to a different page,2026-10-16
 QA-010,EZPAWN,Low,Open (Phase 0),Catalog data,Product type and structured-data category are empty,2026-10-16
 QA-011,Both,Low,Open (Phase 0),Performance,Large page HTML size,2026-10-16
