@@ -64,3 +64,4 @@ Accessibility,Text contrast,Both,Test,tests/a11y.spec.ts
 Accessibility,Keyboard: scrollable areas reachable,Both,Test,tests/a11y.spec.ts
 Accessibility,Keyboard: frames reachable,Both,Test,tests/a11y.spec.ts
 Catalog & product data,"Brand spelling variants, filter duplicates, brand page gaps",Maxpawn,Scan,scripts/maxpawn-brand-spelling-scan.py
+Site health,"Third-party scripts: hosts, integrity, other-store assets, end-of-life libraries, security headers",Both,Scan,findings/evidence/security-review-2026-12-03/README.md

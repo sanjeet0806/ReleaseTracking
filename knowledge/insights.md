@@ -37,3 +37,9 @@ Last reviewed: 2026-12-01. Use these to decide where to look next.
 - Real error found: Xbox One at $52,999 on EZPAWN (QA-035). Most other outliers are genuine (heavy gold chains, designer bags, a real Chevrolet car at $20,000.99 in "Vehicles").
 - EZPAWN items without a brand use vendor "EZPAWN", so brand medians are meaningless there; category medians work better. Tune the outlier rule before automating it.
 - "Was" price is usually equal to (EZPAWN) or 1 cent below (Max Pawn) the price; themes hide it, so no shopper impact. 10 EZPAWN items have a much lower "was" price (QA-036).
+
+## 2026-12-03: third-party code review (QA-037..039)
+- Both sites have a solid header baseline (HSTS, XFO DENY, nosniff, CSP upgrade-insecure). Risk sits in third-party scripts.
+- EZPAWN carries leftovers: an inactive app script hosted on another store (QA-037), an unpinned unpkg script (QA-038),
+  end-of-life AngularJS from ezpawn.com (QA-039), the polyfill tag (QA-008). Max Pawn uses known vendors only.
+- Shopify app scripts (ScriptTag) stay after an app is disabled; review the list when apps are removed.
