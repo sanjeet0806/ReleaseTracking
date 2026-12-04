@@ -6,6 +6,10 @@
  *   npm run notify:teams                 # post the newest run in dashboard/runs/
  *   node scripts/post-teams-summary.mjs --dry-run       # print the payload, send nothing
  *   node scripts/post-teams-summary.mjs --only-on-issues  # post only if a test failed or a finding is new
+ *   node scripts/post-teams-summary.mjs --note "text"     # add a highlighted line at the top (e.g. a correction)
+ *
+ * Headline totals use the same rule as the dashboard (latest result of every test across all runs);
+ * today's daily check is shown separately below them.
  *
  * The webhook URL is a secret: read from TEAMS_WEBHOOK_URL (environment variable or a git-ignored .env).
  * Never commit it. The message carries counts, test names and finding titles only: no serial
@@ -65,7 +69,21 @@ const tracked = parseCsv(fs.readFileSync(path.join(ROOT, 'dashboard', 'findings.
 const bySev = (s) => tracked.filter((f) => f.severity === s && !/security/i.test(f.area)).length;
 const securityOpen = tracked.filter((f) => /security/i.test(f.area)).length;
 
-const sites = [...new Set(run.map((r) => r.site))];
+// Overall status, same rule as the dashboard: the latest result per site + test across all saved runs.
+const allRuns = fs.readdirSync(runsDir).filter((f) => f.endsWith('.csv')).sort();
+const latest = new Map();
+for (const f of allRuns) for (const r of parseCsv(fs.readFileSync(path.join(runsDir, f), 'utf8'))) latest.set(`${r.site}|${r.test}`, r);
+const overallRows = [...latest.values()];
+const NOTE = (() => { const i = args.indexOf('--note'); return i >= 0 ? args[i + 1] : ''; })();
+
+const sites = [...new Set([...overallRows.map((r) => r.site), ...run.map((r) => r.site)])];
+const overall = sites.map((site) => {
+  const rows = overallRows.filter((r) => r.site === site);
+  const passed = rows.filter((r) => r.status === 'Passed').length;
+  const failedRows = rows.filter((r) => r.status === 'Failed');
+  const counted = passed + failedRows.length;
+  return { site, passed, failed: failedRows.length, counted, pct: counted ? Math.round((passed / counted) * 100) : 0, failedRows };
+});
 const per = sites.map((site) => {
   const rows = run.filter((r) => r.site === site);
   const n = (s) => rows.filter((r) => r.status === s).length;
@@ -80,21 +98,30 @@ if (ONLY_ISSUES && totalFailed === 0 && newFindings.length === 0) {
 }
 
 const tag = (site) => (site === 'EZPAWN' ? 'EZPAWN [Shopify]' : site === 'Max Pawn' ? 'Max Pawn [Maxpawn]' : site);
-const ok = totalFailed === 0;
-const body = [
-  { type: 'TextBlock', size: 'Large', weight: 'Bolder', text: `${ok ? '✅' : '❌'} Daily QA run: ${totalPassed} passed, ${totalFailed} failed`, wrap: true },
-  { type: 'TextBlock', isSubtle: true, spacing: 'None', text: `EZPAWN and Max Pawn production · ${runId}`, wrap: true },
-  {
-    type: 'FactSet',
-    facts: per.map((p) => ({ title: tag(p.site), value: `${p.passed} passed · ${p.failed} failed${p.skipped ? ` · ${p.skipped} not run` : ''}` })),
-  },
-];
+const allPassed = overall.reduce((a, o) => a + o.passed, 0);
+const allCounted = overall.reduce((a, o) => a + o.counted, 0);
+const allFailed = overall.reduce((a, o) => a + o.failed, 0);
+const ok = allFailed === 0 && totalFailed === 0;
+const body = [];
+if (NOTE) body.push({ type: 'TextBlock', text: NOTE, wrap: true, color: 'Attention', weight: 'Bolder' });
+body.push(
+  { type: 'TextBlock', size: 'Large', weight: 'Bolder', text: `${ok ? '✅' : '⚠️'} QA status: ${allPassed} of ${allCounted} tests passing (${allCounted ? Math.round((allPassed / allCounted) * 100) : 0}%)`, wrap: true },
+  { type: 'TextBlock', isSubtle: true, spacing: 'None', text: `EZPAWN and Max Pawn production · same totals as the QA dashboard (latest result of every test)`, wrap: true },
+  { type: 'FactSet', facts: overall.map((o) => ({ title: tag(o.site), value: `${o.passed} of ${o.counted} passing (${o.pct}%)${o.failed ? ` · ${o.failed} failing` : ''}` })) },
+);
+const overallFailedLines = overall.flatMap((o) => o.failedRows.map((t) => `- **${tag(o.site)}** · ${t.feature}: ${t.test} (last run ${t.run_at})`));
+if (overallFailedLines.length) {
+  body.push({ type: 'TextBlock', weight: 'Bolder', text: 'Currently failing', spacing: 'Medium' });
+  body.push({ type: 'TextBlock', text: overallFailedLines.slice(0, 10).join('\n') + (overallFailedLines.length > 10 ? `\n- …and ${overallFailedLines.length - 10} more` : ''), wrap: true });
+}
+body.push({ type: 'TextBlock', weight: 'Bolder', text: `Today's daily check (smoke + price sanity) · ${runId}`, spacing: 'Medium', wrap: true });
+body.push({ type: 'FactSet', facts: per.map((p) => ({ title: tag(p.site), value: `${p.passed} passed · ${p.failed} failed${p.skipped ? ` · ${p.skipped} not run` : ''}` })) });
 const failedLines = per.flatMap((p) => p.failedTests.map((t) => `- **${tag(p.site)}** · ${t.feature}: ${t.test}`));
 if (failedLines.length) {
-  body.push({ type: 'TextBlock', weight: 'Bolder', text: 'Failed tests', spacing: 'Medium' });
+  body.push({ type: 'TextBlock', weight: 'Bolder', text: 'Failed today', spacing: 'Medium' });
   body.push({ type: 'TextBlock', text: failedLines.slice(0, 10).join('\n') + (failedLines.length > 10 ? `\n- …and ${failedLines.length - 10} more` : ''), wrap: true });
 }
-body.push({ type: 'TextBlock', weight: 'Bolder', text: 'New findings in this run', spacing: 'Medium' });
+body.push({ type: 'TextBlock', weight: 'Bolder', text: 'New findings today', spacing: 'Medium' });
 body.push({
   type: 'TextBlock', wrap: true,
   text: newFindings.length
@@ -117,4 +144,4 @@ if (!url) { console.error('TEAMS_WEBHOOK_URL is not set (environment variable or
 const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
 const host = new URL(url).host;
 if (!res.ok) { console.error(`Teams webhook returned ${res.status} from ${host}: ${(await res.text()).slice(0, 200)}`); process.exit(1); }
-console.log(`Posted ${runId} summary to Teams (${res.status}): ${totalPassed} passed, ${totalFailed} failed, ${newFindings.length} new findings.`);
+console.log(`Posted to Teams (${res.status}): overall ${allPassed}/${allCounted} passing; today ${totalPassed} passed, ${totalFailed} failed; ${newFindings.length} new findings.`);
