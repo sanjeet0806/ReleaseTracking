@@ -17,6 +17,8 @@
     "dashboard": "node scripts/build-dashboard.mjs",
     "test:a11y": "playwright test --grep @a11y",
     "test:price": "playwright test --grep @price",
+    "notify:teams": "cross-env NODE_USE_ENV_PROXY=1 node scripts/post-teams-summary.mjs",
+    "test:daily": "playwright test --grep \"@smoke|@price\" --grep-invert \"@snapshot|@e2e|@a11y\"",
     "a11y:baseline": "playwright test --grep @a11y --update-snapshots=all"
   },
   "devDependencies": {
