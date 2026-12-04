@@ -6,6 +6,7 @@ Newest first. These override defaults. Add every new decision here with its date
 |---|---|
 | 2026-12-01 | Serial numbers are acceptable everywhere they appear (public feed QA-004, product page and link previews QA-013/QA-033): all closed. Do not report serial exposure again; the catalog test no longer flags `Serial#` tags. Still never copy serial values into QA files. |
 | 2026-12-01 | Jira titles start with site tags: `[Shopify]` (shop.ezpawn.com), `[Maxpawn]` (maxpawn.com), both when a ticket covers both, then `[QA-xxx]`. |
+| 2026-12-04 | Daily results are posted to the Teams group "EZPAWN E-Commerce Delivery" via a Workflows webhook (`npm run notify:teams`). The webhook URL is a secret: `TEAMS_WEBHOOK_URL` in the environment or a git-ignored `.env`, never in the repo. Message = counts, test names, finding titles; security as a count only. |
 | 2026-12-02 | QA-036 ("was" price lower than or equal to the current price) closed: not a bug. Do not report "was" price checks again. |
 | 2026-12-02 | QA-002 (EZPAWN placeholder 5-star rating) closed: not a bug per QA owner, because every item is single inventory. Do not report it again. |
 | 2026-12-01 | Max Pawn tag `pendingtagsetup` is intentional (manual review in the tag portal). Never check or report it. |
