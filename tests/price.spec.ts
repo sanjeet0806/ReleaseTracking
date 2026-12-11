@@ -1,3 +1,5 @@
+import fs from 'fs';
+import path from 'path';
 import { TestInfo } from '@playwright/test';
 import { test } from '../src/fixtures';
 import { verify } from '../src/findings/finding';
@@ -12,7 +14,9 @@ import { SiteClient } from '../src/http/client';
  *   2. price not a placeholder ($1.00 or less)
  *   3. discount not over 70% (compare-at "was" price vs price)
  *
- * One fetch of the whole feed is shared by the three tests (serial mode = same worker).
+ * The three tests are independent: a failure in one never skips the others. They share one read of
+ * the feed: in memory within a worker, and through a short-lived file in test-results/ when Playwright
+ * starts a new worker after a failure or a retry, so the catalog is not downloaded again.
  * The feed is read at the site's request interval (1 per second), so EZPAWN takes about 2 minutes.
  */
 const PLACEHOLDER_MAX = 1.0;
@@ -22,13 +26,24 @@ const EXAMPLES = 10;
 
 interface PricedItem { sku: string; title: string; url: string; price: number | null; was: number | null }
 
-const feedCache = new Map<string, Promise<{ items: PricedItem[]; products: number; capped: boolean }>>();
+type Feed = { items: PricedItem[]; products: number; capped: boolean };
+const feedCache = new Map<string, Promise<Feed>>();
+const DISK_MAX_AGE_MS = 60 * 60 * 1000;
+const diskPath = (siteId: string, baseUrl: string): string =>
+  path.join(process.cwd(), 'test-results', `price-feed-${siteId}-${Buffer.from(baseUrl).toString('hex').slice(0, 24)}.json`);
 
-function readFeed(client: SiteClient): Promise<{ items: PricedItem[]; products: number; capped: boolean }> {
+function readFeed(client: SiteClient): Promise<Feed> {
   const key = client.site.id;
   let hit = feedCache.get(key);
   if (!hit) {
     hit = (async () => {
+      const file = diskPath(key, client.site.baseUrl);
+      try {
+        const cached = JSON.parse(fs.readFileSync(file, 'utf8')) as Feed & { at: number };
+        if (Date.now() - cached.at < DISK_MAX_AGE_MS) return cached;
+      } catch {
+        // no usable cache: read the feed
+      }
       const products: CatalogProduct[] = [];
       let page = 1;
       for (; page <= MAX_PAGES; page++) {
@@ -46,7 +61,14 @@ function readFeed(client: SiteClient): Promise<{ items: PricedItem[]; products: 
           items.push({ sku: v.sku ?? '', title: p.title, url: client.url(`/products/${encodeURIComponent(p.handle)}`), price, was });
         }
       }
-      return { items, products: products.length, capped: page > MAX_PAGES };
+      const feed: Feed = { items, products: products.length, capped: page > MAX_PAGES };
+      try {
+        fs.mkdirSync(path.dirname(file), { recursive: true });
+        fs.writeFileSync(file, JSON.stringify({ ...feed, at: Date.now() }));
+      } catch {
+        // cache is an optimisation only
+      }
+      return feed;
     })();
     feedCache.set(key, hit);
     hit.catch(() => feedCache.delete(key));
@@ -57,7 +79,6 @@ function readFeed(client: SiteClient): Promise<{ items: PricedItem[]; products: 
 const money = (n: number | null): string => (n === null || Number.isNaN(n) ? 'missing' : `$${n.toFixed(2)}`);
 
 test.describe('price sanity', () => {
-  test.describe.configure({ mode: 'serial' });
   test.setTimeout(600_000);
 
   async function check(
