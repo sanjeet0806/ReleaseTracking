@@ -1,0 +1,1957 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AIPR QA Strategy</title>
+<style>
+:root{--ink:#1d2433;--muted:#5d6577;--navy:#1f3a5f;--orange:#e05a1c;--cream:#f8f4ec;--line:#e6dfd0;--th:#f3ede1;--card:#fbf8f2}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.6 Calibri,"Segoe UI",system-ui,-apple-system,sans-serif;color:var(--ink);background:#fff}
+.wrap{display:grid;grid-template-columns:220px minmax(0,900px);gap:48px;max-width:1220px;margin:0 auto;padding:56px 32px 96px}
+nav{position:sticky;top:24px;align-self:start;font-size:14px}
+nav .lbl{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:10px}
+nav a{display:block;padding:6px 10px;border-left:2px solid var(--line);color:var(--muted);text-decoration:none}
+nav a:hover,nav a.on{color:var(--navy);border-left-color:var(--orange);background:var(--cream)}
+.eyebrow{color:var(--orange);font-weight:700;font-size:13px;letter-spacing:.16em;text-transform:uppercase}
+h1{font:700 46px/1.12 Georgia,"Times New Roman",serif;margin:10px 0 18px;color:#111827}
+.lede{font-size:18px;color:#2b3242}
+.meta{border-top:1px solid var(--line);margin-top:26px;padding-top:16px;display:flex;flex-wrap:wrap;gap:8px 28px;font-size:14px;color:var(--muted)}
+.meta b{color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:28px 0 8px}
+.stat{background:var(--cream);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.stat .n{font:700 30px Georgia,serif;color:var(--navy)}.stat .t{font-size:13px;color:var(--muted)}
+section{margin-top:56px;scroll-margin-top:20px}
+h2{font:700 30px/1.2 Georgia,serif;color:#111827;border-left:5px solid var(--orange);padding-left:14px;margin:0 0 18px}
+h3{font:700 20px Georgia,serif;color:var(--navy);margin:30px 0 10px}
+a{color:#1d4ed8}
+.tw{overflow-x:auto;margin:14px 0 20px;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{background:var(--th);text-align:left;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#3b4252;padding:10px 12px;border-bottom:1px solid var(--line);position:sticky;top:0}
+td{padding:9px 12px;border-top:1px solid #eee7da;vertical-align:top}
+tr:nth-child(even) td{background:var(--card)}
+td.id{font-family:ui-monospace,Consolas,monospace;font-size:12.5px;color:var(--muted);white-space:nowrap}
+code{font:13px ui-monospace,Consolas,monospace;background:#f1ece2;padding:1px 5px;border-radius:4px}
+.chip{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px}
+.chip.p1{background:#fde4d8;color:#b23f0b}.chip.p2{background:#e2e9f4;color:var(--navy)}.chip.p3{background:#eceff1;color:#596273}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:middle}
+.dot.red{background:#d93025}.dot.amber{background:#ef8a17}.dot.yellow{background:#e8c11a}
+.q{display:inline-block;width:18px;height:18px;line-height:18px;text-align:center;border-radius:50%;background:#ede6fb;color:#6d3fd1;font-weight:700;font-size:12px}
+.callout{background:#f1f4f9;border-left:4px solid var(--navy);border-radius:6px;padding:4px 20px 8px;margin:24px 0}
+.callout.warn{background:#fdf1ec;border-left-color:var(--orange)}
+.legend{font-size:13px;color:var(--muted);margin-top:8px}
+hr{border:0;border-top:1px solid var(--line);margin:40px 0}
+ul,ol{padding-left:22px}li{margin:4px 0}
+.foot{margin-top:60px;border-top:1px solid var(--line);padding-top:14px;font-size:13px;color:var(--muted);font-style:italic}
+@media (max-width:900px){.wrap{grid-template-columns:1fr}nav{display:none}.stats{grid-template-columns:repeat(2,1fr)}h1{font-size:34px}}
+</style></head><body>
+<div class="wrap">
+<nav><div class="lbl">On this page</div><a href="#s1">My read of the PRD</a><a href="#s2">Jira context</a><a href="#s3">Conflicts between the PRD and the tickets</a><a href="#s4">Test strategy</a><a href="#s5">Test scenarios</a><a href="#s6">Test data plan</a><a href="#s7">QA open questions</a><a href="#s8">Proposed next steps</a></nav>
+<main>
+<div class="eyebrow">QA Strategy · Draft for team review</div>
+<h1>AI Product Recognition: QA Strategy</h1>
+<p class="lede"><b>AIPR. Test it before it ships.</b> The QA view of the AIPR Image Intake PRD: what the PRD commits to, what the Jira tickets actually build, where the two disagree, and how QA will test the capture app, the EZlens recognition service, MDM PAD matching and the POS3 AI Queue before the pilot.</p>
+<div class="stats">
+<div class="stat"><div class="n">17</div><div class="t">PRD vs ticket conflicts</div></div>
+<div class="stat"><div class="n">~15</div><div class="t">PRD areas with no ticket</div></div>
+<div class="stat"><div class="n">139</div><div class="t">Test scenarios, traced</div></div>
+<div class="stat"><div class="n">25</div><div class="t">QA open questions</div></div>
+</div>
+<div class="meta">
+<span><b>Status:</b> draft, open for discussion</span><span><b>Prepared:</b> 14 Dec 2026</span><span><b>Owner:</b> QA</span>
+<span><b>Sources:</b> PRD v2.9 (4 Nov 2026) · Jira epic <a href="https://ezcorp.atlassian.net/browse/LW-1543">LW-1543</a> and linked tickets · PP-16508, PP-16573, MS-15560</span>
+<span><b>Related:</b> <a href="https://ezshow.app/david_hill/aipr-image-prd">AIPR Image Intake PRD</a></span>
+</div>
+<p class="legend"><span class="dot red"></span>blocker / missing &nbsp; <span class="dot amber"></span>high &nbsp; <span class="dot yellow"></span>medium / in progress &nbsp; <span class="q">?</span> open question &nbsp; <span class="chip p1">P1</span> must pass for pilot</p>
+<section id="s1"><h2>1. My read of the PRD (one page)</h2>
+<p><strong>What AIPR does:</strong> On a store mobile device (TC22 handheld or a store tablet), a Team Member (TM) uses a <strong>web app</strong> (not a native app) to take guided photos of a GM or FA item. The <strong>Recognition Service</strong> (backend name <strong>EZlens</strong>, also called Product Identifier) runs vision + OCR + LLM (Gemini Flash for the pilot) and <strong>must match the item through MDM PAD</strong> within a configurable confidence threshold. The TM reviews, edits and confirms the result in the app. The confirmed item goes into a <strong>store-level AI Item Queue</strong>, which any POS3 terminal can claim. POS opens a <strong>redesigned Item Detail</strong> screen with the values pre-filled; then grade, Appraise and complete the transaction.</p>
+<p><strong>Rules that drive most of the testing:</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Rule</th>
+<th>Ref</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>No PAD match within the threshold → <strong>no AI-only result</strong>. The TM is sent to POS, and as an exception can send the photos as a <em>manual-entry</em> queue item ("Category not chosen yet").</td>
+<td>R6, R47, D25, D29</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Nothing reaches POS until the TM confirms it in the app.</td>
+<td>R26</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Image sets: set 1 = front, back, data plate (all 3 required); set 2 = 4 photos; set 3 = 3 photos. Photos can be skipped in sets 2 and 3 only. Set sizes are configurable.</td>
+<td>R2–R5, D10, D18</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Follow-up photos are targeted ("model number close-up"). For devices with a screen, the app may only ask for the <strong>About / Settings</strong> screen, for PII reasons.</td>
+<td>R13, R49, D31</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Timeouts: "Still working" at 12 s, hand-off at <strong>40 s</strong>, one retry on a service error, a separate offline message. Session idle timeout is 15 min.</td>
+<td>R17, R43, D26</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Recognized categories are configurable. FA is <strong>US only</strong>; LATAM (MX, GT, HN, SV) never gets FA results. Jewelry is out of scope.</td>
+<td>R46, D24, D27</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Queue: store-scoped, claim lock, any terminal. An abandoned transaction sends the item back to the queue. A completed transaction removes it. Purge follows the store's setting (no default). <strong>TMs cannot delete items from the queue.</strong></td>
+<td>R27–R29, R45, R48</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Category can be changed in the app and at POS. Shared attributes carry over, new ones need a value, and every change is a reporting event.</td>
+<td>R31, D28</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Images are always kept (stored once, in the Item Image table). TMs can soft-delete any number of images in POS, with one credential entry and no "Select All". Deleted images never go downstream.</td>
+<td>R35, R36, R42, D14, D30</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Provenance (PAD / AI / TM, app / POS) is recorded per field in the backend and never shown in the app.</td>
+<td>R20, R33</td>
+</tr>
+<tr>
+<td>11</td>
+<td>No price is ever shown in the app. AI grade runs in the background only at launch (global toggle).</td>
+<td>R8, R34, D4</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Reporting: 54 data captures (DC-01 to DC-59) through one event stream to EDW, from <strong>day one</strong> of the pilot.</td>
+<td>§11, R39–R41</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>PRD health check:</strong>
+- Still <strong>v2.9 draft</strong>. All 13 approvals are <strong>Pending</strong>. The target date (30 Sep 2026) has passed. <span class="q" title="Open question">?</span> Which version are we testing against, and is it frozen?
+- <strong>OQ18 is still open</strong> (accidental PII in device-screen photos, the reminder wording, training use). This blocks R49 and E17 sign-off and some compliance scenarios.
+- MX and GPMX Compliance and Legal approvers are "To be determined", which is a risk for a LATAM pilot.</p>
+</section><section id="s2"><h2>2. Jira context: what is actually being built</h2>
+<h3>2.1 Ticket map</h3>
+<p>Epic <strong>LW-1543 "AI product Recognition"</strong> (LoanWalk project, status New, no assignee, parent CR <strong>CRM-416</strong>). The POS side lives under a separate epic, <strong>PP-16400 (R8.0)</strong>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Ticket</th>
+<th>Layer</th>
+<th>What it covers</th>
+<th>Status</th>
+<th>Owner</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://ezcorp.atlassian.net/browse/LW-1544">LW-1544</a></td>
+<td>EZlens API</td>
+<td><code>POST /identify-product</code>: recognize an image set and return the category, attributes, confidence and follow-up requests</td>
+<td>Dev Backlog</td>
+<td>Mahak Saini</td>
+</tr>
+<tr>
+<td><a href="https://ezcorp.atlassian.net/browse/LW-1551">LW-1551</a></td>
+<td>Web App</td>
+<td>Guided capture, review, confirm (high level)</td>
+<td>Dev Backlog</td>
+<td>Mahak Saini</td>
+</tr>
+<tr>
+<td><a href="https://ezcorp.atlassian.net/browse/LW-1535">LW-1535</a></td>
+<td>EZlens API</td>
+<td><code>GET /stores/{id}/item-reviews</code>: queue list, status filter, <code>sinceMinutes</code>, paging</td>
+<td>Dev Backlog</td>
+<td>Mahak Saini</td>
+</tr>
+<tr>
+<td><a href="https://ezcorp.atlassian.net/browse/LW-1560">LW-1560</a></td>
+<td>EZlens API</td>
+<td><code>GET /stores/{id}/item-reviews/{id}</code>: item detail with attributes and images</td>
+<td>Dev Backlog</td>
+<td>Mahak Saini</td>
+</tr>
+<tr>
+<td><a href="https://ezcorp.atlassian.net/browse/LW-1561">LW-1561</a></td>
+<td>EZlens API</td>
+<td><code>POST …/events</code>: CLAIM, GRADE, CANCEL, ABORT, APPRAISE, COMPLETE and REMOVE state machine</td>
+<td>Dev Backlog</td>
+<td>Mahak Saini</td>
+</tr>
+<tr>
+<td><a href="https://ezcorp.atlassian.net/browse/LW-1573">LW-1573</a></td>
+<td>EZlens API</td>
+<td>Full-item attribute save from POS/WebApp, with tags (Missing, Edited, Added, Carried over, Deleted)</td>
+<td><strong>Draft</strong></td>
+<td>–</td>
+</tr>
+<tr>
+<td><a href="https://ezcorp.atlassian.net/browse/LW-1582">LW-1582</a></td>
+<td>EZlens API</td>
+<td><code>PATCH</code>: partial edits from the WebApp</td>
+<td><strong>Closed</strong> <span class="q" title="Open question">?</span></td>
+<td>–</td>
+</tr>
+<tr>
+<td><a href="https://ezcorp.atlassian.net/browse/DBA-187">DBA-187</a></td>
+<td>DB</td>
+<td><code>ezlens</code> database on the SEP pool (schema <code>lens</code>); QA, UAT and PRD to be built</td>
+<td>New</td>
+<td>Anthony Nilsson</td>
+</tr>
+<tr>
+<td><a href="https://ezcorp.atlassian.net/browse/DV-69">DV-69</a></td>
+<td>CI/CD</td>
+<td><code>ezlens-backend-apps-az</code> repo (NestJS + Prisma, SQL Server)</td>
+<td>Done</td>
+<td>Yaswanth Palivela</td>
+</tr>
+<tr>
+<td><a href="https://ezcorp.atlassian.net/browse/DV-93">DV-93</a></td>
+<td>Infra</td>
+<td>Container apps for dev and QA (UAT and PRD in a follow-up)</td>
+<td>In Progress</td>
+<td>Yaswanth Palivela</td>
+</tr>
+<tr>
+<td>PP-16508</td>
+<td>POS3</td>
+<td>AI Queue card on Make a Transaction, plus the queue panel</td>
+<td><strong>Ready for QA</strong></td>
+<td>Alan Vidaurre (dev)</td>
+</tr>
+<tr>
+<td>PP-16573</td>
+<td>POS3</td>
+<td>Open a no-category (manual-entry) queue item → Browse categories → Product Details</td>
+<td>Dev Backlog</td>
+<td>–</td>
+</tr>
+<tr>
+<td>MS-15560</td>
+<td>Media</td>
+<td><code>productidentifier</code> image upload to blob storage (<code>product-identifier</code> container)</td>
+<td>Closed (QA passed)</td>
+<td>Mahak Saini</td>
+</tr>
+</tbody>
+</table></div>
+<p>Other POS tickets that are referenced but not yet reviewed: <strong>PP-16747</strong> (POS backend proxy to EZlens; <strong>dev only, not in QA yet</strong>), PP-16513 (refresh, empty and unavailable states, TM filter), PP-16588 (infinite scroll), PP-16571 (clicking a card / item already claimed), PP-16722 (Product Details), PP-16542/PP-16543 (editing on the screen).</p>
+<h3>2.2 Delivery shape and environment readiness</h3>
+<ul>
+<li><strong>Backend:</strong> EZlens on Azure Container Apps (<code>ca-digitalapps-uw3-&lt;env&gt;-ezlens-be</code>) and SQL <code>ezlens</code> on <code>sq-sep-uw3-*</code>. <strong>The dev DB exists. No QA DB yet</strong> (DBA needs a week's notice). UAT and PRD are a follow-up ticket.</li>
+<li><strong>Images:</strong> blob storage via the Media service (MS-15560), not SQL.</li>
+<li><strong>POS gate:</strong> a <strong>store rule</strong>, <code>EnableAIProductRecognition</code>, not a feature flag. The queue window comes from store rule <code>AIItemsValidityTime</code> (hours, default 24). EZsystem exposure of both rules is <em>in progress</em>.</li>
+<li><strong>Testing today:</strong> PP-16508 was verified by dev only on local POS3 against QA-D store <strong>01137</strong>. End-to-end QA is blocked until <strong>PP-16747 and the EZlens QA environment</strong> exist.</li>
+</ul>
+<h3>2.3 PRD coverage gaps (no ticket found under the epic)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>PRD area</th>
+<th>Ref</th>
+<th>Ticket?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>App login from the POS clocked-in list, plus PIN</td>
+<td>R37, R38</td>
+<td><span class="dot red" title="Missing"></span> None</td>
+</tr>
+<tr>
+<td>15-min idle timeout</td>
+<td>R43</td>
+<td><span class="dot red" title="Missing"></span></td>
+</tr>
+<tr>
+<td>MDM PAD integration (match, threshold, standardized values)</td>
+<td>R19, R47</td>
+<td><span class="dot red" title="Missing"></span> Not visible as its own story; LW-1544 only has <code>categorySearchMode: "pad"</code></td>
+</tr>
+<tr>
+<td>Category configuration (GM-only, FA US-only)</td>
+<td>R46, D27</td>
+<td><span class="dot red" title="Missing"></span></td>
+</tr>
+<tr>
+<td>Config values (threshold, set sizes, purge, AI-grade toggle)</td>
+<td>R3, R34, R45, R47</td>
+<td><span class="dot red" title="Missing"></span></td>
+</tr>
+<tr>
+<td>Manual-entry hand-off from the app (send photos to queue)</td>
+<td>R6, D29</td>
+<td>Partly: LW-1551 mentions it; no API defined for it</td>
+</tr>
+<tr>
+<td>Background image upload as photos are taken</td>
+<td>R9</td>
+<td><span class="dot red" title="Missing"></span> LW-1544 sends base64 in one call instead</td>
+</tr>
+<tr>
+<td>Queue purge job</td>
+<td>R45</td>
+<td><span class="dot red" title="Missing"></span></td>
+</tr>
+<tr>
+<td>Image delete in POS (soft delete, credential, no Select All)</td>
+<td>R42</td>
+<td><span class="dot red" title="Missing"></span> (PP-16573 says "delete not applicable")</td>
+</tr>
+<tr>
+<td>Redesigned Item Detail for <strong>all</strong> GM and FA items</td>
+<td>R30</td>
+<td>Referenced (PP-16722), not linked</td>
+</tr>
+<tr>
+<td>Provenance and audit trail</td>
+<td>R20, R33</td>
+<td>Partly (history rows in LW-1561, LW-1573)</td>
+</tr>
+<tr>
+<td>Reporting event stream, DC-01 to DC-59, EDW</td>
+<td>§11, R39–R41</td>
+<td><span class="dot red" title="Missing"></span></td>
+</tr>
+<tr>
+<td>Unresolved-value gap report for MDM</td>
+<td>R41</td>
+<td><span class="dot red" title="Missing"></span></td>
+</tr>
+<tr>
+<td>AI condition grade in the background</td>
+<td>R34</td>
+<td><span class="dot red" title="Missing"></span> (LW-1544 returns "Condition" as an attribute)</td>
+</tr>
+<tr>
+<td>Image reuse downstream (police reporting, EZ-Walk, eCommerce)</td>
+<td>R36</td>
+<td><span class="dot red" title="Missing"></span></td>
+</tr>
+<tr>
+<td>Spanish OCR and keyword translation</td>
+<td>R16</td>
+<td><span class="dot red" title="Missing"></span> (no <code>locale</code> in the LW-1544 request)</td>
+</tr>
+<tr>
+<td>Luxury Handbag app cutover</td>
+<td>D13</td>
+<td><span class="dot red" title="Missing"></span></td>
+</tr>
+</tbody>
+</table></div>
+</section><section id="s3"><h2>3. Conflicts between the PRD and the tickets (fix before test design)</h2>
+<p>These are the highest-value items to raise. Each one will produce a "bug vs. requirement" argument during testing if it isn't settled first.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Topic</th>
+<th>PRD says</th>
+<th>Ticket says</th>
+<th>Impact</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="id">C1</td>
+<td><strong>No-match behaviour</strong></td>
+<td>R47: no PAD match → <strong>no AI-only result</strong>, nothing pre-filled, hand-off to POS.</td>
+<td>LW-1544: "When the exact item is not in the catalog but the service is confident… <strong>still return the identified details and the correct category</strong>." AC3: "no-match… still returns a category".</td>
+<td><span class="dot red" title="Blocker"></span> Core contradiction. It decides whether E12 (2024 MacBook Pro) pre-fills or hands off.</td>
+</tr>
+<tr>
+<td class="id">C2</td>
+<td>When a no-match can happen</td>
+<td>A no-match can happen after any set, and a non-enabled category returns immediately (R46).</td>
+<td>AC3: "A no-match result is <strong>only</strong> returned on the 3rd image set."</td>
+<td><span class="dot red" title="Blocker"></span> Forces 3 sets even for a firearm in GM-only mode or an obvious no-match.</td>
+</tr>
+<tr>
+<td class="id">C3</td>
+<td>Response contract</td>
+<td>§13: <code>padMatch {matched, confidence}</code>, <code>categoryEnabled</code>, <code>unresolved[]</code>, <code>followUpRequests[{attribute, prompt}]</code>, <code>aiConditionGrade</code>, <code>responseId</code>, confidence 0–1.</td>
+<td>LW-1544: <code>result</code> enum (RECOGNIZED / NEEDS_MORE_IMAGES), <code>requestedImages[]</code>, confidence 0–100, <strong>Condition returned as an attribute</strong>, no <code>padMatch</code>, no <code>categoryEnabled</code>, no <code>responseId</code>.</td>
+<td><span class="dot amber" title="High"></span> Need one agreed contract. Test assertions depend on it. <span class="q" title="Open question">?</span> Is §13 superseded?</td>
+</tr>
+<tr>
+<td class="id">C4</td>
+<td>Follow-up prompt for screens</td>
+<td>R49, D31: only the <strong>About / Settings</strong> screen, never "screen on".</td>
+<td>LW-1544 sample: <code>requestedImages: ["model-number", "powered-on-screen"]</code>.</td>
+<td><span class="dot amber" title="High"></span> Compliance (PII). The ticket uses the wording v2.7 removed.</td>
+</tr>
+<tr>
+<td class="id">C5</td>
+<td>Client chooses the model</td>
+<td>§8, D7: the model can be swapped without changing the app contract.</td>
+<td>LW-1544 request carries <code>model: "gemini-3-flash-preview"</code>, <code>thinkingLevel</code>, <code>categorySearchMode</code>. PRD names Gemini <strong>Flash 3 Lite</strong>.</td>
+<td><span class="dot yellow" title="Medium / in progress"></span> Should the client send these? Which model is the pilot model?</td>
+</tr>
+<tr>
+<td class="id">C6</td>
+<td>Cancel / Release event</td>
+<td>–</td>
+<td>PP-16573 AC7: Cancel sends a <strong>RELEASE</strong> event → "Release" status. LW-1561 has no RELEASE: "an unknown type (<strong>including RELEASE</strong>)… returns 400".</td>
+<td><span class="dot red" title="Blocker"></span> The POS story will fail against the API as written.</td>
+</tr>
+<tr>
+<td class="id">C7</td>
+<td>Manual delete from the queue</td>
+<td>R45.4: TMs <strong>cannot</strong> delete items from the AI Queue.</td>
+<td>LW-1561: <code>REMOVE</code> event with <code>employeeEzId</code> and <code>removalReason</code> (e.g. CUSTOMER_DECLINED).</td>
+<td><span class="dot amber" title="High"></span> Who calls REMOVE, and from which UI?</td>
+</tr>
+<tr>
+<td class="id">C8</td>
+<td>Purge / window</td>
+<td>R45: per-store setting, <strong>no default</strong>. Changelog v1.5 said "initially 2 days".</td>
+<td>PP-16508: window default <strong>24 h</strong> (<code>AIItemsValidityTime</code>). LW-1535: <code>sinceMinutes</code> default <strong>60</strong>. DBA-187: "hot for about 30 minutes".</td>
+<td><span class="dot amber" title="High"></span> Is the 24 h window a display filter or a purge? Do items older than the window still exist and still count?</td>
+</tr>
+<tr>
+<td class="id">C9</td>
+<td>Category change semantics</td>
+<td>R31: shared attributes carry over, new ones need a value.</td>
+<td><strong>LW-1573</strong>: attributes only in category A are kept as <strong>Deleted</strong> (read-only). <strong>LW-1582</strong>: attributes only in A are <strong>removed</strong>. Two endpoints with different rules, one Draft and one Closed.</td>
+<td><span class="dot amber" title="High"></span> Which is the source of truth for app and POS?</td>
+</tr>
+<tr>
+<td class="id">C10</td>
+<td>Status list</td>
+<td>–</td>
+<td>LW-1535 allowed: DRAFT, CLAIMED, APPRAISED, COMPLETED, REMOVED, all. Its AC4 also lists <strong>GRADED</strong> and mentions INVALID/ERROR.</td>
+<td><span class="dot yellow" title="Medium / in progress"></span> Enum mismatch, so it can't be tested deterministically.</td>
+</tr>
+<tr>
+<td class="id">C11</td>
+<td>Field names (LW-1535)</td>
+<td>–</td>
+<td>Requirement 3 lists <code>thumbnailUrl</code>, <code>make</code>, <code>model</code>. The sample uses <code>image</code> and the <code>attributes[]</code> array. POS reads Manufacturer by attributeId <code>10</code> and Model by <code>684012</code>.</td>
+<td><span class="dot yellow" title="Medium / in progress"></span> Contract drift. Also: are hard-coded attribute IDs stable across environments and countries?</td>
+</tr>
+<tr>
+<td class="id">C12</td>
+<td>Per-attribute confidence</td>
+<td>R12: each value has a confidence.</td>
+<td>LW-1560 requirement 1 needs per-attribute confidence, but the sample has none. <code>"AiValue":"null"</code> is a <strong>string</strong>.</td>
+<td><span class="dot yellow" title="Medium / in progress"></span></td>
+</tr>
+<tr>
+<td class="id">C13</td>
+<td>Category scope</td>
+<td>PRD: GM + FA (FA US only).</td>
+<td>PP-16508 comment: "<strong>GM only</strong>", and the backend is assumed to send only GM. FA and Jewelry behaviour is pending BA.</td>
+<td><span class="dot amber" title="High"></span> Is FA in the pilot? Who filters, EZlens or POS?</td>
+</tr>
+<tr>
+<td class="id">C14</td>
+<td>Image upload</td>
+<td>R9: photos upload in the background as they are taken, then one call per set.</td>
+<td>LW-1544: base64 images inline in the identify call. MS-15560: separate media upload.</td>
+<td><span class="dot yellow" title="Medium / in progress"></span> It affects timeout and LATAM performance testing, and what "images retained on failure" means.</td>
+</tr>
+<tr>
+<td class="id">C15</td>
+<td>Notes length</td>
+<td>R25: notes print on the pawn ticket.</td>
+<td>LW-1573 and LW-1582: notes max <strong>150</strong> chars, aiDescription max <strong>500</strong>.</td>
+<td><span class="dot yellow" title="Medium / in progress"></span> Does 150 match the existing POS / pawn-ticket limit?</td>
+</tr>
+<tr>
+<td class="id">C16</td>
+<td>Identity on API calls</td>
+<td>R37: store and TM recorded on every capture.</td>
+<td>LW-1544 sample: <code>"employeeId": null</code>. LW-1561 CLAIM has no employeeEzId.</td>
+<td><span class="dot amber" title="High"></span> DC-02 (TM on every action) cannot be met.</td>
+</tr>
+<tr>
+<td class="id">C17</td>
+<td>Item Detail photos</td>
+<td>R42: TM can delete images on Item Detail.</td>
+<td>PP-16573: "delete and zoom option is not applicable".</td>
+<td><span class="dot yellow" title="Medium / in progress"></span> Is this only for manual-entry items, or deferred?</td>
+</tr>
+</tbody>
+</table></div>
+</section><section id="s4"><h2>4. Test strategy</h2>
+<h3>4.1 Objectives</h3>
+<ol>
+<li>Prove the end-to-end flow works: app capture → EZlens + PAD → confirm → queue → POS claim → Item Detail → Appraise → transaction outcome.</li>
+<li>Prove the <strong>safety rules</strong> hold: no unconfirmed data in POS, no AI-only results, no FA in LATAM, no PII prompts, no cross-store data, no price in the app.</li>
+<li>Measure <strong>recognition quality</strong> against a labelled dataset, so the confidence threshold can be tuned with evidence (R47, D22).</li>
+<li>Prove <strong>reporting and provenance</strong> data is complete from day one (R39, DC-54).</li>
+<li>Make sure existing intake isn't broken (manual POS intake, Jewelry, firearm blocks, POS2 parity).</li>
+</ol>
+<h3>4.2 In scope and out of scope</h3>
+<ul>
+<li><strong>In scope:</strong> AIPR web app (TC22 and tablet browsers), the EZlens APIs (LW-1535, 1544, 1560, 1561, 1573, 1582), the PAD integration as AIPR uses it, the POS3 AI Queue and Item Detail, image storage and lifecycle, configuration, events and reporting captures, EN and ES-MX/GT.</li>
+<li><strong>Out of scope:</strong> Quick Intake (text), PAD internals, Jewelry intake (regression only), pricing algorithm accuracy (only that the right values reach Decisions), the Chrome extension, the Instant Quote tool.</li>
+</ul>
+<h3>4.3 Test levels and who owns them</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Level</th>
+<th>What</th>
+<th>Owner</th>
+<th>Tooling (proposed)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unit / component</td>
+<td>State machine, tag validation, splitting the list into recent/older</td>
+<td>Dev</td>
+<td>Vitest/Jest (POS already has 103 unit tests and Storybook play tests for PP-16508)</td>
+</tr>
+<tr>
+<td><strong>API / contract</strong></td>
+<td>Every EZlens endpoint: positive, negative, state transitions, store scoping</td>
+<td><strong>QA</strong></td>
+<td>Postman collection + Newman in CI; Pact between POS and the PP-16747 proxy</td>
+</tr>
+<tr>
+<td><strong>AI evaluation</strong></td>
+<td>Accuracy, consistency, confidence calibration, latency, cost per call</td>
+<td><strong>QA + Data/AI</strong></td>
+<td>Golden image set run in batch against <code>/identify-product</code>, scored automatically</td>
+</tr>
+<tr>
+<td>UI functional</td>
+<td>App capture, review and hand-offs; POS queue and Item Detail</td>
+<td>QA</td>
+<td>Manual on real devices, plus Playwright for POS3 and the web app (mobile emulation for layout only)</td>
+</tr>
+<tr>
+<td>Integration / E2E</td>
+<td>App → EZlens → PAD → queue → POS → Decisions → transaction</td>
+<td>QA</td>
+<td>Manual pilot-style runs, then automated API chains</td>
+</tr>
+<tr>
+<td>Non-functional</td>
+<td>Latency (12 s / 40 s), LATAM network, concurrency on claim, load per store, security</td>
+<td>QA + Perf/Sec</td>
+<td>k6 or JMeter for the APIs, network throttling on devices, OWASP checks</td>
+</tr>
+<tr>
+<td>Data / reporting</td>
+<td>DC captures in the event stream and EDW</td>
+<td>QA + BI</td>
+<td>SQL checks against the <code>lens</code> schema and EDW</td>
+</tr>
+<tr>
+<td>UAT / pilot</td>
+<td>Store TMs on real items</td>
+<td>Ops + QA</td>
+<td>Pilot checklist and defect triage</td>
+</tr>
+</tbody>
+</table></div>
+<h3>4.4 Approach for the AI part (this is different from normal QA)</h3>
+<ul>
+<li>AI output is <strong>non-deterministic</strong>, so assertions are on <strong>rules</strong>, not exact text. Examples: the category is in the taxonomy, attributes are only valid for the leaf, no value is snapped to a picklist, unknown values are unresolved instead of guessed.</li>
+<li>Build a <strong>golden dataset</strong>: roughly 200–300 real items (pilot categories first: laptops, smartphones, power tools, watches, handbags). Each item has known-correct leaf, manufacturer, model, serial and key attributes, plus the photo sets.</li>
+<li><strong>Metrics per run:</strong> leaf-category accuracy; manufacturer and model exact-match rate; <strong>confident-wrong rate</strong> (high confidence but wrong, the most important number per §10: "a confident wrong value is worse than an empty field"); unresolved rate; follow-up rate; hand-off rate; consistency (same item scanned 5 times → same leaf, E7, D22); p50/p95 latency; tokens and cost (DC-18).</li>
+<li>Re-run the golden set on <strong>every model, prompt or threshold change</strong> (D7 expects this to happen often), and compare against a baseline.</li>
+<li>Threshold tuning: plot accuracy against threshold so Product can choose the PAD threshold with data.</li>
+</ul>
+<h3>4.5 Environments, devices and data dependencies</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Need</th>
+<th>Status</th>
+<th>Ask</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>EZlens QA (container app + DB)</td>
+<td><span class="dot red" title="Missing"></span> QA DB not created (DV-93)</td>
+<td>DBA request, one week's notice</td>
+</tr>
+<tr>
+<td>PP-16747 POS proxy in QA</td>
+<td><span class="dot red" title="Missing"></span> dev only</td>
+<td>Deploy date</td>
+</tr>
+<tr>
+<td>EZsystem store rules in QA</td>
+<td><span class="dot yellow" title="Medium / in progress"></span> in progress</td>
+<td>Which QA stores are enabled?</td>
+</tr>
+<tr>
+<td>MDM PAD in QA, with a known catalog snapshot</td>
+<td><span class="q" title="Open question">?</span> unknown</td>
+<td>PAD QA endpoint, and a way to make PAD return no-match or low confidence on demand</td>
+</tr>
+<tr>
+<td>AI model access in QA (Gemini)</td>
+<td><span class="q" title="Open question">?</span></td>
+<td>Quota, cost budget, and a mock/stub mode for deterministic UI tests</td>
+</tr>
+<tr>
+<td>Devices</td>
+<td><span class="q" title="Open question">?</span></td>
+<td>At least 2 TC22 units plus 1 LATAM Wireless tablet, with the browser versions used in stores</td>
+</tr>
+<tr>
+<td>POS3 terminals</td>
+<td>–</td>
+<td>At least 2 terminals on the same QA store, for claim-lock tests</td>
+</tr>
+<tr>
+<td>Network shaping</td>
+<td>–</td>
+<td>Proxy or device profile that simulates LATAM latency (30 s+), packet loss and offline</td>
+</tr>
+</tbody>
+</table></div>
+<h3>4.6 Entry and exit criteria</h3>
+<ul>
+<li><strong>Entry:</strong> PRD version frozen; C1–C17 answered; API contract signed off; QA environments up with PAD; golden dataset v1 ready; test stores and TMs configured.</li>
+<li><strong>Exit (pilot go):</strong> 0 open Critical/High defects; every PRD R-number and E-case traced to passed tests; AI metrics meet agreed targets (<span class="q" title="Open question">?</span> targets not defined in the PRD; see OQ-QA-01); confident-wrong rate under the agreed cap; DC-54 session-log completeness at 100% on the test runs; Compliance sign-off on R49 and OQ18.</li>
+</ul>
+<h3>4.7 Top risks</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Risk</th>
+<th>Why</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PAD readiness (hard launch dependency, D20)</td>
+<td>No PAD ticket is visible in this epic</td>
+<td>Get the PAD QA plan and a stub; test AIPR against the PAD contract early</td>
+</tr>
+<tr>
+<td>Requirement drift between PRD, tickets and prototypes</td>
+<td>17 conflicts found (§3)</td>
+<td>Single source of truth; refine together with BA</td>
+</tr>
+<tr>
+<td>No AI accuracy targets</td>
+<td>The PRD has no acceptance %</td>
+<td>Agree targets before pilot (OQ-QA-01)</td>
+</tr>
+<tr>
+<td>LATAM latency</td>
+<td>30 s+ observed vs. the 40 s limit</td>
+<td>Dedicated LATAM perf runs, on a real network where possible</td>
+</tr>
+<tr>
+<td>PII in photos</td>
+<td>Screens, faces (DC-15, BIPA/CUBI)</td>
+<td>Compliance test cases; OQ18 resolution</td>
+</tr>
+<tr>
+<td>Reporting missed on day one</td>
+<td>R39 says it can't wait</td>
+<td>Event checks in every E2E test from sprint 1</td>
+</tr>
+<tr>
+<td>Test environment late</td>
+<td>QA DB and proxy not ready</td>
+<td>Start with API tests on dev; schedule QA environment dates now</td>
+</tr>
+</tbody>
+</table></div>
+</section><section id="s5"><h2>5. Test scenarios (first cut, traceable)</h2>
+<p>Priority: <strong>P1</strong> = must pass for pilot · <strong>P2</strong> = important · <strong>P3</strong> = nice to have. "Ref" points to the PRD (R/E/D/DC) or a ticket.</p>
+<h3>A. Sign-in and session (app)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Scenario</th>
+<th>Ref</th>
+<th>P</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="id">A-01</td>
+<td>The TM picks their name from the POS clocked-in list, enters a valid PIN, and the store and TM appear on screen</td>
+<td>R37, R38</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+<tr>
+<td class="id">A-02</td>
+<td>Invalid PIN; TM not clocked in; clocked-in API unavailable</td>
+<td>R38</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+<tr>
+<td class="id">A-03</td>
+<td>15 min idle → session ends → re-login. An in-progress capture: <span class="q" title="Open question">?</span> is it kept or lost?</td>
+<td>R43, D19</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+<tr>
+<td class="id">A-04</td>
+<td>The 40 s recognition timeout and the 15 min idle timeout don't interfere with each other</td>
+<td>R43, D26</td>
+<td><span class="chip p2">P2</span></td>
+</tr>
+<tr>
+<td class="id">A-05</td>
+<td>Store not enabled for AIPR → <span class="q" title="Open question">?</span> what the app shows</td>
+<td>R44</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+<tr>
+<td class="id">A-06</td>
+<td>DC-10 session start and DC-05 language captured</td>
+<td>DC-05, DC-10</td>
+<td><span class="chip p2">P2</span></td>
+</tr>
+</tbody>
+</table></div>
+<h3>B. Guided capture</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Scenario</th>
+<th>Ref</th>
+<th>P</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="id">B-01</td>
+<td>Full-screen camera; guidance text readable on light and dark items</td>
+<td>R1</td>
+<td><span class="chip p2">P2</span></td>
+</tr>
+<tr>
+<td class="id">B-02</td>
+<td>Set 1 can't be submitted with fewer than 3 photos (front, back, data plate); there is no skip</td>
+<td>R2, R4, D18</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+<tr>
+<td class="id">B-03</td>
+<td>Set 2 asks for up to 4 targeted photos; individual photos can be skipped; the set can be submitted with the rest</td>
+<td>R3, R5, R13</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+<tr>
+<td class="id">B-04</td>
+<td>Set 3 (3 photos), and after set 3 there is <strong>no 4th loop</strong>: the R6 hand-off appears</td>
+<td>R3, R13</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+<tr>
+<td class="id">B-05</td>
+<td>Confident after set 1 → no follow-up is requested</td>
+<td>R13</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+<tr>
+<td class="id">B-06</td>
+<td>Retake a single photo before submitting</td>
+<td>S1</td>
+<td><span class="chip p2">P2</span></td>
+</tr>
+<tr>
+<td class="id">B-07</td>
+<td>Zoom, focus and flash work on TC22 and the tablet; a close-up of the model number is readable</td>
+<td>R7</td>
+<td><span class="chip p2">P2</span></td>
+</tr>
+<tr>
+<td class="id">B-08</td>
+<td>Electronics follow-up asks <strong>only</strong> for About / Settings, and the reminder text is shown</td>
+<td>R49, D31</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+<tr>
+<td class="id">B-09</td>
+<td>A device that can't power on → skip the screen photo → the field stays for the TM or POS</td>
+<td>R49.5, R24</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+<tr>
+<td class="id">B-10</td>
+<td>Camera permission denied or revoked in the browser</td>
+<td>R44</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+<tr>
+<td class="id">B-11</td>
+<td>Set sizes changed in config → the app follows them without a release</td>
+<td>R3</td>
+<td><span class="chip p2">P2</span></td>
+</tr>
+<tr>
+<td class="id">B-12</td>
+<td>A barcode or QR in a photo is decoded and used as input (DeWalt QR)</td>
+<td>E5</td>
+<td><span class="chip p2">P2</span></td>
+</tr>
+<tr>
+<td class="id">B-13</td>
+<td>No price shown anywhere in the app (capture, review, confirm)</td>
+<td>R8</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+<tr>
+<td class="id">B-14</td>
+<td>DC-12, DC-13, DC-14 and DC-59 captured per set and per image</td>
+<td>§11</td>
+<td><span class="chip p2">P2</span></td>
+</tr>
+</tbody>
+</table></div>
+<h3>C. Recognition service (LW-1544) and PAD</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Scenario</th>
+<th>Ref</th>
+<th>P</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="id">C-01</td>
+<td>Happy path: DeWalt DCF885 → leaf, manufacturer, model, attributes and description in PAD-standard values, with confidence</td>
+<td>R10–R12, R15, R19</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+<tr>
+<td class="id">C-02</td>
+<td>The category is always a leaf in the EZCORP taxonomy, never invented</td>
+<td>R10</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+<tr>
+<td class="id">C-03</td>
+<td>Attributes are limited to the leaf; extras allowed; excluded attributes are dropped (chuck size on an impact driver)</td>
+<td>R11, E10</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+<tr>
+<td class="id">C-04</td>
+<td>Values below the pre-fill threshold come back unresolved and highlighted</td>
+<td>R12</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+<tr>
+<td class="id">C-05</td>
+<td>Same item scanned 5 times → same leaf every time (GoPro Hero 9)</td>
+<td>E7, D22</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+<tr>
+<td class="id">C-06</td>
+<td>A component code on the label is not used as the model (HP RTL8852BE, Acer N21Q9, MAC address)</td>
+<td>E1</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+<tr>
+<td class="id">C-07</td>
+<td>An identifier in the wrong field is detected by its pattern (Apple A-number, serial vs. model)</td>
+<td>E2</td>
+<td><span class="chip p2">P2</span></td>
+</tr>
+<tr>
+<td class="id">C-08</td>
+<td>Make and model disagree → PAD wins, and the conflict is logged</td>
+<td>E3</td>
+<td><span class="chip p2">P2</span></td>
+</tr>
+<tr>
+<td class="id">C-09</td>
+<td>Model name and number fused (Motorola XT2435-1 / G55) → two separate values</td>
+<td>E4, R14</td>
+<td><span class="chip p2">P2</span></td>
+</tr>
+<tr>
+<td class="id">C-10</td>
+<td>Only a bare identifier is readable (A3403) → targeted follow-up, no guess</td>
+<td>E6</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+<tr>
+<td class="id">C-11</td>
+<td>Voltage comes from the model, not the label (DeWalt 20V MAX vs 18V)</td>
+<td>E9</td>
+<td><span class="chip p2">P2</span></td>
+</tr>
+<tr>
+<td class="id">C-12</td>
+<td>Value not on the picklist (512 GB vs 500 GB) → blank, no snapping, logged</td>
+<td>E11</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+<tr>
+<td class="id">C-13</td>
+<td>Product not in the catalog (2024 MacBook Pro) → see <strong>C1</strong>: hand-off vs. pre-fill</td>
+<td>E12, R47</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+<tr>
+<td class="id">C-14</td>
+<td>Accessory not visible (no charger) → "not seen in photos", never "absent"</td>
+<td>E13</td>
+<td><span class="chip p2">P2</span></td>
+</tr>
+<tr>
+<td class="id">C-15</td>
+<td>PAD no-match → <code>matched=false</code>, nothing pre-filled, best candidate logged (DC-19, DC-23)</td>
+<td>R47</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+<tr>
+<td class="id">C-16</td>
+<td>PAD match at, just above, and just below the threshold (boundary)</td>
+<td>R47</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+<tr>
+<td class="id">C-17</td>
+<td>Threshold changed in config → behaviour changes without a deploy</td>
+<td>R47</td>
+<td><span class="chip p2">P2</span></td>
+</tr>
+<tr>
+<td class="id">C-18</td>
+<td>Category not enabled (GM-only + pistol) → category returned for logging only, nothing else</td>
+<td>R46, E16</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+<tr>
+<td class="id">C-19</td>
+<td><strong>LATAM store + firearm</strong> → no results, nothing queued; POS still blocks firearms</td>
+<td>R46, D27</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+<tr>
+<td class="id">C-20</td>
+<td>Spanish label or Spanish locale → Spanish OCR and keywords (MX, GT dialect)</td>
+<td>R16</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+<tr>
+<td class="id">C-21</td>
+<td>Device screen photo with a notification or the home screen → only device details are read and returned</td>
+<td>R49.4, E17</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+<tr>
+<td class="id">C-22</td>
+<td>Provenance stored per value (pad / ai), never shown in the app</td>
+<td>R20</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+<tr>
+<td class="id">C-23</td>
+<td>AI grade computed and stored but not shown when the toggle is off; shown as a proposal when on</td>
+<td>R34, D4</td>
+<td><span class="chip p2">P2</span></td>
+</tr>
+<tr>
+<td class="id">C-24</td>
+<td>API negatives: missing images, wrong roles, non-image file, huge image, bad base64, missing storeId, imageSetNumber &gt; 3, unknown sessionId</td>
+<td>LW-1544</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+<tr>
+<td class="id">C-25</td>
+<td>Session continuity: set 2 uses the context of set 1 (<code>priorImageSets</code> / sessionId)</td>
+<td>R13, §13</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+<tr>
+<td class="id">C-26</td>
+<td>DC-17, DC-18, DC-19, DC-21 to DC-25 captured for each call</td>
+<td>§11</td>
+<td><span class="chip p2">P2</span></td>
+</tr>
+</tbody>
+</table></div>
+<h3>D. Hand-off and failure paths (app)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Scenario</th>
+<th>Ref</th>
+<th>P</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="id">D-01</td>
+<td>"Still working" message appears at 12 s</td>
+<td>R17.1</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+<tr>
+<td class="id">D-02</td>
+<td>Timeout at 40 s → message plus Try again / Send photos to POS / Skip</td>
+<td>R17.2</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+<tr>
+<td class="id">D-03</td>
+<td>Service error → <strong>one</strong> retry, then the hand-off</td>
+<td>R17.3</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+<tr>
+<td class="id">D-04</td>
+<td>No connection → offline message, Try again</td>
+<td>R17.4</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+<tr>
+<td class="id">D-05</td>
+<td>Can't identify after the allowed sets → "Send photos to POS" creates a <strong>manual-entry</strong> queue item with nothing pre-filled</td>
+<td>R6, D29</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+<tr>
+<td class="id">D-06</td>
+<td>Can't identify → "Skip, I'll enter it without photos" → nothing queued, images still kept</td>
+<td>R6, R35</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+<tr>
+<td class="id">D-07</td>
+<td>Category not enabled → the only option is "Done, I'll enter it in POS"; generic message that doesn't name the category</td>
+<td>R46, D29</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+<tr>
+<td class="id">D-08</td>
+<td>Images kept in every failure case</td>
+<td>R17, R35</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+<tr>
+<td class="id">D-09</td>
+<td>DC-11 records the correct outcome for each path</td>
+<td>DC-11</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+<tr>
+<td class="id">D-10</td>
+<td>The network drops in the middle of an upload and then recovers</td>
+<td>R9, R17</td>
+<td><span class="chip p2">P2</span></td>
+</tr>
+</tbody>
+</table></div>
+<h3>E. Review and confirm (app)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Scenario</th>
+<th>Ref</th>
+<th>P</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="id">E-01</td>
+<td>The review screen shows leaf, manufacturer, model, color, serial and attributes in POS MDM <strong>spelling and order</strong></td>
+<td>R21</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+<tr>
+<td class="id">E-02</td>
+<td>Every value can be edited; each edit is recorded with provenance (DC-26)</td>
+<td>R23, R33</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+<tr>
+<td class="id">E-03</td>
+<td>Unresolved required fields are highlighted and can be completed; serial can be left blank</td>
+<td>R24</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+<tr>
+<td class="id">E-04</td>
+<td>The AI description is shown, can be edited, and travels to Decisions; original and final are logged (DC-31)</td>
+<td>R15, R22</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+<tr>
+<td class="id">E-05</td>
+<td>Notes &amp; Owner Applied Marks: hint text, carries to POS, prints on the pawn ticket; 150-char limit <span class="q" title="Open question">?</span></td>
+<td>R25, R32</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+<tr>
+<td class="id">E-06</td>
+<td>Category change in the app, including a Double-check row and a PAD-matched category</td>
+<td>R31, D28</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+<tr>
+<td class="id">E-07</td>
+<td>Flag dismissed in one tap; nothing blocks confirm except the existing gates; dismissal logged (DC-28)</td>
+<td>E14</td>
+<td><span class="chip p2">P2</span></td>
+</tr>
+<tr>
+<td class="id">E-08</td>
+<td>Confirm → exactly one queue item; double-tapping confirm doesn't create duplicates</td>
+<td>R26, R27</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+<tr>
+<td class="id">E-09</td>
+<td>Leaving the app before confirming → nothing reaches POS</td>
+<td>R26</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+<tr>
+<td class="id">E-10</td>
+<td>Edit after confirm (LW-1582 PATCH) → <span class="q" title="Open question">?</span> is this allowed in the app UI?</td>
+<td>LW-1582</td>
+<td><span class="chip p2">P2</span></td>
+</tr>
+<tr>
+<td class="id">E-11</td>
+<td>Accessory confirmations captured (DC-30)</td>
+<td>E13</td>
+<td><span class="chip p3">P3</span></td>
+</tr>
+</tbody>
+</table></div>
+<h3>F. AI Queue in POS (LW-1535, PP-16508)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Scenario</th>
+<th>Ref</th>
+<th>P</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="id">F-01</td>
+<td>The store rule controls whether the card shows; when off, missing or failing, there is no card and no error</td>
+<td>PP-16508 AC1/2</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+<tr>
+<td class="id">F-02</td>
+<td>Card placement (first tile); store type M 127009</td>
+<td>PP-16508</td>
+<td><span class="chip p2">P2</span></td>
+</tr>
+<tr>
+<td class="id">F-03</td>
+<td>Only the logged-in store's items are listed (A/B store isolation)</td>
+<td>R27, AC4</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+<tr>
+<td class="id">F-04</td>
+<td>Recent (≤30 min) vs. Older split; boundary at 29, 30 and 31 min; newest first</td>
+<td>AC5</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+<tr>
+<td class="id">F-05</td>
+<td>Items older than the window (24 h default, or a store override) are not shown</td>
+<td>AC9</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+<tr>
+<td class="id">F-06</td>
+<td>Card content variants: no photo / broken URL, unknown category, unidentified, confidence ≥90 green / &lt;90 amber / none, missing count 0, 1, N</td>
+<td>AC6, AC10</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+<tr>
+<td class="id">F-07</td>
+<td>Header count and OLDER (N) are correct across pagination (&gt;100 items)</td>
+<td>PP-16588</td>
+<td><span class="chip p2">P2</span></td>
+</tr>
+<tr>
+<td class="id">F-08</td>
+<td>Collapse and expand; backdrop click doesn't close; X closes; Esc closes</td>
+<td>AC3–7</td>
+<td><span class="chip p3">P3</span></td>
+</tr>
+<tr>
+<td class="id">F-09</td>
+<td>Opened from Transaction Summary ("AI Queue" next to Add Item), with no count on the button</td>
+<td>R48</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+<tr>
+<td class="id">F-10</td>
+<td>Relative time ("Just now", "n min ago", "n hr ago") across time zones, and a terminal clock that is off</td>
+<td>AC6</td>
+<td><span class="chip p2">P2</span></td>
+</tr>
+<tr>
+<td class="id">F-11</td>
+<td>API checks: status filter for every enum value, invalid status → 400, sinceMinutes 0 / negative / text → 400, size &gt;100 capped, page out of range, unknown store → 404</td>
+<td>LW-1535</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+<tr>
+<td class="id">F-12</td>
+<td>Spanish terminal language, including the "1 faltante" singular form</td>
+<td>PP-16508</td>
+<td><span class="chip p2">P2</span></td>
+</tr>
+</tbody>
+</table></div>
+<h3>G. Claim and lifecycle (LW-1561, PP-16571, PP-16573)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Scenario</th>
+<th>Ref</th>
+<th>P</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="id">G-01</td>
+<td>Claim moves DRAFT → CLAIMED and the item disappears from the other terminals' queues</td>
+<td>R28, R29</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+<tr>
+<td class="id">G-02</td>
+<td><strong>Race:</strong> two terminals claim the same item at the same moment → exactly one succeeds; the other sees "no longer available"</td>
+<td>R28, PP-16571</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+<tr>
+<td class="id">G-03</td>
+<td>Every valid transition in the table, and every invalid one → 409 (e.g. APPRAISE from CLAIMED, CANCEL from DRAFT)</td>
+<td>LW-1561</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+<tr>
+<td class="id">G-04</td>
+<td>Abandoned transaction (ABORT) → back in the queue with its images</td>
+<td>R45.2</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+<tr>
+<td class="id">G-05</td>
+<td>COMPLETE → leaves the queue for good; images stay on the item and transaction records</td>
+<td>R45.1, R35</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+<tr>
+<td class="id">G-06</td>
+<td>REMOVE: who can trigger it? Must not be possible from POS UI if R45.4 holds</td>
+<td><strong>C7</strong></td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+<tr>
+<td class="id">G-07</td>
+<td>Purge job follows the store setting; purged items logged (DC-37)</td>
+<td>R45.3</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+<tr>
+<td class="id">G-08</td>
+<td>Manual-entry item → Browse categories with banner → Product Details; Cancel → back in the queue (<strong>C6</strong> RELEASE)</td>
+<td>PP-16573</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+<tr>
+<td class="id">G-09</td>
+<td>Terminal crash or browser close while an item is CLAIMED → <span class="q" title="Open question">?</span> how the claim is released (stale lock)</td>
+<td>R28</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+<tr>
+<td class="id">G-10</td>
+<td>History row on every event (fromStatus, toStatus, employee, source, timestamp)</td>
+<td>LW-1561</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+<tr>
+<td class="id">G-11</td>
+<td>Events sent with storeEzId of another store → 404</td>
+<td>LW-1561</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+<tr>
+<td class="id">G-12</td>
+<td>Several items claimed into one transaction from Transaction Summary</td>
+<td>R48</td>
+<td><span class="chip p2">P2</span></td>
+</tr>
+</tbody>
+</table></div>
+<h3>H. Item Detail and edits in POS (LW-1560, LW-1573)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Scenario</th>
+<th>Ref</th>
+<th>P</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="id">H-01</td>
+<td>Opens with the leaf selected and the values pre-filled; condition at the top; tighter layout</td>
+<td>R29, R30</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+<tr>
+<td class="id">H-02</td>
+<td>Focus goes to the first incomplete field</td>
+<td>R32</td>
+<td><span class="chip p2">P2</span></td>
+</tr>
+<tr>
+<td class="id">H-03</td>
+<td>AI Details (not printed) vs. Notes &amp; Owner Applied Marks (printed, badged)</td>
+<td>R32</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+<tr>
+<td class="id">H-04</td>
+<td>Edited and added values visually distinct from AI values; tag legend correct</td>
+<td>R30.3, PP-16573</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+<tr>
+<td class="id">H-05</td>
+<td>Grade required before Appraise; AI grade proposal only when the toggle is on</td>
+<td>R34</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+<tr>
+<td class="id">H-06</td>
+<td>Serial enforced before pricing (existing gate)</td>
+<td>R24, E14</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+<tr>
+<td class="id">H-07</td>
+<td>Category change at POS: shared values carry over, new required fields ask for a value, never restarts intake</td>
+<td>R31, E8</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+<tr>
+<td class="id">H-08</td>
+<td>Edit audit: AI value, TM value, the <strong>transaction submitter</strong>, location = POS (DC-39, DC-40)</td>
+<td>R33</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+<tr>
+<td class="id">H-09</td>
+<td>Photo viewer "1 / n", thumbnails, "captured on mobile"</td>
+<td>PP-16573</td>
+<td><span class="chip p2">P2</span></td>
+</tr>
+<tr>
+<td class="id">H-10</td>
+<td>Delete photos: multi-select, one credential, no Select All, delete all allowed; deleted photos never shown again; all deleted → POS asks for capture as today</td>
+<td>R42, R36</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+<tr>
+<td class="id">H-11</td>
+<td>Redesigned screen for <strong>non-AIPR</strong> GM and FA items (no photo section); Jewelry screen unchanged</td>
+<td>R30, D17</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+<tr>
+<td class="id">H-12</td>
+<td>LW-1573 tag-validation matrix (Missing + value, null tag + changed value, Deleted sent by the client, Carried over without Edited, unknown tag) → 400</td>
+<td>LW-1573</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+<tr>
+<td class="id">H-13</td>
+<td>Identical PUT/PATCH → no-op, no history rows</td>
+<td>LW-1573/1582</td>
+<td><span class="chip p2">P2</span></td>
+</tr>
+<tr>
+<td class="id">H-14</td>
+<td>Length limits: aiDescription 500 / notes 150 (boundary 149, 150, 151); unicode and accented Spanish characters</td>
+<td>LW-1573</td>
+<td><span class="chip p2">P2</span></td>
+</tr>
+<tr>
+<td class="id">H-15</td>
+<td>Edits rejected on COMPLETED or REMOVED items → 409</td>
+<td>LW-1573</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+<tr>
+<td class="id">H-16</td>
+<td>Final values sent to Decisions match the confirmed and edited values (DC-45), and the AI description reaches Decisions</td>
+<td>R15, DC-45</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+<tr>
+<td class="id">H-17</td>
+<td>Item detail for another store's id → 404 (IDOR)</td>
+<td>LW-1560</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+</tbody>
+</table></div>
+<h3>I. Images and compliance</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Scenario</th>
+<th>Ref</th>
+<th>P</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="id">I-01</td>
+<td>Images stored once (Item Image table) and visible from both the item and the transaction</td>
+<td>R35, D30</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+<tr>
+<td class="id">I-02</td>
+<td>Images kept for override, failure, hand-off, skip and non-transacted items</td>
+<td>R35</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+<tr>
+<td class="id">I-03</td>
+<td>Deleted images never sent to police reporting, EZ-Walk, eCommerce or disputes</td>
+<td>R36, R42</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+<tr>
+<td class="id">I-04</td>
+<td>GPMX: no state police image reporting</td>
+<td>R36</td>
+<td><span class="chip p2">P2</span></td>
+</tr>
+<tr>
+<td class="id">I-05</td>
+<td>EZVISIT recognizes existing images and asks only for fingerprint, signature and photo</td>
+<td>R36</td>
+<td><span class="chip p2">P2</span></td>
+</tr>
+<tr>
+<td class="id">I-06</td>
+<td>Blob URLs: SAS expiry, no public access, no anonymous listing</td>
+<td>LW-1560</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+<tr>
+<td class="id">I-07</td>
+<td>Device-screen photos flagged (DC-59); handling per OQ18</td>
+<td>R49, OQ18</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+<tr>
+<td class="id">I-08</td>
+<td>Face in a product photo (DC-15), pending Legal</td>
+<td>DC-15</td>
+<td><span class="chip p3">P3</span></td>
+</tr>
+</tbody>
+</table></div>
+<h3>J. Configuration</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Scenario</th>
+<th>Ref</th>
+<th>P</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="id">J-01</td>
+<td>Enabled categories per country (GM only; GM + FA in the US; FA off in MX and GPMX)</td>
+<td>R46, D27</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+<tr>
+<td class="id">J-02</td>
+<td>PAD threshold, set sizes, AI-grade toggle, purge setting and timeout all change without a release; DC-09 records the config in effect</td>
+<td>DC-09</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+<tr>
+<td class="id">J-03</td>
+<td>Store switched on and off (rollout per store)</td>
+<td>R44</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+</tbody>
+</table></div>
+<h3>K. Reporting and data (§11)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Scenario</th>
+<th>Ref</th>
+<th>P</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="id">K-01</td>
+<td>Every event has store, TM, UTC and local time, and linkage keys (DC-01 to DC-04)</td>
+<td>§11</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+<tr>
+<td class="id">K-02</td>
+<td>One item traced end to end: session → image set → response → queue → POS item → transaction → pricing request</td>
+<td>DC-04</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+<tr>
+<td class="id">K-03</td>
+<td>DC-54 session-log completeness flag correct for complete, abandoned and failed sessions</td>
+<td>DC-54</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+<tr>
+<td class="id">K-04</td>
+<td>Usage-without-appraisal visible (DC-10, DC-11, DC-46)</td>
+<td>R40</td>
+<td><span class="chip p2">P2</span></td>
+</tr>
+<tr>
+<td class="id">K-05</td>
+<td>Gap report (EN and ES) contains unmatched make and model, picklist gaps and component codes; zero rows = broken</td>
+<td>R41, E12</td>
+<td><span class="chip p2">P2</span></td>
+</tr>
+<tr>
+<td class="id">K-06</td>
+<td>Intake time spans (capture → confirm → claim → Appraise) against the 2:31 baseline</td>
+<td>DC-44</td>
+<td><span class="chip p2">P2</span></td>
+</tr>
+<tr>
+<td class="id">K-07</td>
+<td>Events land in EDW (once the landing point is confirmed)</td>
+<td>§8</td>
+<td><span class="chip p2">P2</span></td>
+</tr>
+</tbody>
+</table></div>
+<h3>L. Non-functional</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Scenario</th>
+<th>Ref</th>
+<th>P</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="id">L-01</td>
+<td>US p50 ≈ 13 s, p95 &lt; 40 s per recognition call</td>
+<td>R17, D26</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+<tr>
+<td class="id">L-02</td>
+<td>LATAM latency profile (30 s+) → behaviour at 12 s and 40 s</td>
+<td>D26</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+<tr>
+<td class="id">L-03</td>
+<td>Concurrent TMs in one store (several TC22) + several terminals polling the queue</td>
+<td>§5 note</td>
+<td><span class="chip p2">P2</span></td>
+</tr>
+<tr>
+<td class="id">L-04</td>
+<td>Load: peak scans per day across pilot stores <span class="q" title="Open question">?</span> volume</td>
+<td>DBA-187 Q3</td>
+<td><span class="chip p2">P2</span></td>
+</tr>
+<tr>
+<td class="id">L-05</td>
+<td>Security: auth on every EZlens endpoint, store scoping (IDOR), input validation, rate limiting, secrets not in client or tickets</td>
+<td>–</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+<tr>
+<td class="id">L-06</td>
+<td>Browser compatibility on the TC22 and tablet browser versions; orientation; low battery and backgrounding the app</td>
+<td>R44</td>
+<td><span class="chip p2">P2</span></td>
+</tr>
+<tr>
+<td class="id">L-07</td>
+<td>Accessibility basics (contrast over the camera, touch targets)</td>
+<td>R1</td>
+<td><span class="chip p3">P3</span></td>
+</tr>
+<tr>
+<td class="id">L-08</td>
+<td>Datadog dashboards and alerts working (DC-55 to DC-57)</td>
+<td>§11</td>
+<td><span class="chip p2">P2</span></td>
+</tr>
+</tbody>
+</table></div>
+<h3>M. Regression and cutover</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Scenario</th>
+<th>Ref</th>
+<th>P</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="id">M-01</td>
+<td>Manual POS intake (Appraise an Item) unchanged with the store rule on or off</td>
+<td>–</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+<tr>
+<td class="id">M-02</td>
+<td>Jewelry intake unchanged</td>
+<td>D17</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+<tr>
+<td class="id">M-03</td>
+<td>POS firearm blocks unchanged in LATAM</td>
+<td>R46</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+<tr>
+<td class="id">M-04</td>
+<td>Luxury Handbag pilot stores cut over immediately; old app retired</td>
+<td>D13</td>
+<td><span class="chip p2">P2</span></td>
+</tr>
+<tr>
+<td class="id">M-05</td>
+<td>Loan, purchase and ODL transaction types complete with AIPR items (DC-46)</td>
+<td>DC-46</td>
+<td><span class="chip p1">P1</span></td>
+</tr>
+</tbody>
+</table></div>
+</section><section id="s6"><h2>6. Test data plan</h2>
+<h3>6.1 Physical items / image sets (golden set seed, mapped to PRD cases)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DeWalt DCF885 impact driver (with and without battery)</td>
+<td>Happy path, E9 (voltage), E10 (chuck size)</td>
+</tr>
+<tr>
+<td>DeWalt tool with a QR tag</td>
+<td>E5</td>
+</tr>
+<tr>
+<td>Milwaukee 18V tool</td>
+<td>E9</td>
+</tr>
+<tr>
+<td>HP laptop with the Realtek RTL8852BE label; Acer N21Q9; Dell P112F</td>
+<td>E1</td>
+</tr>
+<tr>
+<td>MacBook (A-number on the base, e.g. A1706)</td>
+<td>E2, E15</td>
+</tr>
+<tr>
+<td>2024 MacBook Pro (newer than the catalog)</td>
+<td>E12, C1</td>
+</tr>
+<tr>
+<td>Motorola XT2435-1 (G55)</td>
+<td>E4</td>
+</tr>
+<tr>
+<td>GoPro Hero 9</td>
+<td>E7 (consistency, 5 scans)</td>
+</tr>
+<tr>
+<td>Hammer drill driver</td>
+<td>E8 (category correction at POS)</td>
+</tr>
+<tr>
+<td>Item with only "A3403" legible</td>
+<td>E6</td>
+</tr>
+<tr>
+<td>512 GB SSD / older MacBook Air</td>
+<td>E11</td>
+</tr>
+<tr>
+<td>Laptop without a charger</td>
+<td>E13</td>
+</tr>
+<tr>
+<td>Smartphone: About screen clean, with a notification, home screen, can't power on</td>
+<td>R49, E17</td>
+</tr>
+<tr>
+<td>Luxury handbag (Michael Kors, LV)</td>
+<td>Model not printed, E15, D13</td>
+</tr>
+<tr>
+<td>Smart watch, smartphone, power tool, laptop (high-volume categories)</td>
+<td>Accuracy baseline</td>
+</tr>
+<tr>
+<td>Pistol / long gun (US store; GM-only config; LATAM store)</td>
+<td>R46, E16, D27</td>
+</tr>
+<tr>
+<td>Jewelry item</td>
+<td>Out-of-scope behaviour</td>
+</tr>
+<tr>
+<td>Item with Spanish-only labelling</td>
+<td>R16</td>
+</tr>
+</tbody>
+</table></div>
+<h3>6.2 Image quality variants</h3>
+<p>Blurry, dark, glare, partial frame, rotated, very large file, low resolution, wrong role (back photo used as front), duplicate photo, non-image file, a photo with a face, a photo with a customer document.</p>
+<h3>6.3 Stores, users and config</h3>
+<ul>
+<li>Stores: US AIPR-on (GM + FA), US AIPR-on (GM only), US AIPR-off, MX, GT, HN, SV, store type M (127009), QA-D store 01137 (already enabled), and one store with a custom <code>AIItemsValidityTime</code>.</li>
+<li>Users: at least 3 TMs clocked in (to test identity per action), 1 not clocked in, and the same TM on two devices.</li>
+<li>Terminals: 2+ per store (claim race). EN and ES terminal languages.</li>
+</ul>
+<h3>6.4 Queue seed data (API or DB seeding script needed <span class="q" title="Open question">?</span>)</h3>
+<p>Items sent at 0, 29, 30, 31 min, 23 h 59 m, 24 h 1 m and 48 h ago; every status; unknown category; unidentified (no make or model); missing count 0, 1 and 5; confidence 89, 90 and none; no image; broken image URL; more than 100 items for paging.</p>
+<h3>6.5 PAD stubs</h3>
+<p>A controllable PAD response: match above the threshold, exactly at it, below it, no candidate, PAD timeout, PAD error. <span class="q" title="Open question">?</span> Does PAD QA support this, or do we need a mock?</p>
+</section><section id="s7"><h2>7. QA open questions (prioritized)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Question</th>
+<th>To</th>
+<th>Blocks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="id">OQ-QA-01</td>
+<td><strong>What are the pilot acceptance targets for AI quality?</strong> (leaf accuracy %, confident-wrong cap, hand-off rate, latency SLA)</td>
+<td>Product (David Hill)</td>
+<td>Exit criteria</td>
+</tr>
+<tr>
+<td class="id">OQ-QA-02</td>
+<td>Resolve <strong>C1/C2</strong>: on a PAD no-match, does LW-1544 return identified details or nothing? Is a no-match allowed before set 3?</td>
+<td>Product + Mahak</td>
+<td>C-13, C-15, D-05</td>
+</tr>
+<tr>
+<td class="id">OQ-QA-03</td>
+<td>Which is the <strong>contract of record</strong>, PRD §13 or LW-1544? (confidence scale, <code>padMatch</code>, <code>categoryEnabled</code>, <code>responseId</code>, Condition)</td>
+<td>Surinder / Mahak</td>
+<td>All API tests</td>
+</tr>
+<tr>
+<td class="id">OQ-QA-04</td>
+<td><strong>C6:</strong> RELEASE vs. ABORT/CANCEL. Which event does POS send on Cancel for a manual-entry item?</td>
+<td>Alan / Mahak</td>
+<td class="id">G-08</td>
+</tr>
+<tr>
+<td class="id">OQ-QA-05</td>
+<td><strong>C7:</strong> who uses the REMOVE event, given that R45 says TMs can't delete from the queue?</td>
+<td>Product</td>
+<td class="id">G-06</td>
+</tr>
+<tr>
+<td class="id">OQ-QA-06</td>
+<td><strong>C8:</strong> is the 24 h <code>AIItemsValidityTime</code> only a display window? How does the purge work, who runs it and what is its default? What happens to items that are past the window but not purged?</td>
+<td>Product + Dev</td>
+<td>F-05, G-07</td>
+</tr>
+<tr>
+<td class="id">OQ-QA-07</td>
+<td><strong>C9:</strong> category change: keep A-only attributes as Deleted (LW-1573) or remove them (LW-1582)? Why is LW-1582 Closed while LW-1573 is Draft?</td>
+<td>Mahak</td>
+<td>H-07, E-06</td>
+</tr>
+<tr>
+<td class="id">OQ-QA-08</td>
+<td>Is <strong>Firearms</strong> in the pilot? Who filters categories, EZlens or POS? What does POS do if an FA or Jewelry item arrives?</td>
+<td>Product + BA</td>
+<td>C-18/19, J-01</td>
+</tr>
+<tr>
+<td class="id">OQ-QA-09</td>
+<td>Where are the stories for <strong>login (clocked-in API), PAD integration, config, purge, image delete, reporting events, gap report, Item Detail redesign</strong>? Are they in another epic?</td>
+<td>Mahak / Marcella</td>
+<td>Coverage</td>
+</tr>
+<tr>
+<td class="id">OQ-QA-10</td>
+<td><strong>QA environment dates:</strong> EZlens QA DB and app (DV-93), PP-16747 in QA, store rules in EZsystem QA, PAD QA, Gemini quota</td>
+<td>DevOps / DBA</td>
+<td>Start of testing</td>
+</tr>
+<tr>
+<td class="id">OQ-QA-11</td>
+<td>How is a <strong>stale claim</strong> released (terminal crash or closed tab)? Is there a claim timeout?</td>
+<td>Dev</td>
+<td class="id">G-09</td>
+</tr>
+<tr>
+<td class="id">OQ-QA-12</td>
+<td>Is an <strong>in-progress capture</strong> kept after the 15 min idle timeout or a browser refresh?</td>
+<td>Product</td>
+<td class="id">A-03</td>
+</tr>
+<tr>
+<td class="id">OQ-QA-13</td>
+<td>Which <strong>model</strong> goes to pilot: Gemini Flash 3 Lite (PRD) or gemini-3-flash-preview (ticket)? Should the client send <code>model</code> and <code>thinkingLevel</code> at all?</td>
+<td>Product / Dev</td>
+<td>C-01, perf baseline</td>
+</tr>
+<tr>
+<td class="id">OQ-QA-14</td>
+<td>Background upload (R9) vs. inline base64 (LW-1544): which one? What are the max image size and compression on the device?</td>
+<td>Dev</td>
+<td>Perf, D-10</td>
+</tr>
+<tr>
+<td class="id">OQ-QA-15</td>
+<td><strong>TM identity:</strong> LW-1544 sends <code>employeeId: null</code> and CLAIM has no employee. How will DC-02 and R33 be met?</td>
+<td>Dev</td>
+<td>K-01, H-08</td>
+</tr>
+<tr>
+<td class="id">OQ-QA-16</td>
+<td>Is the attributeId mapping (<code>10</code> = Manufacturer, <code>684012</code> = Model) stable across environments and countries?</td>
+<td>MDM</td>
+<td class="id">F-06</td>
+</tr>
+<tr>
+<td class="id">OQ-QA-17</td>
+<td>Notes limit of 150 chars vs. the existing POS / pawn-ticket field limit</td>
+<td>BA</td>
+<td class="id">E-05</td>
+</tr>
+<tr>
+<td class="id">OQ-QA-18</td>
+<td>Is there a <strong>mock / deterministic mode</strong> for recognition so UI automation doesn't depend on live AI?</td>
+<td>Dev</td>
+<td>Automation</td>
+</tr>
+<tr>
+<td class="id">OQ-QA-19</td>
+<td>Can QA seed queue items and set <code>sentToPosDttm</code> directly (time-boundary tests)?</td>
+<td>Dev / DBA</td>
+<td>F-04, F-05</td>
+</tr>
+<tr>
+<td class="id">OQ-QA-20</td>
+<td>OQ18 (PII in screen photos): what is the decision and the timeline? What should QA verify for the reminder text, flagging (DC-59) and exclusion from training?</td>
+<td>Jason Watson / Denise Landin</td>
+<td>B-08, I-07</td>
+</tr>
+<tr>
+<td class="id">OQ-QA-21</td>
+<td>Which <strong>devices and browser versions</strong> are in the pilot (TC22 OS and browser, LATAM tablet model)? How many devices can QA get?</td>
+<td>IT / Ops</td>
+<td class="id">L-06</td>
+</tr>
+<tr>
+<td class="id">OQ-QA-22</td>
+<td>Where does the reporting data land (EDW), and when? Who in BI validates DC-01 to DC-59?</td>
+<td>IT / BI</td>
+<td class="id">K-07</td>
+</tr>
+<tr>
+<td class="id">OQ-QA-23</td>
+<td>Which PRD version is frozen for testing? Will the approvals be completed before the QA sign-off?</td>
+<td>Marcella</td>
+<td>Entry criteria</td>
+</tr>
+<tr>
+<td class="id">OQ-QA-24</td>
+<td>Pilot stores, dates and volume (scans per day) for perf sizing</td>
+<td>Ops / Program</td>
+<td class="id">L-04</td>
+</tr>
+<tr>
+<td class="id">OQ-QA-25</td>
+<td>Will the prototypes (ez-appraise v8, pos-desktop v4) be updated to D28 (category change in the app)? Which wins for UI checks, the prototype or the PRD? (The PRD says the PRD wins.)</td>
+<td>Design (David Davila)</td>
+<td class="id">E-06</td>
+</tr>
+</tbody>
+</table></div>
+</section><section id="s8"><h2>8. Proposed next steps (QA)</h2>
+<ol>
+<li><strong>This week:</strong> walk through §3 (conflicts) and §7 (questions) with Product, Mahak (EZlens), Alan (POS3) and the BA, and record the decisions in the tickets.</li>
+<li>Get <strong>environment dates</strong> (OQ-QA-10) and request the QA DB and test stores now (the DBA needs a week's notice).</li>
+<li>Start the <strong>Postman collection</strong> for LW-1535, 1544, 1560 and 1561 against dev.</li>
+<li>Start building the <strong>golden dataset</strong>: collect 50 items in pilot categories first, labelled by an experienced pawnbroker.</li>
+<li>Pick up <strong>PP-16508</strong> (Ready for QA) once PP-16747 is in QA. Until then, smoke-test it on QA-D store 01137 with dev.</li>
+<li>Create a <strong>traceability sheet</strong> (R1–R49, E1–E17, DC-01–DC-59 → test IDs), plus QA sub-tasks under each story.</li>
+</ol>
+
+<div class="callout warn"><h3>Security note (for the team)</h3>
+<p><strong>MS-15560</strong> (description and QA comment) contains <strong>Media service API keys in plain text</strong>, for dev and qa2. Ask the owners to rotate both keys and remove them from Jira.</p></div></section>
+<div class="foot">Analysis to inform the team, not a final determination. Legal, compliance and privacy items are for Legal (legal@ezcorp.com) and Compliance to decide. Keep personal information out of test photos and data.</div>
+</main></div>
+<script>
+const links=[...document.querySelectorAll('nav a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-20% 0px -70% 0px'});
+secs.forEach(s=>s&&io.observe(s));
+</script>
+</body></html>
