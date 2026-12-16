@@ -1,0 +1,13 @@
+run_id,run_at,site,feature,suite,test,status,seconds,note
+2026-12-16 15:03 UTC,2026-12-16,EZPAWN,Search,Shopper journeys (E2E),"Search: autocomplete, results and opening a product",Passed,13.0,
+2026-12-16 15:03 UTC,2026-12-16,EZPAWN,Sorting,Shopper journeys (E2E),Search: sort by price,Passed,9.6,
+2026-12-16 15:03 UTC,2026-12-16,EZPAWN,Filters,Shopper journeys (E2E),Search: apply and clear a filter,Passed,8.9,
+2026-12-16 15:03 UTC,2026-12-16,EZPAWN,Zip & radius,Shopper journeys (E2E),Location: zip code and search radius,Passed,14.0,
+2026-12-16 15:03 UTC,2026-12-16,EZPAWN,Wishlist,Shopper journeys (E2E),Wishlist: save and remove an item,Passed,4.9,
+2026-12-16 15:03 UTC,2026-12-16,EZPAWN,Cart,Shopper journeys (E2E),"Cart: add, change quantity, remove",Passed,5.1,
+2026-12-16 15:03 UTC,2026-12-16,Max Pawn,Search,Shopper journeys (E2E),"Search: autocomplete, results and opening a product",Passed,9.2,
+2026-12-16 15:03 UTC,2026-12-16,Max Pawn,Sorting,Shopper journeys (E2E),Search: sort by price,Passed,7.4,
+2026-12-16 15:03 UTC,2026-12-16,Max Pawn,Filters,Shopper journeys (E2E),Search: apply and clear a filter,Passed,7.1,
+2026-12-16 15:03 UTC,2026-12-16,Max Pawn,Zip & radius,Shopper journeys (E2E),Location: zip code and search radius,Not applicable,0.1,Site has no zip / radius search
+2026-12-16 15:03 UTC,2026-12-16,Max Pawn,Wishlist,Shopper journeys (E2E),Wishlist: save and remove an item,Passed,7.7,
+2026-12-16 15:03 UTC,2026-12-16,Max Pawn,Cart,Shopper journeys (E2E),"Cart: add, change quantity, remove",Failed,6.3,
