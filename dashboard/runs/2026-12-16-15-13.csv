@@ -1,0 +1,2 @@
+run_id,run_at,site,feature,suite,test,status,seconds,note
+2026-12-16 15:13 UTC,2026-12-16,Max Pawn,Catalog & product data,Regression checks,Sampled catalog page has complete product data,Failed,0.4,

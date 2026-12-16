@@ -116,7 +116,16 @@ for (const f of findings) {
 // Depth: distinct checks in place per feature (dashboard/checks.csv, sites = Shopify | Maxpawn | Both).
 const checksFile = path.join(DIR, 'checks.csv');
 const checks = fs.existsSync(checksFile) ? parseCsv(fs.readFileSync(checksFile, 'utf8')) : [];
-const data = { builtAt: new Date().toISOString(), jiraBase: JIRA_BASE, tests, coverage, findings, jira, checks };
+// Plain-language explanations for failed tests (dashboard/failure-notes.json), with images built into the page.
+const notesFile = path.join(DIR, 'failure-notes.json');
+const failureNotes = fs.existsSync(notesFile) ? JSON.parse(fs.readFileSync(notesFile, 'utf8')).map((n) => ({
+  ...n,
+  images: (n.images || []).filter((i) => fs.existsSync(path.join(DIR, i.file))).map((i) => ({
+    caption: i.caption,
+    src: `data:image/${i.file.endsWith('.png') ? 'png' : 'jpeg'};base64,${fs.readFileSync(path.join(DIR, i.file)).toString('base64')}`,
+  })),
+})) : [];
+const data = { builtAt: new Date().toISOString(), jiraBase: JIRA_BASE, tests, coverage, findings, jira, checks, failureNotes };
 
 const template = fs.readFileSync(path.join(DIR, 'template.html'), 'utf8');
 if (!template.includes('/*DATA_PLACEHOLDER*/null')) throw new Error('template.html has no /*DATA_PLACEHOLDER*/null');

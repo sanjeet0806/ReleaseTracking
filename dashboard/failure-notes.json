@@ -1,0 +1,32 @@
+[
+  {
+    "site": "Max Pawn",
+    "test": "Cart: add, change quantity, remove",
+    "verdict": "Not a site bug: the test needs updating",
+    "summary": "The cart showed $1,500 for a Bvlgari ring that the product page lists at $2,000. The store applied an automatic \"25% Off\" discount (-$500) in the cart, so $1,500 is the price the shopper really pays.",
+    "points": [
+      "Product page: $2,000.00, with no mention of a discount.",
+      "Cart: $1,500.00, with the $2,000.00 crossed out and a \"25% Off: -$500.00\" label.",
+      "The test compared the product page price with the price after the discount, so any automatically discounted item makes it fail."
+    ],
+    "next": "QA will update the test to compare prices before discount and list discounts separately. Optional for the business: show the 25% off on the product page so shoppers see it before adding to cart.",
+    "images": [
+      { "file": "failure-images/maxpawn-cart-discount.jpg", "caption": "Product page ($2,000) next to the cart ($1,500 with the 25% Off label)" }
+    ]
+  },
+  {
+    "site": "Max Pawn",
+    "test": "Sampled catalog page has complete product data",
+    "verdict": "Real data gaps: 2 already known, 1 new",
+    "summary": "The test checks 250 products from the public catalog for the information the website needs. Some products are missing a category, one is missing its stock number (SKU), and most have an empty internal \"product type\" field.",
+    "points": [
+      "No category: 33 of 250 products (e.g. a Prada head band). They never appear on category pages like Handbags or Jewelry. Known: QA-030, Jira EC-361.",
+      "No SKU: 1 of 250 (a Le Vian diamond band). The online item can't be matched to the piece in the store. New on 16 Dec.",
+      "Empty product type: 226 of 250. Shoppers don't see it; it matters for Google Shopping and reports. Known: QA-029, low priority."
+    ],
+    "next": "The category fix is tracked in Jira EC-361. The missing SKU needs the catalog team. This test will keep failing until the data is fixed, which keeps the gap visible.",
+    "images": [
+      { "file": "failure-images/maxpawn-catalog-missing-data.jpg", "caption": "What is missing, how many products, an example and why it matters" }
+    ]
+  }
+]

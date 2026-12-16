@@ -59,6 +59,17 @@
   thead th { border-top: 0; font-size: 12px; color: var(--muted); font-weight: 600; white-space: nowrap; position: sticky; top: 0; background: var(--panel); }
   td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .chip { display: inline-block; padding: 1px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+  .why-btn { margin-top: 6px; font: inherit; font-size: 13px; color: var(--bad); background: var(--bad-soft); border: 0; border-radius: 999px; padding: 3px 10px; cursor: pointer; }
+  .why-btn:focus-visible { outline: 2px solid var(--bad); outline-offset: 2px; }
+  .why-row td { background: var(--mute-soft); }
+  .why { display: grid; gap: 10px; padding: 6px 2px 10px; max-width: 980px; }
+  .why .verdict { font-weight: 700; }
+  .why ul { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+  .why .next { border-left: 4px solid var(--brand); padding: 6px 10px; background: var(--bg, #fff); }
+  .why figure { margin: 0; } .why figcaption { font-size: 13px; opacity: .8; margin-top: 4px; }
+  .why img { max-width: 100%; height: auto; border-radius: 8px; border: 1px solid rgba(0,0,0,.12); cursor: zoom-in; display: block; }
+  .lightbox { position: fixed; inset: 0; background: rgba(0,0,0,.8); display: grid; place-items: center; padding: 16px; z-index: 50; cursor: zoom-out; }
+  .lightbox img { max-width: 100%; max-height: 100%; border-radius: 8px; background: #fff; }
   .chip.ok { background: var(--ok-soft); color: var(--ok); } .chip.bad { background: var(--bad-soft); color: var(--bad); }
   .chip.warn { background: var(--warn-soft); color: var(--warn); } .chip.mute { background: var(--mute-soft); color: var(--muted); }
   .gap { display: block; color: var(--muted); font-size: 12px; margin-top: 3px; }
@@ -245,9 +256,35 @@ function render() {
   // Results table
   const shown = tests.filter((t) => (!state.feature || t.feature === state.feature) && (!state.status || t.status === state.status))
     .sort((a, b) => (a.status === 'Failed' ? -1 : 0) - (b.status === 'Failed' ? -1 : 0) || a.site.localeCompare(b.site) || byOrder(a.feature, b.feature));
-  $('tests').replaceChildren(...(shown.length ? shown.map((t) => el('tr', {},
-    el('td', {}, t.site), el('td', {}, t.feature), el('td', {}, t.test, t.note ? el('span', { class: 'gap' }, t.note) : null),
-    el('td', {}, chip(t.status)), el('td', { class: 'num' }, t.seconds ? Number(t.seconds).toFixed(1) : '—'), el('td', {}, t.run_id)))
+  const noteFor = (t) => (DATA.failureNotes || []).find((n) => n.site === t.site && n.test === t.test);
+  const openLightbox = (img) => {
+    const box = el('div', { class: 'lightbox', role: 'dialog', 'aria-label': img.caption || 'Screenshot' }, el('img', { src: img.src, alt: img.caption || '' }));
+    const close = () => { box.remove(); document.removeEventListener('keydown', onKey); };
+    const onKey = (e) => { if (e.key === 'Escape') close(); };
+    box.addEventListener('click', close); document.addEventListener('keydown', onKey); document.body.append(box);
+  };
+  const whyPanel = (n) => el('div', { class: 'why' },
+    el('div', { class: 'verdict' }, n.verdict),
+    el('div', {}, n.summary),
+    n.points?.length ? el('ul', {}, n.points.map((p) => el('li', {}, p))) : null,
+    n.next ? el('div', { class: 'next' }, el('b', {}, 'Next step: '), n.next) : null,
+    (n.images || []).map((img) => { const i = el('img', { src: img.src, alt: img.caption || 'Screenshot', loading: 'lazy' }); i.addEventListener('click', () => openLightbox(img)); return el('figure', {}, i, img.caption ? el('figcaption', {}, img.caption + ' (click to enlarge)') : null); }));
+  state.open = state.open || {};
+  $('tests').replaceChildren(...(shown.length ? shown.flatMap((t) => {
+    const key = `${t.site}|${t.test}`;
+    const n = t.status === 'Failed' ? noteFor(t) : null;
+    let btn = null;
+    if (n) {
+      btn = el('button', { class: 'why-btn', type: 'button', 'aria-expanded': String(!!state.open[key]) }, state.open[key] ? 'Hide details ▴' : 'What went wrong? ▾');
+      btn.addEventListener('click', () => { state.open[key] = !state.open[key]; render(); });
+    }
+    const row = el('tr', {},
+      el('td', {}, t.site), el('td', {}, t.feature),
+      el('td', {}, t.test, t.note ? el('span', { class: 'gap' }, t.note) : null,
+        t.status === 'Failed' && !n ? el('span', { class: 'gap' }, 'No plain-language explanation yet; see the findings table.') : null, btn ? el('div', {}, btn) : null),
+      el('td', {}, chip(t.status)), el('td', { class: 'num' }, t.seconds ? Number(t.seconds).toFixed(1) : '—'), el('td', {}, t.run_id));
+    return n && state.open[key] ? [row, el('tr', { class: 'why-row' }, el('td', { colspan: 6 }, whyPanel(n)))] : [row];
+  })
     : [el('tr', {}, el('td', { colspan: 6, class: 'empty' }, 'No tests match these filters.'))]));
 
   // Findings
