@@ -121,7 +121,7 @@
     </table></div>
   </section>
 
-  <section aria-labelledby="h-perf" id="perf-section" hidden>
+  <section aria-labelledby="h-perf" id="perf-section" style="display:none">
     <h2 id="h-perf">Page speed (EZPAWN)</h2>
     <p class="gap" id="perf-note"></p>
     <div class="table-wrap"><table>
@@ -266,8 +266,9 @@ function render() {
 
   // Page speed (EZPAWN)
   const P = DATA.performance;
-  $('perf-section').hidden = !P || (state.site && state.site !== P.site);
-  if (P && !$('perf-section').hidden) {
+  const perfOn = !!P && !(state.site && state.site !== P.site);
+  $('perf-section').style.display = perfOn ? '' : 'none';
+  if (perfOn) {
     const G = { lcpMs: [2500, 4000], tbtMs: [200, 600], cls: [0.1, 0.25] };
     const rateChip = (k, v) => { const r = v <= G[k][0] ? ['Good', 'ok'] : v <= G[k][1] ? ['Needs improvement', 'warn'] : ['Poor', 'bad']; return el('span', { class: `chip ${r[1]}` }, r[0]); };
     const show = (k, v) => [k === 'cls' ? String(v) : k === 'lcpMs' ? `${(v / 1000).toFixed(1)} s` : `${fmt(v)} ms`, ' ', rateChip(k, v)];

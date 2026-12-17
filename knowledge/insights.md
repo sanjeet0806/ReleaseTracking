@@ -43,3 +43,9 @@ Last reviewed: 2026-12-01. Use these to decide where to look next.
 - EZPAWN carries leftovers: an inactive app script hosted on another store (QA-037), an unpinned unpkg script (QA-038),
   end-of-life AngularJS from ezpawn.com (QA-039), the polyfill tag (QA-008). Max Pawn uses known vendors only.
 - Shopify app scripts (ScriptTag) stay after an app is disabled; review the list when apps are removed.
+
+## 2026-12-17: EZPAWN page speed baseline
+- Desktop is fast (main content 0.6-1.8 s). Phone on slow 4G is poor: main content 4.5-13 s on all pages except Cart (2 s).
+- Pages weigh 2.2-3.5 MB with 210-280 requests on desktop: the biggest lever for phone speed.
+- Search results: layout shift 0.47 desktop / 0.69 phone. Results area starts empty and grows when Wizzy loads; a placeholder grid hides most of it, but Google still counts it.
+- This runner blocks tracking/chat scripts, so real shoppers are slower than these numbers.

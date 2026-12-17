@@ -59,6 +59,7 @@ function importResults(file) {
       if (specName === '00-config' || specName === 'unit-helpers') continue;
       for (const test of spec.tests ?? []) {
         const siteId = test.projectName;
+        if (!test.results?.length) continue; // listed but not run (e.g. playwright test --list)
         const last = test.results?.at(-1);
         const skipReason = [...(test.annotations ?? []), ...(last?.annotations ?? [])].find((a) => a.type === 'skip')?.description ?? '';
         if (/another site/i.test(skipReason)) continue; // cross-site placeholder, not a real test

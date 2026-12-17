@@ -1,0 +1,7 @@
+run_id,run_at,site,feature,suite,test,status,seconds,note
+2026-12-17 15:12 UTC,2026-12-17,EZPAWN,Performance,Regression checks,Home: page speed (desktop + mobile),Passed,77.6,
+2026-12-17 15:12 UTC,2026-12-17,EZPAWN,Performance,Regression checks,Online exclusives: page speed (desktop + mobile),Passed,70.6,
+2026-12-17 15:12 UTC,2026-12-17,EZPAWN,Performance,Regression checks,Jewelry collection: page speed (desktop + mobile),Passed,82.6,
+2026-12-17 15:12 UTC,2026-12-17,EZPAWN,Performance,Regression checks,Search results: page speed (desktop + mobile),Passed,66.2,
+2026-12-17 15:12 UTC,2026-12-17,EZPAWN,Performance,Regression checks,Product page: page speed (desktop + mobile),Passed,63.2,
+2026-12-17 15:12 UTC,2026-12-17,EZPAWN,Performance,Regression checks,Cart: page speed (desktop + mobile),Passed,64.6,
