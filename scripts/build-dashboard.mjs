@@ -18,7 +18,7 @@ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const DIR = path.join(ROOT, 'dashboard');
 const RUNS = path.join(DIR, 'runs');
 const SITE = { ezpawn: 'EZPAWN', maxpawn: 'Max Pawn' };
-const SPEC_FEATURE = { health: 'Site health', catalog: 'Catalog & product data', content: 'Content & policies', search: 'Search', snapshot: 'Visual & page structure', a11y: 'Accessibility', price: 'Price sanity' };
+const SPEC_FEATURE = { health: 'Site health', catalog: 'Catalog & product data', content: 'Content & policies', search: 'Search', snapshot: 'Visual & page structure', a11y: 'Accessibility', price: 'Price sanity', perf: 'Performance' };
 const E2E_FEATURE = [
   ['search: autocomplete', 'Search'], ['search: sort', 'Sorting'], ['search: apply and clear', 'Filters'],
   ['location:', 'Zip & radius'], ['wishlist:', 'Wishlist'], ['cart:', 'Cart'],
@@ -125,7 +125,23 @@ const failureNotes = fs.existsSync(notesFile) ? JSON.parse(fs.readFileSync(notes
     src: `data:image/${i.file.endsWith('.png') ? 'png' : 'jpeg'};base64,${fs.readFileSync(path.join(DIR, i.file)).toString('base64')}`,
   })),
 })) : [];
-const data = { builtAt: new Date().toISOString(), jiraBase: JIRA_BASE, tests, coverage, findings, jira, checks, failureNotes };
+// Page speed (EZPAWN): keep each run's numbers in dashboard/runs/perf-<run>.json (committed with the run files),
+// and show the newest next to the baseline.
+const perfReport = path.join(ROOT, 'reports', 'perf-ezpawn.json');
+if (fs.existsSync(perfReport)) {
+  const stamp = new Date(fs.statSync(perfReport).mtime).toISOString().slice(0, 16).replace(/[:T]/g, '-');
+  const target = path.join(RUNS, `perf-${stamp}.json`);
+  if (!fs.existsSync(target) && !fs.readdirSync(RUNS).some((f) => f.startsWith('perf-') && fs.readFileSync(path.join(RUNS, f), 'utf8') === fs.readFileSync(perfReport, 'utf8'))) fs.copyFileSync(perfReport, target);
+}
+const perfRuns = fs.readdirSync(RUNS).filter((f) => /^perf-.*\.json$/.test(f)).sort();
+const perfBaselineFile = path.join(ROOT, 'baselines', 'ezpawn', 'performance.json');
+const performance = perfRuns.length ? {
+  site: 'EZPAWN',
+  run: perfRuns.at(-1).replace(/^perf-|\.json$/g, '').replace(/^(\d{4}-\d{2}-\d{2})-(\d{2})-(\d{2})$/, '$1 $2:$3 UTC'),
+  latest: JSON.parse(fs.readFileSync(path.join(RUNS, perfRuns.at(-1)), 'utf8')),
+  baseline: fs.existsSync(perfBaselineFile) ? JSON.parse(fs.readFileSync(perfBaselineFile, 'utf8')) : {},
+} : null;
+const data = { builtAt: new Date().toISOString(), jiraBase: JIRA_BASE, tests, coverage, findings, jira, checks, failureNotes, performance };
 
 const template = fs.readFileSync(path.join(DIR, 'template.html'), 'utf8');
 if (!template.includes('/*DATA_PLACEHOLDER*/null')) throw new Error('template.html has no /*DATA_PLACEHOLDER*/null');

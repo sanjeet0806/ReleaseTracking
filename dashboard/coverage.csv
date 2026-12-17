@@ -31,3 +31,5 @@ order,feature,site,status,tests_run,what_is_checked,gap
 15,Third-party widgets,Max Pawn,Not covered,0,"Chat (Podium), live shopping (Bambuser), analytics",Hosts blocked by this runner's network
 16,Price sanity,EZPAWN,Covered,0,"Every item for sale in the public feed: price above $0, no placeholder price ($1 or less), no discount over 70%","EZPAWN feed capped at 25,000 products by Shopify"
 16,Price sanity,Max Pawn,Covered,0,"Every item for sale in the public feed: price above $0, no placeholder price ($1 or less), no discount over 70%",
+17,Performance,EZPAWN,Covered,0,"Page speed on 6 pages, desktop and simulated phone on slow 4G: main content time (LCP), frozen time (TBT), layout jumping (CLS), page weight; fails on regression vs baseline","Single shopper only (no load testing on production). Runner blocks some tracking/chat scripts, so real shoppers see somewhat slower pages."
+17,Performance,Max Pawn,Not applicable,0,,"EZPAWN only (QA owner request, 2026-12-17)"

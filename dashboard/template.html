@@ -59,6 +59,7 @@
   thead th { border-top: 0; font-size: 12px; color: var(--muted); font-weight: 600; white-space: nowrap; position: sticky; top: 0; background: var(--panel); }
   td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .chip { display: inline-block; padding: 1px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+  .bad-text { color: var(--bad); font-size: 13px; }
   .why-btn { margin-top: 6px; font: inherit; font-size: 13px; color: var(--bad); background: var(--bad-soft); border: 0; border-radius: 999px; padding: 3px 10px; cursor: pointer; }
   .why-btn:focus-visible { outline: 2px solid var(--bad); outline-offset: 2px; }
   .why-row td { background: var(--mute-soft); }
@@ -118,6 +119,16 @@
       <thead><tr><th>Feature</th><th>What is checked</th><th>EZPAWN</th><th>Max Pawn</th><th style="text-align:right">Tests run</th><th style="text-align:right">Checks</th></tr></thead>
       <tbody id="cov"></tbody>
     </table></div>
+  </section>
+
+  <section aria-labelledby="h-perf" id="perf-section" hidden>
+    <h2 id="h-perf">Page speed (EZPAWN)</h2>
+    <p class="gap" id="perf-note"></p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Page</th><th>Device</th><th>Main content appears</th><th>Frozen to taps</th><th>Layout jumping</th><th style="text-align:right">Page weight</th><th style="text-align:right">Requests</th><th>vs baseline</th></tr></thead>
+      <tbody id="perf"></tbody>
+    </table></div>
+    <p class="gap">Main content appears = Largest Contentful Paint (good ≤ 2.5 s, poor &gt; 4 s). Frozen to taps = Total Blocking Time (good ≤ 200 ms, poor &gt; 600 ms). Layout jumping = Cumulative Layout Shift (good ≤ 0.1, poor &gt; 0.25). Phone = simulated mid-range phone on slow 4G. Each value is the median of 3 loads. This runner blocks many tracking and chat scripts, so real shoppers see somewhat slower pages.</p>
   </section>
 
   <section aria-labelledby="h-tests">
@@ -252,6 +263,28 @@ function render() {
   const allFeats = [...new Set(DATA.tests.map((t) => t.feature))].sort(byOrder);
   if (fsel.options.length !== allFeats.length + 1) fsel.replaceChildren(new Option('All features', ''), ...allFeats.map((f) => new Option(f, f)));
   fsel.value = state.feature; $('f-status').value = state.status; $('f-site').value = state.site;
+
+  // Page speed (EZPAWN)
+  const P = DATA.performance;
+  $('perf-section').hidden = !P || (state.site && state.site !== P.site);
+  if (P && !$('perf-section').hidden) {
+    const G = { lcpMs: [2500, 4000], tbtMs: [200, 600], cls: [0.1, 0.25] };
+    const rateChip = (k, v) => { const r = v <= G[k][0] ? ['Good', 'ok'] : v <= G[k][1] ? ['Needs improvement', 'warn'] : ['Poor', 'bad']; return el('span', { class: `chip ${r[1]}` }, r[0]); };
+    const show = (k, v) => [k === 'cls' ? String(v) : k === 'lcpMs' ? `${(v / 1000).toFixed(1)} s` : `${fmt(v)} ms`, ' ', rateChip(k, v)];
+    const delta = (b, m) => {
+      if (!b) return el('span', { class: 'gap' }, 'no baseline');
+      const parts = [['lcpMs', 'content', (x) => `${x > 0 ? '+' : ''}${(x / 1000).toFixed(1)} s`, 500], ['tbtMs', 'frozen', (x) => `${x > 0 ? '+' : ''}${x} ms`, 200], ['kb', 'weight', (x) => `${x > 0 ? '+' : ''}${x} KB`, 300]]
+        .map(([k, label, f, abs]) => { const d = m[k] - b[k]; const worse = m[k] > b[k] * 1.25 && d > abs; return el('div', { class: worse ? 'bad-text' : 'gap' }, `${label} ${f(d)}`); });
+      return parts;
+    };
+    $('perf-note').replaceChildren(`Latest run ${P.run}. Pages fail only if they get clearly slower than the baseline (more than 25% and a fixed amount worse).`);
+    $('perf').replaceChildren(...Object.entries(P.latest).flatMap(([page, v]) => ['desktop', 'mobile'].map((prof) => {
+      const m = v[prof]; const b = P.baseline[page]?.[prof];
+      return el('tr', {}, el('td', {}, prof === 'desktop' ? page : ''), el('td', {}, prof === 'desktop' ? 'Desktop' : 'Phone'),
+        el('td', {}, show('lcpMs', m.lcpMs)), el('td', {}, show('tbtMs', m.tbtMs)), el('td', {}, show('cls', m.cls)),
+        el('td', { class: 'num' }, `${(m.kb / 1024).toFixed(1)} MB`), el('td', { class: 'num' }, fmt(m.requests)), el('td', {}, delta(b, m)));
+    })));
+  }
 
   // Results table
   const shown = tests.filter((t) => (!state.feature || t.feature === state.feature) && (!state.status || t.status === state.status))
