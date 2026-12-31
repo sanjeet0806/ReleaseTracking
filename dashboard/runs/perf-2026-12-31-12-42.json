@@ -1,0 +1,158 @@
+{
+ "Home": {
+  "desktop": {
+   "ttfbMs": 389,
+   "fcpMs": 640,
+   "lcpMs": 1048,
+   "cls": 0,
+   "tbtMs": 205,
+   "loadMs": 1767,
+   "requests": 257,
+   "kb": 3428,
+   "thirdPartyKb": 391,
+   "thirdPartyRequests": 48
+  },
+  "mobile": {
+   "ttfbMs": 422,
+   "fcpMs": 1888,
+   "lcpMs": 11608,
+   "cls": 0.01,
+   "tbtMs": 1702,
+   "loadMs": 14131,
+   "requests": 155,
+   "kb": 3204,
+   "thirdPartyKb": 377,
+   "thirdPartyRequests": 35
+  }
+ },
+ "Online exclusives": {
+  "desktop": {
+   "ttfbMs": 388,
+   "fcpMs": 740,
+   "lcpMs": 956,
+   "cls": 0,
+   "tbtMs": 72,
+   "loadMs": 1371,
+   "requests": 261,
+   "kb": 3068,
+   "thirdPartyKb": 2,
+   "thirdPartyRequests": 25
+  },
+  "mobile": {
+   "ttfbMs": 407,
+   "fcpMs": 1760,
+   "lcpMs": 12536,
+   "cls": 0.078,
+   "tbtMs": 441,
+   "loadMs": 12174,
+   "requests": 169,
+   "kb": 2739,
+   "thirdPartyKb": 1,
+   "thirdPartyRequests": 21
+  }
+ },
+ "Jewelry collection": {
+  "desktop": {
+   "ttfbMs": 647,
+   "fcpMs": 964,
+   "lcpMs": 2024,
+   "cls": 0.007,
+   "tbtMs": 97,
+   "loadMs": 1588,
+   "requests": 264,
+   "kb": 3173,
+   "thirdPartyKb": 0,
+   "thirdPartyRequests": 33
+  },
+  "mobile": {
+   "ttfbMs": 370,
+   "fcpMs": 2052,
+   "lcpMs": 13716,
+   "cls": 0.024,
+   "tbtMs": 1108,
+   "loadMs": 17035,
+   "requests": 167,
+   "kb": 3696,
+   "thirdPartyKb": 0,
+   "thirdPartyRequests": 21
+  }
+ },
+ "Search results": {
+  "desktop": {
+   "ttfbMs": 394,
+   "fcpMs": 696,
+   "lcpMs": 756,
+   "cls": 0.465,
+   "tbtMs": 73,
+   "loadMs": 1291,
+   "requests": 255,
+   "kb": 2495,
+   "thirdPartyKb": 0,
+   "thirdPartyRequests": 25
+  },
+  "mobile": {
+   "ttfbMs": 466,
+   "fcpMs": 1856,
+   "lcpMs": 9088,
+   "cls": 0.672,
+   "tbtMs": 729,
+   "loadMs": 10430,
+   "requests": 164,
+   "kb": 2391,
+   "thirdPartyKb": 0,
+   "thirdPartyRequests": 23
+  }
+ },
+ "Product page": {
+  "desktop": {
+   "ttfbMs": 373,
+   "fcpMs": 652,
+   "lcpMs": 800,
+   "cls": 0,
+   "tbtMs": 56,
+   "loadMs": 1419,
+   "requests": 216,
+   "kb": 2515,
+   "thirdPartyKb": 0,
+   "thirdPartyRequests": 17
+  },
+  "mobile": {
+   "ttfbMs": 247,
+   "fcpMs": 1672,
+   "lcpMs": 5208,
+   "cls": 0.001,
+   "tbtMs": 210,
+   "loadMs": 9437,
+   "requests": 113,
+   "kb": 2290,
+   "thirdPartyKb": 0,
+   "thirdPartyRequests": 10
+  }
+ },
+ "Cart": {
+  "desktop": {
+   "ttfbMs": 367,
+   "fcpMs": 680,
+   "lcpMs": 852,
+   "cls": 0,
+   "tbtMs": 40,
+   "loadMs": 1285,
+   "requests": 196,
+   "kb": 2364,
+   "thirdPartyKb": 0,
+   "thirdPartyRequests": 16
+  },
+  "mobile": {
+   "ttfbMs": 252,
+   "fcpMs": 1588,
+   "lcpMs": 1984,
+   "cls": 0.026,
+   "tbtMs": 489,
+   "loadMs": 9932,
+   "requests": 139,
+   "kb": 2333,
+   "thirdPartyKb": 0,
+   "thirdPartyRequests": 19
+  }
+ }
+}
